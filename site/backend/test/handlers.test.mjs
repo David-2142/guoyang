@@ -185,7 +185,14 @@ test('reports: validation, unknown item, code and limit', async () => {
 test('health reports configuration without revealing values', async () => {
   const { h } = setup();
   const b = await body(await h.health());
-  assert.deepEqual(b, { ok: true, db: true, openai: true, codes: 2 });
+  assert.deepEqual(b, { ok: true, db: true, configured: true });
+});
+
+test('health says only "not configured" when the OpenAI key or codes are missing', async () => {
+  const noKey = await body(await setup({ env: { OPENAI_API_KEY: '' } }).h.health());
+  assert.deepEqual(noKey, { ok: true, db: true, configured: false });
+  const noCodes = await body(await setup({ env: { ACCESS_CODES: '' } }).h.health());
+  assert.deepEqual(noCodes, { ok: true, db: true, configured: false });
 });
 
 test('content: guides, contacts, sources, search terms and slang in display order', async () => {

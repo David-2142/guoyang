@@ -1,0 +1,6 @@
+# Vercel CLI reads this file, not .gitignore: keep secrets and dev-only files out of the upload.
+.env
+.env.*
+node_modules
+backend/test
+scripts

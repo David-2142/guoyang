@@ -104,7 +104,7 @@ node scripts/check-recognition.mjs http://127.0.0.1:3000 <사진 폴더>   # 실
 - 테스트는 비밀값 없이 돌아갑니다: `npm ci && npm test`
 - 배포에 필요한 값: Vercel 토큰(CI 비밀값), 서버 환경변수 3개(Vercel 프로젝트에 등록)
 - DB 스키마나 `backend/db/*.json`이 바뀌면 배포 전에 `npm run db:setup`을 실행해야 합니다. 웹앱이 가이드를 DB에서 읽으므로, 배포할 Neon DB에도 `db:setup`을 한 번은 꼭 실행해야 합니다.
-- 배포 후 확인: `GET /api/health` → `{"ok":true,"db":true,"openai":true,"codes":1}`
+- 배포 후 확인: `GET /api/health` → `{"ok":true,"db":true,"configured":true}` (`configured`는 OpenAI 키와 접속 코드가 모두 있을 때 true)
 
 ## 가격 자료 출처
 

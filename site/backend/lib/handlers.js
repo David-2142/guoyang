@@ -58,7 +58,9 @@ export function createHandlers({ getSql, fetch, env, now = () => new Date() }) {
         db = false;
       }
     }
-    return json(200, { ok: true, db, openai: Boolean(env.OPENAI_API_KEY), codes: parseCodes(env.ACCESS_CODES).length });
+    // Public endpoint: one yes/no for "photo check is set up", not which secret is missing or how many codes exist.
+    const configured = Boolean(env.OPENAI_API_KEY) && parseCodes(env.ACCESS_CODES).length > 0;
+    return json(200, { ok: true, db, configured });
   }
 
   async function recognize(request) {

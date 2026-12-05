@@ -5,12 +5,21 @@
   "functions": {
     "api/*.js": { "maxDuration": 30 }
   },
+  "rewrites": [
+    { "source": "/api/auth-code", "destination": "/api/account?action=auth-code" },
+    { "source": "/api/auth-verify", "destination": "/api/account?action=auth-verify" },
+    { "source": "/api/login", "destination": "/api/account?action=login" },
+    { "source": "/api/logout", "destination": "/api/account?action=logout" },
+    { "source": "/api/me", "destination": "/api/account?action=me" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" }
       ]
     }
   ]

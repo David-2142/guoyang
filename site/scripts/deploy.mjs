@@ -1,7 +1,7 @@
 // Deploys site/ to Vercel using values from site/.env.
 //   npm run deploy
 // 1. links the Vercel project (first run only, creates .vercel/)
-// 2. sets OPENAI_API_KEY, DATABASE_URL, ACCESS_CODES, GMAIL_USER, GMAIL_APP_PASSWORD, AUTH_SECRET as Production env vars (values go through stdin, never printed)
+// 2. sets (overwrites) OPENAI_API_KEY, DATABASE_URL, ACCESS_CODES, GMAIL_USER, GMAIL_APP_PASSWORD, AUTH_SECRET as Production env vars (values go through stdin, never printed)
 // 3. deploys to production
 // Run `npm run db:setup` first so the database has its tables and menu data.
 
@@ -50,9 +50,9 @@ if (!existsSync(new URL('../.vercel/project.json', import.meta.url))) {
   vercel(['link', '--yes', '--project', PROJECT]);
 }
 
+// --force overwrites an existing value (newer Vercel CLIs refuse `env rm` without a typed confirmation).
 for (const name of SERVER_VARS) {
-  vercel(['env', 'rm', name, 'production', '--yes'], { allowFail: true });
-  vercel(['env', 'add', name, 'production'], { input: process.env[name].trim() });
+  vercel(['env', 'add', name, '--environment', 'production', '--force', '--yes'], { input: process.env[name].trim() });
 }
 
 vercel(['deploy', '--prod', '--yes']);

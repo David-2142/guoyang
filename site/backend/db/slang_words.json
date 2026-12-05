@@ -1,0 +1,198 @@
+[
+ {
+  "w": "갓생",
+  "full": "God + 인생",
+  "ko": "부지런하고 계획적으로 사는 모범적인 삶.",
+  "en": "Living a productive, well-planned life.",
+  "ex": "이번 학기엔 아침 7시에 일어나서 갓생 살 거야.",
+  "exEn": "This semester I'm getting up at 7 and living my best, productive life."
+ },
+ {
+  "w": "킹받네",
+  "full": "King + (열)받네",
+  "ko": "\"화난다\"를 장난스럽게 강조한 말. 진짜 화났다기보다 약 올랐을 때 써요.",
+  "en": "\"So annoying!\" said playfully, not real anger.",
+  "ex": "버스 바로 앞에서 놓쳤어. 아 킹받네.",
+  "exEn": "Missed the bus right in front of me. Ugh, so annoying.",
+  "tip": "친구끼리만 쓰세요.",
+  "tipEn": "Use only with friends."
+ },
+ {
+  "w": "꾸안꾸",
+  "full": "꾸민 듯 안 꾸민 듯",
+  "ko": "신경 안 쓴 것처럼 보이지만 자연스럽게 멋있는 스타일.",
+  "en": "Effortlessly stylish, as if you did not try.",
+  "ex": "오늘 옷 꾸안꾸 느낌 좋다.",
+  "exEn": "Your outfit has a nice effortless look today."
+ },
+ {
+  "w": "스불재",
+  "full": "스스로 불러온 재앙",
+  "ko": "내가 자초한 힘든 일.",
+  "en": "A disaster you brought on yourself.",
+  "ex": "과제를 마감 전날 시작한 건 완전 스불재야.",
+  "exEn": "Starting the assignment the day before the deadline was totally my own fault."
+ },
+ {
+  "w": "중꺾마",
+  "full": "중요한 건 꺾이지 않는 마음",
+  "ko": "결과보다 포기하지 않는 마음이 중요하다는 응원의 말.",
+  "en": "What matters is a spirit that does not break.",
+  "ex": "시험 망쳤어도 괜찮아, 중꺾마!",
+  "exEn": "It's okay you bombed the exam. Don't give up!"
+ },
+ {
+  "w": "알잘딱깔센",
+  "full": "알아서 잘 딱 깔끔하고 센스 있게",
+  "ko": "말하지 않아도 알아서 깔끔하고 센스 있게 하는 것.",
+  "en": "Handle it neatly and smartly without being told.",
+  "ex": "발표 자료는 네가 알잘딱깔센 해 줘.",
+  "exEn": "Just make the slides nice and neat, you know how."
+ },
+ {
+  "w": "점메추",
+  "full": "점심 메뉴 추천",
+  "ko": "점심으로 뭐 먹을지 추천해 달라는 말. 저녁은 \"저메추\".",
+  "en": "\"Recommend a lunch menu?\" (dinner: 저메추).",
+  "ex": "학식 질렸어. 점메추 좀!",
+  "exEn": "I'm sick of the cafeteria. Lunch ideas, anyone?"
+ },
+ {
+  "w": "얼죽아",
+  "full": "얼어 죽어도 아이스 아메리카노",
+  "ko": "아무리 추워도 아이스 아메리카노만 마시는 사람.",
+  "en": "Someone who drinks iced Americano even in freezing weather.",
+  "ex": "영하 10도인데 아이스? 진짜 얼죽아네.",
+  "exEn": "Iced coffee at minus 10? You really are hardcore."
+ },
+ {
+  "w": "내돈내산",
+  "full": "내 돈 주고 내가 산",
+  "ko": "광고가 아니라 직접 돈 내고 산 물건이라는 뜻. 후기에서 많이 봐요.",
+  "en": "\"I bought it with my own money\" (not a sponsored review).",
+  "ex": "이 가습기 내돈내산 후기인데 진짜 좋아요.",
+  "exEn": "Honest review, I paid for this humidifier myself, and it's great."
+ },
+ {
+  "w": "별다줄",
+  "full": "별걸 다 줄인다",
+  "ko": "뭐든지 줄여 말하는 걸 놀리는 말.",
+  "en": "\"You abbreviate everything!\"",
+  "ex": "점메추? 별다줄이다 진짜.",
+  "exEn": "\"점메추\"? You shorten literally everything."
+ },
+ {
+  "w": "소확행",
+  "full": "소소하지만 확실한 행복",
+  "ko": "작지만 확실한 일상의 행복.",
+  "en": "A small but certain happiness.",
+  "ex": "수업 끝나고 붕어빵 사 먹는 게 내 소확행이야.",
+  "exEn": "Buying fish-shaped bread after class is my little happiness."
+ },
+ {
+  "w": "오히려 좋아",
+  "full": "",
+  "ko": "안 좋은 상황을 긍정적으로 받아들일 때 쓰는 말.",
+  "en": "\"Actually, that's even better.\" Turning a bad thing positive.",
+  "ex": "휴강이래! 오히려 좋아, 도서관 가야지.",
+  "exEn": "Class is cancelled! Even better, I'll go to the library."
+ },
+ {
+  "w": "만반잘부",
+  "full": "만나서 반가워 잘 부탁해",
+  "ko": "처음 만난 사람에게 하는 친근한 인사.",
+  "en": "\"Nice to meet you, let's get along!\"",
+  "ex": "같은 조 됐네! 만반잘부~",
+  "exEn": "We're on the same team! Nice to meet you~"
+ },
+ {
+  "w": "할많하않",
+  "full": "할 말은 많지만 하지 않겠다",
+  "ko": "불만이 있지만 참겠다는 뜻.",
+  "en": "\"I have a lot to say, but I won't.\"",
+  "ex": "조별과제 얘기는… 할많하않.",
+  "exEn": "About the group project… I'll keep it to myself."
+ },
+ {
+  "w": "갑분싸",
+  "full": "갑자기 분위기 싸해짐",
+  "ko": "누군가의 말 때문에 분위기가 갑자기 어색해지는 것.",
+  "en": "The mood suddenly turns awkward.",
+  "ex": "그 농담 하니까 갑분싸 됐어.",
+  "exEn": "That joke made things awkward real fast."
+ },
+ {
+  "w": "TMI",
+  "full": "Too Much Information",
+  "ko": "굳이 몰라도 되는 정보. \"TMI지만…\"처럼 써요.",
+  "en": "Too much information. Often \"TMI, but…\"",
+  "ex": "TMI지만 나 어제 라면 세 개 먹었어.",
+  "exEn": "TMI, but I ate three packs of ramen yesterday."
+ },
+ {
+  "w": "꿀팁",
+  "full": "꿀 + tip",
+  "ko": "아주 유용한 팁.",
+  "en": "A really useful tip (\"honey tip\").",
+  "ex": "학생증 있으면 박물관 할인돼. 꿀팁이지?",
+  "exEn": "Student ID gets you a museum discount. Great tip, right?"
+ },
+ {
+  "w": "찐",
+  "full": "진짜",
+  "ko": "\"진짜\"를 세게 말한 것. 진짜배기.",
+  "en": "Real, genuine.",
+  "ex": "이 집 떡볶이는 찐이야.",
+  "exEn": "This place's tteokbokki is the real deal."
+ },
+ {
+  "w": "레게노",
+  "full": "레전드의 오타에서 시작",
+  "ko": "\"레전드\"와 같은 뜻. 대단하거나 웃긴 일.",
+  "en": "Legendary, from a typo of 레전드 (legend).",
+  "ex": "교수님 마지막 수업 레게노였어.",
+  "exEn": "The professor's last lecture was legendary."
+ },
+ {
+  "w": "억텐",
+  "full": "억지 텐션",
+  "ko": "억지로 신난 척하는 것. 반대는 \"찐텐\".",
+  "en": "Forced excitement (opposite: 찐텐, real hype).",
+  "ex": "MT 둘째 날이라 다들 억텐이야.",
+  "exEn": "Day two of the retreat, everyone is faking the energy."
+ },
+ {
+  "w": "쩝쩝박사",
+  "full": "쩝쩝 + 박사",
+  "ko": "맛있는 음식 조합을 잘 아는 사람.",
+  "en": "Someone who knows the best food combos.",
+  "ex": "편의점 조합은 쩝쩝박사인 민지한테 물어봐.",
+  "exEn": "Ask Minji for convenience-store combos, she's an expert."
+ },
+ {
+  "w": "자만추",
+  "full": "자연스러운 만남 추구",
+  "ko": "소개팅보다 자연스럽게 사람을 만나고 싶다는 뜻.",
+  "en": "\"I prefer meeting people naturally\" (not set-ups).",
+  "ex": "소개팅은 싫어, 난 자만추야.",
+  "exEn": "No blind dates for me, I like meeting people naturally."
+ },
+ {
+  "w": "군싹",
+  "full": "군침이 싹 도네",
+  "ko": "음식이 너무 맛있어 보일 때 쓰는 말.",
+  "en": "\"That makes my mouth water.\"",
+  "ex": "치킨 냄새 군싹이다.",
+  "exEn": "That fried-chicken smell is making me drool."
+ },
+ {
+  "w": "어쩔티비",
+  "full": "어쩌라고 + TV",
+  "ko": "\"그래서 어쩌라고\"를 장난스럽게 말한 것.",
+  "en": "A cheeky \"So what?\"",
+  "ex": "A: 너 또 늦었어. B: 어쩔티비~",
+  "exEn": "A: You're late again. B: So what~",
+  "tip": "무례하게 들릴 수 있어요. 친한 친구에게만, 어른·교수님께는 쓰지 마세요.",
+  "tipEn": "Can sound rude. Close friends only, never with elders or professors."
+ }
+]

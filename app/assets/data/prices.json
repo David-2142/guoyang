@@ -1,0 +1,17 @@
+{
+  "source": "Web search–based estimate",
+  "collectedOn": "2026-11-30",
+  "region": "Nationwide",
+  "items": [
+    { "id": "gimbap", "nameEn": "Gimbap (seaweed rice roll)", "nameKo": "김밥", "category": "snack", "unitEn": "1 roll", "minKrw": 3000, "maxKrw": 5500 },
+    { "id": "tteokbokki", "nameEn": "Tteokbokki (spicy rice cakes)", "nameKo": "떡볶이", "category": "snack", "unitEn": "1 serving", "minKrw": 4000, "maxKrw": 7000 },
+    { "id": "bibimbap", "nameEn": "Bibimbap (mixed rice bowl)", "nameKo": "비빔밥", "category": "korean", "unitEn": "1 bowl", "minKrw": 9000, "maxKrw": 15000 },
+    { "id": "naengmyeon", "nameEn": "Naengmyeon (cold noodles)", "nameKo": "냉면", "category": "korean", "unitEn": "1 bowl", "minKrw": 10000, "maxKrw": 16000 },
+    { "id": "samgyetang", "nameEn": "Samgyetang (ginseng chicken soup)", "nameKo": "삼계탕", "category": "korean", "unitEn": "1 bowl", "minKrw": 15000, "maxKrw": 22000 },
+    { "id": "kimchi_jjigae", "nameEn": "Kimchi jjigae (kimchi stew set)", "nameKo": "김치찌개", "category": "korean", "unitEn": "1 serving with rice", "minKrw": 8000, "maxKrw": 11000 },
+    { "id": "jajangmyeon", "nameEn": "Jajangmyeon (black bean noodles)", "nameKo": "짜장면", "category": "korean", "unitEn": "1 bowl", "minKrw": 6000, "maxKrw": 9500 },
+    { "id": "kalguksu", "nameEn": "Kalguksu (knife-cut noodle soup)", "nameKo": "칼국수", "category": "korean", "unitEn": "1 bowl", "minKrw": 8000, "maxKrw": 12000 },
+    { "id": "fried_chicken", "nameEn": "Korean fried chicken", "nameKo": "치킨", "category": "chicken", "unitEn": "1 whole chicken", "minKrw": 18000, "maxKrw": 26000 },
+    { "id": "americano", "nameEn": "Americano (coffee)", "nameKo": "아메리카노", "category": "drink", "unitEn": "1 cup", "minKrw": 1500, "maxKrw": 5500 }
+  ]
+}

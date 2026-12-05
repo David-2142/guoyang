@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유학생 도우미</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<div class="viewbar">
+  <span class="label">보기</span>
+  <div class="seg" role="group" aria-label="화면 종류">
+    <button type="button" data-act="view" data-view="student" aria-pressed="true">학생 화면</button>
+    <button type="button" data-act="view" data-view="admin" aria-pressed="false">관리자 화면</button>
+  </div>
+  <span class="label">가이드·연락처 = 실제 데이터(API·DB) · 사진 가격 확인·제보 = 실제 서버(API·DB·AI) · 질문·알림·로그인 = 목업</span>
+</div>
+
+<!-- ===================== STUDENT ===================== -->
+<div class="stage" id="student">
+<div class="phone">
+
+  <!-- HOME -->
+  <section class="screen" data-screen="home" aria-label="홈">
+    <header class="appbar">
+      <span style="display:flex;align-items:center;gap:2px;margin-left:-8px">
+        <button type="button" class="iconbtn" data-act="draweropen" id="drawerBtn" aria-label="메뉴 열기 · 오늘의 단어" aria-controls="drawer" aria-expanded="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="brand" data-en="Student Helper">유학생 도우미</span>
+      </span>
+      <div style="display:flex;align-items:center;gap:2px">
+        <button type="button" class="langbtn" data-act="langtoggle" id="langToggle" aria-label="Switch to English">EN</button>
+        <button type="button" class="iconbtn" data-act="open" data-screen-to="notif" aria-label="알림" style="position:relative"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="badge hidden" id="navBadge" style="top:4px;left:24px"></span></button>
+        <button type="button" class="iconbtn" data-act="open" data-screen-to="settings" aria-label="설정"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      </div>
+    </header>
+    <div class="scroll">
+      <h1 style="margin:0;font-size:22px" data-en="How can we help?">무엇을 도와드릴까요?</h1>
+      <div class="field">
+        <label for="guideSearch" class="muted" style="font-size:13px;font-weight:500" data-en="Search guides">가이드 검색</label>
+        <div class="search">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#586070" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="guideSearch" type="search" placeholder="예: 외국인등록증, 기숙사, 보증금, 은행" data-en-ph="e.g. ARC, dorm, deposit, bank" autocomplete="off">
+        </div>
+      </div>
+      <button type="button" class="emergency" data-act="emergency" aria-expanded="false" aria-controls="emgList">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        <span><strong data-en="Emergency contacts">긴급 연락처</strong><span data-en="Police 112 · Fire/Ambulance 119 · Immigration 1345">경찰 112 · 구급 119 · 외국인종합안내센터 1345</span></span>
+      </button>
+      <div class="emg-list hidden" id="emgList"></div>
+      <button type="button" class="pricebtn" data-act="open" data-screen-to="pricecheck">
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span><strong data-en="Is this price fair? Check with a photo">이 가격 괜찮을까? 사진으로 확인</strong><span data-en="Snap food or a menu to see typical prices in Korea">음식·메뉴판을 찍으면 보통 가격을 알려줘요</span></span>
+      </button>
+      <section style="display:flex;flex-direction:column;gap:10px" id="visitSec" aria-labelledby="visitTitle">
+        <h2 class="sec" id="visitTitle" data-en="Before you visit a bank, phone shop or clinic">은행·휴대폰·병원 가기 전에</h2>
+        <p class="muted" style="margin:-4px 0 0;font-size:13px" data-en="What to check, plus a Korean sentence to show staff">확인할 것과 직원에게 보여줄 한국어 문장</p>
+        <div class="visit" id="visitCards"></div>
+      </section>
+      <section style="display:flex;flex-direction:column;gap:10px" id="quickSec" aria-labelledby="quickTitle">
+        <h2 class="sec" id="quickTitle" data-en="Show-to-staff cards">바로 보여주기 카드</h2>
+        <div class="quick" id="quickCards"></div>
+      </section>
+      <section class="hidden" style="display:flex;flex-direction:column;gap:10px" id="resultSec" aria-labelledby="resTitle">
+        <h2 class="sec" id="resTitle"></h2>
+        <ul class="qlist" id="results"></ul>
+      </section>
+      <section style="display:flex;flex-direction:column;gap:10px" id="popSec" aria-labelledby="popTitle">
+        <h2 class="sec" id="popTitle" data-en="Start here">처음이라면 여기부터</h2>
+        <ul class="qlist" id="popular"></ul>
+        <button type="button" class="btn ghost" data-go="guides" data-en="See all guides by category">카테고리별 전체 가이드 보기</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- GUIDES TAB -->
+  <section class="screen" data-screen="guides" aria-label="가이드">
+    <header class="appbar"><h1 data-en="Guides">가이드</h1></header>
+    <div class="scroll">
+      <p class="muted" style="margin:0;font-size:14px" data-en="Visa, school admin and daily-life guides, by situation.">체류·학사행정·생활 가이드를 상황별로 모았어요.</p>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <!-- CAMPUS TAB -->
+  <section class="screen" data-screen="campus" aria-label="캠퍼스 지도·길찾기">
+    <header class="appbar"><h1 data-en="Campus · Map &amp; directions">캠퍼스 · 지도·길찾기</h1></header>
+    <div class="map" id="map"></div>
+    <div class="scroll" id="campusBody">
+      <div id="mapPanel" style="display:flex;flex-direction:column;gap:14px"></div>
+      <div id="campusExtra" style="display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+  </section>
+
+  <!-- MY TAB -->
+  <section class="screen" data-screen="my" aria-label="My">
+    <header class="appbar"><h1>My</h1></header>
+    <div class="scroll" id="myBody"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="screen" data-screen="settings" aria-label="설정">
+    <header class="appbar back">
+      <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 data-en="Settings">설정</h1>
+    </header>
+    <div class="scroll">
+      <section class="card" aria-labelledby="langTitle">
+        <h2 class="sec" id="langTitle" data-en="App language">앱 언어</h2>
+        <div class="langseg" role="group" aria-label="화면 언어" style="align-self:flex-start">
+          <button type="button" data-act="lang" data-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" data-act="lang" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <p class="srcnote" style="margin:0" data-en="This changes the app screens only. Whether staff can speak your language on site is shown on each contact.">앱 화면 언어만 바뀌어요. 현장에서 외국어 응대가 되는지는 연락처마다 따로 표시해요.</p>
+      </section>
+      <section class="card" style="padding:4px 16px" aria-labelledby="setTitle" id="settingsCard">
+        <h2 class="sec" id="setTitle" style="margin:12px 0 4px">알림 설정</h2>
+        <label class="setrow"><span><b style="display:block;font-size:15px;font-weight:500">답변 알림</b><span class="muted small">내 질문에 답변이 달리면 알려줘요</span></span><input type="checkbox" role="switch" data-set="answer" checked></label>
+        <label class="setrow"><span><b style="display:block;font-size:15px;font-weight:500">학사 일정 알림</b><span class="muted small">학사 일정 시작 3일 전에 알려줘요</span></span><input type="checkbox" role="switch" data-set="schedule" checked></label>
+        <label class="setrow"><span><b style="display:block;font-size:15px;font-weight:500">이메일로도 받기</b><span class="muted small">학교 이메일로 같은 알림을 보내요</span></span><input type="checkbox" role="switch" data-set="email" checked></label>
+      </section>
+      <section class="card" aria-labelledby="accTitle">
+        <h2 class="sec" id="accTitle" data-en="Account">계정</h2>
+        <span class="muted" style="font-size:14px" id="accState"></span>
+        <button type="button" class="btn neutral" data-act="authlink" id="authLink">로그인</button>
+      </section>
+    </div>
+  </section>
+
+  <!-- GUIDE LIST (one category) -->
+  <section class="screen" data-screen="glist" aria-label="가이드 목록">
+    <header class="appbar back">
+      <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 id="glistTitle"></h1>
+    </header>
+    <div class="scroll"><ul class="qlist" id="glist"></ul></div>
+  </section>
+
+  <!-- GUIDE -->
+  <section class="screen" data-screen="guide" aria-label="가이드 상세">
+    <header class="appbar back">
+      <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 id="guideCat"></h1>
+    </header>
+    <div class="scroll" id="guideBody"></div>
+  </section>
+
+  <!-- SHOW PHRASE (full screen, for showing to a Korean speaker) -->
+  <section class="screen" data-screen="show" aria-label="보여주기 화면">
+    <header class="appbar back">
+      <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 data-en="Show this to staff">이 화면을 보여주세요</h1>
+    </header>
+    <div class="scroll" id="showBody" style="background:var(--surface);justify-content:center;padding:28px 24px"></div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section class="screen" data-screen="contacts" aria-label="연락처">
+    <header class="appbar back">
+      <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 data-en="All contacts">전체 연락처</h1>
+    </header>
+    <div class="scroll" id="contactsBody"></div>
+  </section>
+
+  <!-- MY CARD builder (address / medical / diet) -->
+  <section class="screen" data-screen="mycard" aria-label="보여주기 카드 만들기">
+    <header class="appbar back">
+      <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 id="mycardTitle"></h1>
+    </header>
+    <div class="scroll" id="mycardBody"></div>
+  </section>
+
+  <!-- Q LIST -->
+  <section class="screen" data-screen="qlist" aria-label="질문 목록">
+    <header class="appbar">
+      <h1><span data-en="Community">커뮤니티</span> <span class="muted" style="font-size:13px;font-weight:500" data-en="· Q&amp;A">· 질문과 답변</span></h1>
+      <button type="button" class="btn sm pill" data-act="ask" style="min-height:44px;padding:0 16px">질문하기</button>
+    </header>
+    <div class="scroll">
+      <div class="search" style="height:44px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#586070" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="qSearch" type="search" aria-label="질문 검색" placeholder="공개된 질문과 답변 검색" autocomplete="off">
+      </div>
+      <div class="tabs" role="tablist" aria-label="질문 보기">
+        <button type="button" role="tab" data-act="tab" data-tab="all" aria-selected="true">전체 질문</button>
+        <button type="button" role="tab" data-act="tab" data-tab="mine" aria-selected="false">내 질문</button>
+      </div>
+      <p class="muted small hidden" style="margin:0" id="mineNote">비공개 질문은 나와 학생 도우미, 직원만 볼 수 있어요.</p>
+      <ul class="qlist" id="qlist"></ul>
+    </div>
+  </section>
+
+  <!-- Q DETAIL -->
+  <section class="screen" data-screen="qdetail" aria-label="질문 상세">
+    <header class="appbar back">
+      <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>질문 상세</h1>
+    </header>
+    <div class="scroll" id="qdetail"></div>
+  </section>
+
+  <!-- ASK -->
+  <section class="screen" data-screen="ask" aria-label="질문하기">
+    <header class="appbar back">
+      <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>질문하기</h1>
+    </header>
+    <form class="scroll" id="askForm" novalidate>
+      <div class="notice">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.5"/></svg>
+        <p>여권 번호, 외국인등록번호, 전화번호 같은 개인정보는 쓰지 마세요.</p>
+      </div>
+      <div class="field">
+        <label for="qCat">카테고리</label>
+        <select id="qCat" class="input"></select>
+      </div>
+      <div class="field">
+        <label for="qTitle">제목</label>
+        <input id="qTitle" class="input" type="text" placeholder="궁금한 점을 한 줄로 적어 주세요" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="qBody">내용</label>
+        <textarea id="qBody" class="input" rows="5" placeholder="어떤 상황인지 자세히 적어 주세요. 한국어, 영어 모두 괜찮아요."></textarea>
+      </div>
+      <fieldset style="margin:0;padding:0;border:none;display:flex;flex-direction:column;gap:8px">
+        <legend class="legend" style="padding:0;margin-bottom:8px">공개 설정</legend>
+        <label class="radio on" id="radPub"><input type="radio" name="vis" value="public" checked><span><b>공개</b><span>다른 학생도 검색해서 볼 수 있어요.</span></span></label>
+        <label class="radio" id="radPriv"><input type="radio" name="vis" value="private"><span><b>비공개</b><span>나와 학생 도우미, 직원만 볼 수 있어요.</span></span></label>
+      </fieldset>
+      <p class="muted small" style="margin:0;line-height:1.6">질문과 답변에서 번역 보기를 누르면 내용이 외부 번역 서비스로 전송돼요. 등록한 뒤에도 공개 설정을 바꿀 수 있어요.</p>
+      <p class="error hidden" id="askError" role="alert">제목과 내용을 모두 적어 주세요.</p>
+      <button type="submit" class="btn" style="min-height:52px">질문 등록</button>
+    </form>
+  </section>
+
+  <!-- NOTIFICATIONS -->
+  <section class="screen" data-screen="notif" aria-label="알림">
+    <header class="appbar back" style="align-items:center">
+      <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>알림</h1>
+      <span style="font-size:13px;font-weight:700;color:var(--accent);margin-left:6px" id="unreadLabel"></span>
+    </header>
+    <div class="scroll">
+      <div id="notifGate" class="empty hidden">로그인하면 답변 알림과 학사 일정 알림을 받을 수 있어요.<br><br><button type="button" class="btn sm" data-act="authlink">로그인</button></div>
+      <ul class="qlist" id="notifList"></ul>
+      <button type="button" class="textlink" style="align-self:center" data-act="open" data-screen-to="settings">알림 설정 바꾸기</button>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section class="screen" data-screen="login" aria-label="로그인">
+    <header class="appbar back" style="border-bottom:none;background:var(--surface)">
+      <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    </header>
+    <form class="scroll" id="loginForm" style="background:var(--surface);padding:16px 24px 32px;gap:20px" novalidate>
+      <div>
+        <h2 style="margin:0 0 8px;font-size:26px">로그인</h2>
+        <p class="muted" style="margin:0;font-size:14px;line-height:1.6" id="loginMsg">로그인하면 질문하기, 가이드 진행 저장, 알림 설정을 쓸 수 있어요.</p>
+      </div>
+      <div class="field">
+        <label for="loginEmail">학교 이메일</label>
+        <input id="loginEmail" class="input" type="email" autocomplete="email" placeholder="you@[학교 도메인]" style="height:52px">
+      </div>
+      <div class="field">
+        <label for="loginPw">비밀번호</label>
+        <input id="loginPw" class="input" type="password" autocomplete="current-password" style="height:52px">
+      </div>
+      <p class="error hidden" id="loginError" role="alert"></p>
+      <button type="submit" class="btn" style="min-height:52px">로그인</button>
+      <button type="button" class="textlink" style="align-self:center" data-act="mock" data-msg="학교 이메일로 인증 코드를 보내 비밀번호를 재설정해요 (목업)">비밀번호를 잊으셨나요?</button>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--bg);border-radius:12px">
+        <b style="font-size:14px">처음이신가요?</b>
+        <span class="muted" style="font-size:13px;line-height:1.6">학교 이메일로 인증 코드를 받아 가입해요. 학교 이메일만 가입할 수 있어요.</span>
+        <button type="button" class="btn ghost" data-act="mock" data-msg="학교 이메일로 인증 코드를 받아 가입해요 (목업)">학교 이메일로 가입하기</button>
+      </div>
+      <button type="button" class="textlink" style="align-self:center;color:var(--muted)" data-go="home">로그인 없이 가이드 보기</button>
+    </form>
+  </section>
+
+  <!-- PRICE CHECK: 사진으로 가격 확인 (app/lib 의 Price Lens 기능과 같은 데이터·규칙) -->
+  <section class="screen" data-screen="pricecheck" aria-label="사진으로 가격 확인">
+    <header class="appbar back">
+      <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 data-en="Photo price check">사진으로 가격 확인</h1>
+    </header>
+    <div class="scroll" id="plBody"></div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="tabbar" id="tabbar" aria-label="주요 메뉴">
+    <button type="button" data-go="guides"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span data-en="Guides">가이드</span></button>
+    <button type="button" data-go="campus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-en="Campus">캠퍼스</span></button>
+    <button type="button" data-go="home"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span data-en="Home">홈</span></button>
+    <button type="button" data-go="qlist"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-en="Community">커뮤니티</span></button>
+    <button type="button" data-go="my"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>My</span></button>
+  </nav>
+
+  <!-- SIDE DRAWER: 오늘의 MZ 단어 + 메뉴 -->
+  <div class="drawer-bg" id="drawerBg" data-act="drawerclose"></div>
+  <aside class="drawer" id="drawer" aria-label="메뉴" inert>
+    <div class="drawer-head">
+      <b style="font-size:16px" data-en="Menu">메뉴</b>
+      <button type="button" class="iconbtn" data-act="drawerclose" id="drawerClose" aria-label="메뉴 닫기"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <section class="word" id="mzWord" aria-label="오늘의 MZ 단어"></section>
+      <nav class="menu" aria-label="화면 이동">
+        <button type="button" data-go="home"><b style="font-weight:500" data-en="Home">홈</b></button>
+        <button type="button" data-go="guides"><b style="font-weight:500" data-en="Guides">가이드</b></button>
+        <button type="button" data-act="open" data-screen-to="pricecheck"><b style="font-weight:500" data-en="Photo price check">사진으로 가격 확인</b></button>
+        <button type="button" data-go="campus"><b style="font-weight:500" data-en="Campus · Map">캠퍼스 · 지도</b></button>
+        <button type="button" data-go="qlist"><b style="font-weight:500" data-en="Community">커뮤니티</b></button>
+        <button type="button" data-go="my"><b style="font-weight:500">My</b></button>
+        <button type="button" data-act="open" data-screen-to="notif"><b style="font-weight:500" data-en="Notifications">알림</b></button>
+        <button type="button" data-act="open" data-screen-to="settings"><b style="font-weight:500" data-en="Settings">설정</b></button>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+</div>
+
+<!-- ===================== ADMIN ===================== -->
+<div class="hidden" id="admin" style="padding:0 16px">
+<div class="admin">
+  <div class="admin-banner" role="note">가이드 목록은 서버 DB에서 읽어요(GET /api/content). 질문·도우미 신청은 목업이에요.</div>
+  <header class="admin-head"><b style="font-size:18px">유학생 도우미 · 관리자</b><span class="muted">[관리자 이름]</span></header>
+  <div class="admin-body">
+    <nav class="admin-nav" aria-label="관리 메뉴">
+      <button type="button" aria-current="page">가이드 관리</button>
+      <button type="button" data-act="mock" data-msg="공지·학사 일정 화면은 권한 명세 후 만들어요">공지·학사 일정</button>
+      <button type="button" data-act="mock" data-msg="질문 관리 화면은 권한 명세 후 만들어요">질문 관리</button>
+      <button type="button" data-act="mock" data-msg="학생 도우미 관리 화면은 권한 명세 후 만들어요">학생 도우미 관리</button>
+    </nav>
+    <main class="admin-main">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <h1 style="margin:0;font-size:22px">가이드 관리</h1>
+        <button type="button" class="btn" data-act="mock" data-msg="가이드 작성 화면은 권한 명세 후 만들어요">새 가이드 작성</button>
+      </div>
+      <div class="stats" id="stats"></div>
+      <section class="card" aria-labelledby="gtTitle">
+        <h2 class="sec" id="gtTitle">가이드 목록</h2>
+        <div class="tablewrap" style="max-height:460px;overflow-y:auto">
+          <table>
+            <thead><tr><th scope="col">제목</th><th scope="col">카테고리</th><th scope="col">범위</th><th scope="col">번역</th><th scope="col">출처</th><th scope="col">마지막 확인</th><th scope="col">상태</th></tr></thead>
+            <tbody id="gtable"></tbody>
+          </table>
+        </div>
+      </section>
+      <div class="two">
+        <section class="card" aria-labelledby="uaTitle">
+          <h2 class="sec" id="uaTitle">답변 대기 질문</h2>
+          <div id="unanswered" style="display:flex;flex-direction:column;gap:8px"></div>
+        </section>
+        <section class="card" aria-labelledby="hpTitle">
+          <h2 class="sec" id="hpTitle">도우미 신청</h2>
+          <div class="row">
+            <span class="t"><b>[신청자 이름]</b><span class="muted small">사용 가능 언어: 한국어, 영어 · <span id="helperStatus">대기 중</span></span></span>
+            <span style="display:flex;gap:6px" id="helperBtns">
+              <button type="button" class="btn sm" data-act="helper" data-v="approved">승인</button>
+              <button type="button" class="btn sm neutral" data-act="helper" data-v="rejected">거절</button>
+            </span>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</div>
+
+</body>
+</html>

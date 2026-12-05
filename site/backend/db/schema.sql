@@ -1,0 +1,161 @@
+-- 유학생 도우미 · 사진 가격 확인 DB 스키마 (Neon PostgreSQL)
+-- 재실행해도 안전하다 (IF NOT EXISTS). data-model.md 와 같다.
+
+CREATE TABLE IF NOT EXISTS price_sources (
+  id      text PRIMARY KEY,
+  title   text NOT NULL,
+  title_en text NOT NULL,
+  url     text NOT NULL,
+  as_of   text NOT NULL,
+  note    text NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS items (
+  id            text PRIMARY KEY CHECK (id ~ '^[a-z0-9_]+$'),
+  name_en       text NOT NULL CHECK (length(trim(name_en)) > 0),
+  name_ko       text NOT NULL CHECK (length(trim(name_ko)) > 0),
+  category      text NOT NULL CHECK (category IN ('snack', 'korean', 'chinese', 'western', 'drink')),
+  unit_en       text NOT NULL,
+  unit_ko       text NOT NULL,
+  ref_min       integer NOT NULL CHECK (ref_min > 0),
+  ref_max       integer NOT NULL,
+  comparable    boolean NOT NULL,
+  official      jsonb,
+  local_samples jsonb NOT NULL DEFAULT '[]'::jsonb,
+  retrieved_on  date NOT NULL,
+  CHECK (ref_max >= ref_min)
+);
+
+-- 프랜차이즈 표준가격: 브랜드별 공식 메뉴 가격의 출처 (가격 자체는 items.brand_prices)
+CREATE TABLE IF NOT EXISTS brands (
+  id          text PRIMARY KEY CHECK (id ~ '^[a-z0-9_]+$'),
+  name_ko     text NOT NULL,
+  name_en     text NOT NULL,
+  kind        text NOT NULL CHECK (kind IN ('cafe', 'chicken')),
+  price_type  text NOT NULL CHECK (price_type IN ('list', 'recommended')),  -- 정가 / 권장소비자가
+  url         text NOT NULL,
+  source_type text NOT NULL,
+  as_of       text NOT NULL,
+  note        text NOT NULL DEFAULT ''
+);
+
+-- [{ brand, menu, size, price }] — 기존 DB에도 안전하게 추가된다
+ALTER TABLE items ADD COLUMN IF NOT EXISTS brand_prices jsonb NOT NULL DEFAULT '[]'::jsonb;
+-- 프랜차이즈 메뉴(커피·치킨 등): 브랜드마다 가격이 달라 참고 범위로 높음/낮음을 판정하지 않는다
+ALTER TABLE items ADD COLUMN IF NOT EXISTS franchise boolean NOT NULL DEFAULT false;
+
+CREATE TABLE IF NOT EXISTS price_reports (
+  id         bigserial PRIMARY KEY,
+  item_id    text NOT NULL REFERENCES items (id),
+  price_krw  integer NOT NULL CHECK (price_krw BETWEEN 100 AND 500000),
+  shop_name  text CHECK (shop_name IS NULL OR length(shop_name) BETWEEN 1 AND 40),
+  area       text CHECK (area IS NULL OR length(area) BETWEEN 1 AND 20),
+  code_hash  text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS price_reports_item_time ON price_reports (item_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS usage (
+  day   date NOT NULL,
+  scope text NOT NULL,
+  kind  text NOT NULL CHECK (kind IN ('recognize', 'report')),
+  count integer NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, scope, kind)
+);
+
+-- ===== 생활 가이드 콘텐츠 =====
+-- 원본은 db/app_data.json, db/slang_words.json 이고 db:setup 이 그대로 반영한다 (lib/app-content.js).
+-- 웹앱은 GET /api/content 로 이 테이블들을 읽는다 (lib/app-content.js loadAppContent).
+
+-- 가이드·연락처의 근거 자료. 메뉴 가격 출처(price_sources)와 별개
+CREATE TABLE IF NOT EXISTS info_sources (
+  id            text PRIMARY KEY,
+  title         text NOT NULL,
+  title_en      text NOT NULL,
+  url           text NOT NULL,
+  source_type   text NOT NULL,
+  researched_on date NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS guide_categories (
+  name_ko    text PRIMARY KEY,
+  name_en    text NOT NULL,
+  sort_order integer NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS guides (
+  id             text PRIMARY KEY CHECK (id ~ '^[a-z0-9_]+[.][a-z0-9_]+$'),
+  category       text NOT NULL REFERENCES guide_categories (name_ko),
+  title_ko       text NOT NULL,
+  title_en       text NOT NULL,
+  action_ko      text NOT NULL,
+  action_en      text NOT NULL,
+  show_phrase_ko text NOT NULL,
+  show_phrase_en text NOT NULL,
+  source_ids     text[] NOT NULL DEFAULT '{}',
+  scope          text NOT NULL CHECK (scope IN ('south_korea', 'kangnam_yongin')),
+  reviewed_on    date NOT NULL,
+  sort_order     integer NOT NULL
+);
+
+-- 기관 연락처와 캠퍼스 장소. foreign_language_support 가 NULL 이면 미확인 (지원 안 함이 아니다).
+-- 일부 항목에만 있는 값(주소·운영시간·이메일 등)은 details 에 원래 키 그대로 둔다.
+CREATE TABLE IF NOT EXISTS contacts (
+  id                       text PRIMARY KEY CHECK (id ~ '^(contact|place)[.][a-z0-9_]+$'),
+  name_ko                  text NOT NULL,
+  name_en                  text NOT NULL,
+  phone                    text,
+  foreign_language_support text,
+  source_ids               text[] NOT NULL DEFAULT '{}',
+  reviewed_on              date NOT NULL,
+  details                  jsonb NOT NULL DEFAULT '{}'::jsonb,
+  sort_order               integer NOT NULL
+);
+
+-- 동네 가게 메뉴가 표본. needs_business_confirmation 은 관리자 검수 전이라 현재가로 보여주지 않는다.
+CREATE TABLE IF NOT EXISTS price_samples (
+  id                text PRIMARY KEY,
+  business_ko       text NOT NULL,
+  address_ko        text NOT NULL,
+  menu_ko           text NOT NULL,
+  menu_en           text NOT NULL,
+  amount_krw        integer NOT NULL CHECK (amount_krw > 0),
+  source_ids        text[] NOT NULL DEFAULT '{}',
+  source_data_as_of date NOT NULL,
+  status            text NOT NULL
+);
+
+-- 같은 뜻의 검색어 묶음 (예: 외국인등록증 / Residence Card / ARC)
+CREATE TABLE IF NOT EXISTS search_terms (
+  group_no integer PRIMARY KEY,
+  terms    text[] NOT NULL CHECK (cardinality(terms) > 0)
+);
+
+-- 아직 수집하지 못한 현장 조사 계획
+CREATE TABLE IF NOT EXISTS fieldwork (
+  id                   integer PRIMARY KEY,
+  target               text NOT NULL,
+  fields_ko            text NOT NULL,
+  collection_method_ko text NOT NULL,
+  status               text NOT NULL
+);
+
+-- 신조어 카드
+CREATE TABLE IF NOT EXISTS slang_words (
+  word       text PRIMARY KEY,
+  full_form  text,
+  meaning_ko text NOT NULL,
+  meaning_en text NOT NULL,
+  example_ko text,
+  example_en text,
+  tip_ko     text,
+  tip_en     text,
+  sort_order integer NOT NULL
+);
+
+-- 문서 단위 값 (schema_version, researched_on, publication_rules_ko, review_submission_schema 등)
+CREATE TABLE IF NOT EXISTS app_meta (
+  key   text PRIMARY KEY,
+  value jsonb NOT NULL
+);

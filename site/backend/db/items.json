@@ -1,0 +1,270 @@
+{
+  "retrievedOn": "2026-12-04",
+  "sources": {
+    "official": {
+      "title": "한국소비자원 참가격 · 지역별 외식비 (2026년 10월)",
+      "titleEn": "Korea Consumer Agency price survey · Dining-out prices by region (Oct 2026)",
+      "url": "https://www.price.go.kr/tprice/portal/servicepriceinfo/dineoutprice/dineOutPriceList.do",
+      "asOf": "2026-10",
+      "note": "시·도 지자체 표본 조사 평균. 시·도마다 조사 대상이 달라 지역 간 단순 비교에는 한계가 있다(원문 안내)."
+    },
+    "local": {
+      "title": "행정안전부 착한가격업소 · 경기 용인시 기흥구 (2026-09-30 기준)",
+      "titleEn": "Ministry of the Interior Good-Price Businesses · Giheung-gu, Yongin (as of 2026-09-30)",
+      "url": "https://statnorth.kr/good-price/%EA%B2%BD%EA%B8%B0/%EC%9A%A9%EC%9D%B8%EC%8B%9C-%EA%B8%B0%ED%9D%A5%EA%B5%AC",
+      "asOf": "2026-09-30",
+      "note": "강남대(구갈동)가 있는 기흥구의 착한가격업소 35곳 중 음식점 32곳의 신고 메뉴 가격. 착한가격업소는 가격이 저렴해 지정된 가게라 일반 가게보다 쌀 수 있다."
+    },
+    "web": {
+      "title": "웹 공개 메뉴 가격 · 강남대 주변 일반 가게 (다이닝코드 메뉴·후기)",
+      "titleEn": "Menu prices published on the web · regular shops near Kangnam Univ. (Diningcode menus and reviews)",
+      "url": "https://www.diningcode.com/",
+      "asOf": "2026-12-04",
+      "note": "가게별 출처 링크와 자료 날짜(메뉴판·후기 날짜)를 각 가격에 따로 둔다. 매장 가격만, 2025년 이후 자료만, 1인분 기준이 다른 메뉴(그램 수 다름, 세트)는 넣지 않았다. 다이닝코드는 올해 날짜에 연도를 표시하지 않아, 연도 없는 날짜는 2026년으로 기록했다."
+    }
+  },
+  "items": [
+    {
+      "id": "naengmyeon", "nameEn": "Naengmyeon (cold noodles)", "nameKo": "냉면", "category": "korean", "unitEn": "1 bowl", "unitKo": "1그릇",
+      "official": { "gyeonggi": 10931, "seoul": 12692, "regionMin": 9714, "regionMax": 12692, "regionCount": 16 },
+      "local": [
+        { "shop": "산골칡냉면", "dong": "구갈동", "menu": "물냉면", "price": 8000 },
+        { "shop": "설악칡냉면", "dong": "구갈동", "menu": "물냉면", "price": 7000 },
+        { "shop": "한방순대국", "dong": "구갈동", "menu": "물냉면", "price": 7000 },
+        { "shop": "소이냉면", "dong": "보정동", "menu": "냉면", "price": 8500 },
+        { "shop": "표씨네 김밥집", "dong": "보라동", "menu": "냉면", "price": 7000 }
+      ]
+    },
+    {
+      "id": "bibimbap", "nameEn": "Bibimbap (mixed rice bowl)", "nameKo": "비빔밥", "category": "korean", "unitEn": "1 bowl", "unitKo": "1그릇",
+      "official": { "gyeonggi": 9979, "seoul": 12077, "regionMin": 9000, "regionMax": 12100, "regionCount": 16 },
+      "local": []
+    },
+    {
+      "id": "kimchi_jjigae", "nameEn": "Kimchi jjigae (kimchi stew with rice)", "nameKo": "김치찌개", "category": "korean", "unitEn": "1 serving with rice", "unitKo": "1인분(백반)",
+      "official": { "gyeonggi": 8841, "seoul": 8846, "regionMin": 8278, "regionMax": 10600, "regionCount": 16 },
+      "local": [
+        { "shop": "한방순대국", "dong": "구갈동", "menu": "김치찌개", "price": 8000 },
+        { "shop": "명주골", "dong": "보정동", "menu": "김치찌개", "price": 8000 },
+        { "shop": "음성농장", "dong": "중동", "menu": "김치찌개", "price": 8000 }
+      ]
+    },
+    {
+      "id": "samgyeopsal", "nameEn": "Samgyeopsal (grilled pork belly)", "nameKo": "삼겹살", "category": "korean", "unitEn": "200 g", "unitKo": "200g",
+      "official": { "gyeonggi": 18201, "seoul": 21406, "regionMin": 15670, "regionMax": 21406, "regionCount": 16 },
+      "local": [
+        { "shop": "돈키호테돌삼겹살", "dong": "구갈동", "menu": "삼겹살(200g)", "price": 16000 },
+        { "shop": "고향마을", "dong": "공세동", "menu": "삼겹살 200g", "price": 17000 },
+        { "shop": "할매솥뚜껑삼겹살 기흥구청점", "dong": "구갈동", "menu": "흑돼지숙성 삼겹살(200g)", "price": 11000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=jvYL79g2FlAy", "date": "2026-06-20" }
+      ]
+    },
+    {
+      "id": "jajangmyeon", "nameEn": "Jajangmyeon (black bean noodles)", "nameKo": "짜장면", "category": "chinese", "unitEn": "1 bowl", "unitKo": "1그릇",
+      "official": { "gyeonggi": 7621, "seoul": 7808, "regionMin": 6846, "regionMax": 7808, "regionCount": 16 },
+      "local": [
+        { "shop": "신상하이 짬뽕", "dong": "구갈동", "menu": "짜장면", "price": 6000 },
+        { "shop": "황제짜장", "dong": "신갈동", "menu": "짜장면", "price": 6000 },
+        { "shop": "신삼국지", "dong": "보라동", "menu": "짜장면", "price": 6000 },
+        { "shop": "팔선생", "dong": "보정동", "menu": "짜장면", "price": 6000 },
+        { "shop": "짜마차이나", "dong": "서천동", "menu": "짜장면", "price": 6500 },
+        { "shop": "중화반점", "dong": "구갈동", "menu": "짜장면", "price": 8000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=9yHWlusHmeKQ", "date": "2026-11-01" },
+        { "shop": "도야짬뽕 기흥구청점", "dong": "구갈동", "menu": "도야짜장", "price": 7000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=KHIbERrLTfiE", "date": "2026-10-28" },
+        { "shop": "못난이찹쌀탕수육", "dong": "구갈동", "menu": "짜장면", "price": 7000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=CdVxXYo0MRUe", "date": "2025-02-03" },
+        { "shop": "메이탄 AK&기흥점", "dong": "구갈동", "menu": "메이탄 짜장", "price": 9000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=O776BGt5RxIM", "date": "2026-11-17" }
+      ]
+    },
+    {
+      "id": "samgyetang", "nameEn": "Samgyetang (ginseng chicken soup)", "nameKo": "삼계탕", "category": "korean", "unitEn": "1 bowl", "unitKo": "1그릇",
+      "official": { "gyeonggi": 17690, "seoul": 18192, "regionMin": 15714, "regionMax": 18192, "regionCount": 16 },
+      "local": [
+        { "shop": "서울녹각삼계탕", "dong": "상갈동", "menu": "녹각삼계탕", "price": 14000 }
+      ]
+    },
+    {
+      "id": "kalguksu", "nameEn": "Kalguksu (knife-cut noodle soup)", "nameKo": "칼국수", "category": "korean", "unitEn": "1 bowl", "unitKo": "1그릇",
+      "official": { "gyeonggi": 9845, "seoul": 10038, "regionMin": 7583, "regionMax": 10375, "regionCount": 16 },
+      "local": [
+        { "shop": "총각손칼국수", "dong": "신갈동", "menu": "칼국수", "price": 7000 },
+        { "shop": "상갈분식", "dong": "상갈동", "menu": "칼국수", "price": 7000 },
+        { "shop": "소이냉면", "dong": "보정동", "menu": "손칼국수", "price": 7500 },
+        { "shop": "고모네칼국수", "dong": "마북동", "menu": "손칼국수", "price": 6000 },
+        { "shop": "초가집손칼국수", "dong": "구갈동", "menu": "손칼국수", "price": 8000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=KcbFhyEegAtT", "date": "2026-04-25" },
+        { "shop": "우리김밥", "dong": "구갈동", "menu": "칼국수", "price": 7000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=eUEfL1pBA9Z7", "date": "2026-06-13" },
+        { "shop": "대덕골보쌈칼국수 기흥구청점", "dong": "구갈동", "menu": "바지락칼국수", "price": 9000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=YXaJz7Lp5KKK", "date": "2026-11-14" }
+      ]
+    },
+    {
+      "id": "gimbap", "nameEn": "Gimbap (seaweed rice roll)", "nameKo": "김밥", "category": "snack", "unitEn": "1 roll", "unitKo": "1줄",
+      "official": { "gyeonggi": 3786, "seoul": 3923, "regionMin": 2944, "regionMax": 3923, "regionCount": 16 },
+      "local": [
+        { "shop": "기흥역 국수", "dong": "구갈동", "menu": "김밥", "price": 3500 },
+        { "shop": "우리김밥", "dong": "구갈동", "menu": "야채김밥", "price": 3800, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=eUEfL1pBA9Z7", "date": "2026-10-19" },
+        { "shop": "김밥천국 강남대점", "dong": "구갈동", "menu": "원조김밥", "price": 4000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=4821wP8uk3Pe", "date": "2025-12-31" }
+      ]
+    },
+    {
+      "id": "jjamppong", "nameEn": "Jjamppong (spicy seafood noodle soup)", "nameKo": "짬뽕", "category": "chinese", "unitEn": "1 bowl", "unitKo": "1그릇",
+      "official": null,
+      "local": [
+        { "shop": "신상하이 짬뽕", "dong": "구갈동", "menu": "짬뽕", "price": 8000 },
+        { "shop": "청궁", "dong": "구갈동", "menu": "짬뽕", "price": 9000 },
+        { "shop": "신삼국지", "dong": "보라동", "menu": "짬뽕", "price": 7000 },
+        { "shop": "짜마차이나", "dong": "서천동", "menu": "짬뽕", "price": 8000 },
+        { "shop": "중화반점", "dong": "구갈동", "menu": "삼선짬뽕", "price": 11000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=9yHWlusHmeKQ", "date": "2026-11-01" },
+        { "shop": "도야짬뽕 기흥구청점", "dong": "구갈동", "menu": "해물짬뽕", "price": 12000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=KHIbERrLTfiE", "date": "2026-10-25" },
+        { "shop": "하오츠", "dong": "상갈동", "menu": "삼선짬뽕", "price": 11000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=T7UN1Yng9IdB", "date": "2026-11-15" },
+        { "shop": "황제바지락짬뽕 용인점", "dong": "상갈동", "menu": "새우짬뽕", "price": 11000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=fU0dCEDzN6JM", "date": "2026-11-08" },
+        { "shop": "메이탄 AK&기흥점", "dong": "구갈동", "menu": "메이탄 짬뽕", "price": 12000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=O776BGt5RxIM", "date": "2026-11-17" }
+      ]
+    },
+    {
+      "id": "bokkeumbap", "nameEn": "Bokkeumbap (Chinese-style fried rice)", "nameKo": "볶음밥", "category": "chinese", "unitEn": "1 plate", "unitKo": "1인분",
+      "official": null,
+      "local": [
+        { "shop": "팔선생", "dong": "보정동", "menu": "새우볶음밥", "price": 7000 },
+        { "shop": "팔선생", "dong": "보정동", "menu": "소고기 볶음밥", "price": 7000 },
+        { "shop": "중화반점", "dong": "구갈동", "menu": "야채볶음밥", "price": 9000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=9yHWlusHmeKQ", "date": "2026-11-01" },
+        { "shop": "메이탄 AK&기흥점", "dong": "구갈동", "menu": "건강식 마늘볶음밥", "price": 11000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=O776BGt5RxIM", "date": "2026-11-17" },
+        { "shop": "황제바지락짬뽕 용인점", "dong": "상갈동", "menu": "새우볶음밥", "price": 11000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=fU0dCEDzN6JM", "date": "2026-11-27" }
+      ]
+    },
+    {
+      "id": "doenjang_jjigae", "nameEn": "Doenjang jjigae (soybean paste stew)", "nameKo": "된장찌개", "category": "korean", "unitEn": "1 serving with rice", "unitKo": "1인분",
+      "official": null,
+      "local": [
+        { "shop": "음성농장", "dong": "중동", "menu": "된장찌개", "price": 8000 }
+      ]
+    },
+    {
+      "id": "sundubu_jjigae", "nameEn": "Sundubu jjigae (soft tofu stew)", "nameKo": "순두부찌개", "category": "korean", "unitEn": "1 serving with rice", "unitKo": "1인분",
+      "official": null,
+      "local": [
+        { "shop": "명주골", "dong": "보정동", "menu": "순두부찌개", "price": 8000 }
+      ]
+    },
+    {
+      "id": "jeyuk_ssambap", "nameEn": "Jeyuk ssambap (spicy pork with lettuce wraps and rice)", "nameKo": "제육쌈밥", "category": "korean", "unitEn": "1 serving", "unitKo": "1인분",
+      "official": null,
+      "local": [
+        { "shop": "건강쌈밥집", "dong": "보정동", "menu": "제육쌈밥", "price": 12000 },
+        { "shop": "흥덕밥집", "dong": "영덕동", "menu": "제육쌈밥(150g)", "price": 12000 },
+        { "shop": "성산식당", "dong": "구갈동", "menu": "제육쌈밥", "price": 11000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=1uqldHaHYAEu", "date": "2026-09-06" }
+      ]
+    },
+    {
+      "id": "dwaeji_galbi", "nameEn": "Yangnyeom dwaeji galbi (marinated pork ribs)", "nameKo": "양념돼지갈비", "category": "korean", "unitEn": "150 g", "unitKo": "150g",
+      "official": null,
+      "local": [
+        { "shop": "고량화로", "dong": "서천동", "menu": "양념돼지갈비(150g)", "price": 11250 }
+      ]
+    },
+    {
+      "id": "donkatsu", "nameEn": "Donkatsu (pork cutlet)", "nameKo": "돈까스", "category": "western", "unitEn": "1 serving", "unitKo": "1인분",
+      "official": null,
+      "local": [
+        { "shop": "돈까스 담다", "dong": "보정동", "menu": "돈까스", "price": 8500 },
+        { "shop": "연이밥상", "dong": "신갈동", "menu": "돈까스", "price": 10000 },
+        { "shop": "표씨네 김밥집", "dong": "보라동", "menu": "돈까스", "price": 8000 },
+        { "shop": "산골칡냉면", "dong": "구갈동", "menu": "등심왕돈까스", "price": 11000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=xmjOS5vjngMv", "date": "2026-05-29" },
+        { "shop": "미소야 용인구갈점", "dong": "구갈동", "menu": "로스카츠", "price": 11000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=DZj2b2tjWXmD", "date": "2026-07-28" },
+        { "shop": "고봉민김밥 용인구갈점", "dong": "구갈동", "menu": "고봉민돈까스", "price": 8000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=rfXjkvtrKuSc", "date": "2025-02-25" },
+        { "shop": "호식당 강남대점", "dong": "구갈동", "menu": "수제 생 등심 돈까스(2조각)", "price": 12000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=yuroQE6kc0yj", "date": "2026-09-03" }
+      ]
+    },
+    {
+      "id": "janchi_guksu", "nameEn": "Janchi guksu (warm noodle soup)", "nameKo": "잔치국수", "category": "snack", "unitEn": "1 bowl", "unitKo": "1그릇",
+      "official": null,
+      "local": [
+        { "shop": "기흥역 국수", "dong": "구갈동", "menu": "멸치국수(잔치국수)", "price": 7000 },
+        { "shop": "생국수본가", "dong": "구갈동", "menu": "잔치국수", "price": 5900 },
+        { "shop": "곱빼기국수가게", "dong": "구갈동", "menu": "멸치국수", "price": 5500, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=z2CjI9zmi6vy", "date": "2025-02-08" }
+      ]
+    },
+    {
+      "id": "manduguk", "nameEn": "Manduguk (dumpling soup)", "nameKo": "만둣국", "category": "snack", "unitEn": "1 bowl", "unitKo": "1그릇",
+      "official": null,
+      "local": [
+        { "shop": "상갈분식", "dong": "상갈동", "menu": "만두국", "price": 7000 }
+      ]
+    },
+    {
+      "id": "sundaeguk", "nameEn": "Sundaeguk (blood sausage soup)", "nameKo": "순대국", "category": "korean", "unitEn": "1 bowl", "unitKo": "1그릇",
+      "official": null,
+      "local": [
+        { "shop": "한방순대국", "dong": "구갈동", "menu": "순대국", "price": 8000 },
+        { "shop": "할매순대국 강남대점", "dong": "구갈동", "menu": "순대국", "price": 8000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=aTVIHafA81aw", "date": "2025-12-02" }
+      ]
+    },
+    {
+      "id": "ppyeo_haejangguk", "nameEn": "Ppyeo haejangguk (pork bone soup)", "nameKo": "뼈해장국", "category": "korean", "unitEn": "1 bowl", "unitKo": "1그릇",
+      "official": null,
+      "local": [
+        { "shop": "진안집", "dong": "보라동", "menu": "뼈해장국", "price": 8000 },
+        { "shop": "할매순대국 강남대점", "dong": "구갈동", "menu": "뼈해장국", "price": 10000, "source": "web", "url": "https://www.diningcode.com/profile.php?rid=aTVIHafA81aw", "date": "2025-12-02" }
+      ]
+    },
+    {
+      "id": "kongnamul_gukbap", "nameEn": "Kongnamul gukbap (bean sprout rice soup)", "nameKo": "콩나물국밥", "category": "korean", "unitEn": "1 bowl", "unitKo": "1그릇",
+      "official": null,
+      "local": [
+        { "shop": "콩사랑 콩나물국밥", "dong": "보라동", "menu": "콩나물국밥", "price": 6000 }
+      ]
+    },
+    {
+      "id": "americano", "nameEn": "Americano (coffee)", "nameKo": "아메리카노", "category": "drink", "unitEn": "1 cup", "unitKo": "1잔",
+      "franchise": true,
+      "official": null,
+      "local": [
+        { "shop": "더 호두 그리고 커피", "dong": "구갈동", "menu": "아메리카노", "price": 2900 },
+        { "shop": "한국커피", "dong": "구갈동", "menu": "아이스 아메리카노", "price": 2000 },
+        { "shop": "비긴스 까페", "dong": "중동", "menu": "아이스 아메리카노", "price": 2500 },
+        { "shop": "빵이좋아호텔", "dong": "마북동", "menu": "아메리카노", "price": 1500 }
+      ]
+    },
+    {
+      "id": "cafe_latte", "nameEn": "Cafe latte", "nameKo": "카페라테", "category": "drink", "unitEn": "1 cup", "unitKo": "1잔",
+      "franchise": true,
+      "official": null,
+      "local": [
+        { "shop": "한국커피", "dong": "구갈동", "menu": "아이스 까페라떼", "price": 3000 },
+        { "shop": "비긴스 까페", "dong": "중동", "menu": "아이스 까페라떼", "price": 3800 }
+      ]
+    },
+    {
+      "id": "fried_chicken", "nameEn": "Korean fried chicken (plain)", "nameKo": "후라이드치킨", "category": "korean", "unitEn": "1 whole chicken", "unitKo": "1마리",
+      "official": null,
+      "local": [],
+      "brand": [
+        { "brand": "kyochon", "menu": "후라이드한마리", "size": "한마리", "price": 21000 }
+      ]
+    },
+    {
+      "id": "yangnyeom_chicken", "nameEn": "Yangnyeom chicken (sweet and spicy sauce)", "nameKo": "양념치킨", "category": "korean", "unitEn": "1 whole chicken", "unitKo": "1마리",
+      "official": null,
+      "local": [],
+      "brand": [
+        { "brand": "kyochon", "menu": "양념치킨한마리", "size": "한마리", "price": 22000 }
+      ]
+    },
+    {
+      "id": "oven_chicken", "nameEn": "Oven-roasted chicken", "nameKo": "오븐구이 치킨", "category": "korean", "unitEn": "1 whole chicken", "unitKo": "1마리",
+      "official": null,
+      "local": [],
+      "brand": [
+        { "brand": "goobne", "menu": "New 오리지널", "size": "한마리", "price": 17900 }
+      ]
+    }
+  ],
+  "brands": {
+    "kyochon": {
+      "nameKo": "교촌치킨", "nameEn": "Kyochon Chicken", "kind": "chicken", "priceType": "recommended",
+      "url": "https://www.kyochon.com/menu/chicken.asp", "sourceType": "official", "asOf": "2026-12-04",
+      "note": "교촌치킨 공식 메뉴의 권장소비자가격. 공식 안내: 매장마다 판매 가격이 다를 수 있다."
+    },
+    "goobne": {
+      "nameKo": "굽네치킨", "nameEn": "Goobne Chicken", "kind": "chicken", "priceType": "recommended",
+      "url": "https://www.goobne.co.kr/menu/menu_list_p", "sourceType": "official", "asOf": "2026-12-04",
+      "note": "굽네치킨 공식 메뉴의 권장소비자가. 매장마다 판매 가격이 다를 수 있다."
+    }
+  }
+}

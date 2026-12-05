@@ -1,0 +1,25 @@
+# Claude Code 로컬 설정 (개인 설정/인증정보 유출 방지)
+.claude/settings.local.json
+
+# 공통
+node_modules/
+.env
+.env.*
+!.env.example
+.vercel/
+dist/
+build/
+.DS_Store
+Thumbs.db
+
+# Flutter
+.dart_tool/
+.flutter-plugins-dependencies
+app/build/
+app/android/local.properties
+app/android/.gradle/
+*.iml
+
+# Secrets
+*.env
+secrets*

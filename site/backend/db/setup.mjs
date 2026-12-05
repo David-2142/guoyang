@@ -4,7 +4,7 @@
 // 사용: site/.env 에 DATABASE_URL 을 넣고 npm run db:setup
 //       로컬 DB(npm run db:local)든 Neon 이든 같은 명령으로 동작한다.
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { getSql, isLocalUrl } from '../lib/db.js';
 import { ENV_PATH, loadDotEnv } from '../lib/env.js';
 import { brandRowsFromSeed, itemRowsFromSeed, sourceRowsFromSeed } from '../lib/items.js';
@@ -78,7 +78,9 @@ const [{ count }] = await sql`SELECT count(*)::int AS count FROM items`;
 console.log(`items: ${rows.length} upserted, ${removed.length} removed, ${count} in table`);
 
 const readJson = (name) => JSON.parse(readFileSync(new URL(`./${name}`, import.meta.url), 'utf8'));
-const content = appContentFromSeed(readJson('app_data.json'), readJson('slang_words.json'));
+// 중국어 번역(선택): 파일이 없으면 중국어 없이 반영한다
+const zh = existsSync(new URL('./translations_zh.json', import.meta.url)) ? readJson('translations_zh.json') : null;
+const content = appContentFromSeed(readJson('app_data.json'), readJson('slang_words.json'), zh);
 for (const [table, c] of Object.entries(await syncAppContent(sql, content))) {
   console.log(`${table}: ${c.upserted} upserted, ${c.removed} removed`);
 }

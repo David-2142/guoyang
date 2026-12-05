@@ -2,7 +2,7 @@
 // (가이드 탭의 카테고리 목록 #cats 도 여기서 그린다)
 
 import { CARD_INFO } from '../cards.js';
-import { CATS, CAT_LABEL_EN, CONTACTS, D, GUIDES } from '../content.js';
+import { CATS, CAT_LABEL_EN, CAT_LABEL_ZH, CONTACTS, D, GUIDES } from '../content.js';
 import { $, esc } from '../dom.js';
 import { T, catLabel, pick, scopeLabel } from '../i18n.js';
 
@@ -39,7 +39,7 @@ function searchGuides(q){
     return function(h){ return h.indexOf(t) !== -1; };
   });
   return D.guides.filter(function(g){
-    var hay = [g.title_ko, g.action_ko, g.show_phrase_ko, g.title_en, g.action_en, g.category, CAT_LABEL_EN[g.category]].join(' ').toLowerCase();
+    var hay = [g.title_ko, g.action_ko, g.show_phrase_ko, g.title_en, g.action_en, g.title_zh, g.action_zh, g.category, CAT_LABEL_EN[g.category], CAT_LABEL_ZH[g.category]].join(' ').toLowerCase();
     return matchers.some(function(m){ return m(hay); });
   });
 }
@@ -61,13 +61,13 @@ export function renderHome(){
   }).join('');
   if (q) {
     var res = searchGuides(q);
-    $('#resTitle').textContent = T('검색 결과 ' + res.length + '개', res.length + ' results');
+    $('#resTitle').textContent = T('검색 결과 ' + res.length + '개', res.length + ' results', '搜索结果 ' + res.length + ' 条');
     $('#results').innerHTML = res.length ? res.map(function(g){ return guideItem(g, true); }).join('') :
       '<li class="empty">' + T('검색 결과가 없어요. 질문하기를 이용해 보세요.', 'No results. Try asking a question.') + '</li>';
   }
   $('#cats').innerHTML = CATS.map(function(c){
     var n = D.guides.filter(function(g){ return g.category === c; }).length;
-    return '<button type="button" class="cat" data-act="cat" data-name="' + esc(c) + '"><b>' + esc(catLabel(c)) + '</b><span>' + T('가이드 ' + n + '개', n + (n > 1 ? ' guides' : ' guide')) + '</span></button>';
+    return '<button type="button" class="cat" data-act="cat" data-name="' + esc(c) + '"><b>' + esc(catLabel(c)) + '</b><span>' + T('가이드 ' + n + '개', n + (n > 1 ? ' guides' : ' guide'), n + ' 篇指南') + '</span></button>';
   }).join('');
   var emg = ['contact.police', 'contact.fire_ems', 'contact.immigration'].map(function(id){ return CONTACTS[id]; }).filter(Boolean);
   var oia = CONTACTS['place.oia'];

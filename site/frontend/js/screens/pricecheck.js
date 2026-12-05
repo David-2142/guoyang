@@ -2,7 +2,7 @@
 //   GET /api/items(메뉴·시세·학생 제보), POST /api/recognize(사진 인식), POST /api/reports(가격 제보)
 
 import { $, esc, toast } from '../dom.js';
-import { T } from '../i18n.js';
+import { T, fmtDate } from '../i18n.js';
 import { S } from '../state.js';
 /* ---------- 사진으로 가격 확인 (Price Lens · 002 서버 API) ----------
    /api/items(메뉴·시세·학생 제보), /api/recognize(사진 인식), /api/reports(가격 제보)를 쓴다.
@@ -32,7 +32,8 @@ PL.currency = (function(){
 function plFail(kind, info){ var e = new Error(kind); e.plFailure = kind; e.info = info || null; return e; }
 function plKrw(n){ return '₩' + Math.round(n).toLocaleString('en-US'); }
 function plCur(n){ var c = PL.CUR[PL.currency]; return c.sym + n.toLocaleString('en-US', {minimumFractionDigits: c.dec, maximumFractionDigits: c.dec}); }
-function plDate(d){ return S.lang === 'en' ? d.toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric'}) : d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+function plDate(d){ return fmtDate(d); }
+// 中文 화면: 품목·브랜드·출처 이름은 한국어(현장 메뉴판 표기)로, 보조 표기는 영어 (specs/003 research R9)
 function plDay(s){ return new Date(s + 'T00:00:00+09:00'); }
 function plName(i){ return S.lang === 'en' ? i.nameEn : i.nameKo; }
 function plOther(i){ return S.lang === 'en' ? i.nameKo : i.nameEn; }
@@ -173,9 +174,9 @@ function plCompareChip(c){
   if (typeof c === 'object') {
     var bn = plBrandName(c.brand), d = plKrw(c.diff), pw = plPriceWord(c.brand);
     var bm = {
-      brandsame: ['st-done', T(bn + ' ' + pw + '와 같아요', 'Same as ' + bn + ' ' + pw)],
-      brandabove: ['st-wait', T(bn + ' ' + pw + '보다 ' + d + ' 높아요', d + ' above ' + bn + ' ' + pw)],
-      brandbelow: ['st-solved', T(bn + ' ' + pw + '보다 ' + d + ' 낮아요', d + ' below ' + bn + ' ' + pw)]
+      brandsame: ['st-done', T(bn + ' ' + pw + '와 같아요', 'Same as ' + bn + ' ' + pw, '与' + bn + pw + '相同')],
+      brandabove: ['st-wait', T(bn + ' ' + pw + '보다 ' + d + ' 높아요', d + ' above ' + bn + ' ' + pw, '比' + bn + pw + '高' + d)],
+      brandbelow: ['st-solved', T(bn + ' ' + pw + '보다 ' + d + ' 낮아요', d + ' below ' + bn + ' ' + pw, '比' + bn + pw + '低' + d)]
     }[kind];
     return '<span class="chip ' + bm[0] + '" style="align-self:flex-start">' + esc(bm[1]) + '</span>';
   }
@@ -253,13 +254,13 @@ function plLocalHtml(i){
   };
   var list = function(arr, link){ return '<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px">' + arr.map(function(s){ return row(s, link); }).join('') + '</ul>'; };
   var h = '<div style="display:flex;flex-direction:column;gap:6px"><span class="legend">' +
-    T('강남대 주변 가게 ' + i.local.length + '곳', i.local.length + (i.local.length > 1 ? ' shops' : ' shop') + ' near Kangnam Univ.') + '</span>';
+    T('강남대 주변 가게 ' + i.local.length + '곳', i.local.length + (i.local.length > 1 ? ' shops' : ' shop') + ' near Kangnam Univ.', '江南大学周边店铺 ' + i.local.length + ' 家') + '</span>';
   if (web.length) {
-    h += '<span class="muted small">' + T('일반 가게 ' + web.length + '곳', web.length + ' regular ' + (web.length > 1 ? 'shops' : 'shop')) + '</span>' + list(web, true) +
+    h += '<span class="muted small">' + T('일반 가게 ' + web.length + '곳', web.length + ' regular ' + (web.length > 1 ? 'shops' : 'shop'), '普通店铺 ' + web.length + ' 家') + '</span>' + list(web, true) +
       '<p class="srcnote" style="margin:0">' + T('지도·블로그 등 웹에 공개된 매장 메뉴 가격이에요. 가게 이름을 누르면 출처, 옆의 날짜는 자료 날짜예요.', 'In-store menu prices published on the web (maps, blogs). Tap a shop for the source; the date is when it was recorded.') + '</p>';
   }
   if (good.length) {
-    h += (web.length ? '<span class="muted small">' + T('착한가격업소 ' + good.length + '곳', good.length + ' Good-Price ' + (good.length > 1 ? 'Businesses' : 'Business')) + '</span>' : '') + list(good, false) +
+    h += (web.length ? '<span class="muted small">' + T('착한가격업소 ' + good.length + '곳', good.length + ' Good-Price ' + (good.length > 1 ? 'Businesses' : 'Business'), '善价商家 ' + good.length + ' 家') + '</span>' : '') + list(good, false) +
       '<p class="srcnote" style="margin:0">' + T('용인시 기흥구 착한가격업소 신고 가격이에요. 착한가격업소는 저렴해서 지정된 가게라 일반 가게보다 쌀 수 있어요.', 'Reported prices of Good-Price Businesses in Giheung-gu, Yongin. These shops were designated for low prices, so typical shops may cost more.') +
       '<br>' + plSourceLink('local') + '</p>';
   }
@@ -274,7 +275,7 @@ function plOfficialHtml(i){
     '<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px">' +
       row(T('경기 평균', 'Gyeonggi average'), plKrw(o.gyeonggi)) +
       row(T('서울 평균', 'Seoul average'), plKrw(o.seoul)) +
-      row(T('전국 ' + o.regionCount + '개 시·도 평균 범위', 'Range of ' + o.regionCount + ' regional averages'), plRange(o.regionMin, o.regionMax)) +
+      row(T('전국 ' + o.regionCount + '개 시·도 평균 범위', 'Range of ' + o.regionCount + ' regional averages', '全国 ' + o.regionCount + ' 个市·道平均价格范围'), plRange(o.regionMin, o.regionMax)) +
     '</ul><p class="srcnote" style="margin:0">' + plSourceLink('official') + '</p></div>';
 }
 // 프랜차이즈 표준가격 목록. 사진에서 알아본 브랜드는 맨 위에 강조한다.
@@ -298,7 +299,7 @@ function plBrandHtml(i, brandId){
         (rate ? ' <span class="muted small">≈ ' + esc(plCur(bp.price * rate)) + '</span>' : '') + '</span>' +
       (note ? '<span class="srcnote">' + note + '</span>' : '') + '</div>';
   } else if (brandId) {
-    h += '<div class="notice"><p>' + esc(T(plBrandName(brandId) + '의 이 메뉴 가격 정보는 아직 없어요.', "We don't have " + plBrandName(brandId) + "'s price for this item yet.")) + '</p></div>';
+    h += '<div class="notice"><p>' + esc(T(plBrandName(brandId) + '의 이 메뉴 가격 정보는 아직 없어요.', "We don't have " + plBrandName(brandId) + "'s price for this item yet.", '暂无' + plBrandName(brandId) + '这道菜单的价格信息。')) + '</p></div>';
   } else {
     h += '<div class="notice"><p>' + T('사진에서 브랜드를 알아보지 못해 높고 낮음을 판단하지 않았어요. 프랜차이즈는 브랜드마다 가격이 달라요. 포장이나 메뉴판의 상호가 보이게 찍으면 그 브랜드 가격과 비교해 드려요.',
       "We couldn't see a brand in the photo, so we didn't judge the price. Franchise prices differ by brand. Include the box or menu board with the brand name to compare with that brand's price.") + '</p></div>';
@@ -323,9 +324,10 @@ function plConvHtml(item){
 function plReportSummaryText(r){
   r = r || {count: 0};
   if (!r.count) return T('아직 제보가 없어요. 첫 제보를 남겨 주세요.', 'No reports yet. Be the first to report.');
-  if (r.count < 3) return T('제보 ' + r.count + '건 (3건부터 중간값을 보여줘요)', r.count + (r.count > 1 ? ' reports' : ' report') + ' (median shown from 3 reports)');
+  if (r.count < 3) return T('제보 ' + r.count + '건 (3건부터 중간값을 보여줘요)', r.count + (r.count > 1 ? ' reports' : ' report') + ' (median shown from 3 reports)', '共 ' + r.count + ' 条报价（满3条显示中位数）');
   return T('제보 ' + r.count + '건 · 중간값 ' + plKrw(r.median) + ' (' + plKrw(r.min) + '–' + plKrw(r.max) + ')',
-    r.count + ' reports · median ' + plKrw(r.median) + ' (' + plKrw(r.min) + '–' + plKrw(r.max) + ')');
+    r.count + ' reports · median ' + plKrw(r.median) + ' (' + plKrw(r.min) + '–' + plKrw(r.max) + ')',
+    '共 ' + r.count + ' 条报价 · 中位数 ' + plKrw(r.median) + '（' + plKrw(r.min) + '–' + plKrw(r.max) + '）');
 }
 // 학생 제보는 공식 시세와 다른 색 상자에 따로 보여준다 (헌장 V, FR-012)
 function plReportsHtml(i){
@@ -383,7 +385,7 @@ function plMenuHtml(lines, brandId){
   var brandSrc = usedBrand ? PL.data.brands[brandId] : null;
   return '<h2 class="sec">' + T('메뉴판 가격 비교', 'Menu prices') + '</h2>' +
     (brandId ? '<span class="muted small">' + T('사진 속 브랜드: ', 'Brand in the photo: ') + '<b>' + esc(plBrandName(brandId)) + '</b></span>' : '') +
-    (known * 2 < lines.length ? '<div class="notice"><p>' + T('지원하는 메뉴(' + PL.data.items.length + '개)가 아닌 메뉴가 많아 "가격 정보 없음"이 많을 수 있어요.', 'Many dishes here are outside the ' + PL.data.items.length + ' supported dishes, so some show no data.') + '</p></div>' : '') +
+    (known * 2 < lines.length ? '<div class="notice"><p>' + T('지원하는 메뉴(' + PL.data.items.length + '개)가 아닌 메뉴가 많아 "가격 정보 없음"이 많을 수 있어요.', 'Many dishes here are outside the ' + PL.data.items.length + ' supported dishes, so some show no data.', '很多菜不在支持的 ' + PL.data.items.length + ' 道菜单内，可能会显示「无价格信息」。') + '</p></div>' : '') +
     '<ul class="qlist">' + lines.map(function(l){
       var i = l.id ? PL.data.byId[l.id] : null, bp = plBrandPrice(i, brandId);
       return '<li class="card" style="gap:6px"><b style="font-size:16px">' + esc(l.textKo) + '</b><span class="muted small">' + esc(l.nameEn) + '</span>' +
@@ -397,7 +399,7 @@ function plMenuHtml(lines, brandId){
     }).join('') + '</ul>' +
     '<p class="srcnote" style="margin:0">' + T('비교 기준: 강남대 주변 가게 가격과 경기 평균으로 만든 참고 범위의 ±10%. 공식 평균이 없고 주변 가게가 3곳 미만인 메뉴는 비교하지 않아요. 커피·치킨 같은 프랜차이즈 메뉴는 사진에서 알아본 브랜드의 공식 가격(정가·권장가)과 차액만 보여주고, 브랜드를 모르거나 공식 가격이 없으면 비교하지 않아요. 메뉴를 검색하면 가게별 가격과 출처를 볼 수 있어요.', 'Compared with the reference range (nearby shop prices and the Gyeonggi average) ±10%. Dishes without an official average and with fewer than 3 nearby shops are not compared. Franchise items such as coffee and chicken are compared only with the official (list or recommended) price of the brand seen in the photo, and not compared when no brand is seen or no official price exists. Search a dish to see shop prices and sources.') + '</p>' +
     '<p class="srcnote" style="margin:0">' + plSourceLink('official') + '<br>' + plSourceLink('local') +
-      (brandSrc ? '<br><a href="' + esc(brandSrc.url) + '" target="_blank" rel="noopener">' + esc(T(plBrandName(brandId) + ' 공식 메뉴', plBrandName(brandId) + ' official menu')) + ' ↗</a>' : '') + '</p>';
+      (brandSrc ? '<br><a href="' + esc(brandSrc.url) + '" target="_blank" rel="noopener">' + esc(T(plBrandName(brandId) + ' 공식 메뉴', plBrandName(brandId) + ' official menu', plBrandName(brandId) + ' 官方菜单')) + ' ↗</a>' : '') + '</p>';
 }
 function plResultHtml(){
   if (PL.status === 'processing') {
@@ -424,7 +426,7 @@ function plResultHtml(){
   if (r.kind === 'menu') return plMenuHtml(r.lines, r.brand);
   if (r.kind === 'unsupported') {
     return plMsg(T('가격 정보 없음', 'No price data'),
-      r.dish ? T(r.dish + '(으)로 보이지만 아직 가격 정보가 없어요.', 'We recognized ' + r.dish + ", but we don't have price data for it yet.")
+      r.dish ? T(r.dish + '(으)로 보이지만 아직 가격 정보가 없어요.', 'We recognized ' + r.dish + ", but we don't have price data for it yet.", '看起来是' + r.dish + '，但暂无价格信息。')
              : T('이 음식은 아직 가격 정보가 없어요.', "We don't have price data for this dish yet."),
       [['plsearch', T('메뉴 직접 찾기', 'Search instead'), true]]);
   }
@@ -434,7 +436,7 @@ function plResultHtml(){
 function plCodeHtml(){
   if (PL.code && !PL.codeEditing) {
     return '<div class="row" style="background:var(--surface);border:1px solid var(--line)"><span class="t"><b>' + T('접속 코드 저장됨', 'Access code saved') + '</b>' +
-      (PL.usage ? '<span class="muted small">' + T('오늘 ' + PL.usage.used + '/' + PL.usage.limit + '회 사용', 'Used ' + PL.usage.used + '/' + PL.usage.limit + ' today') + '</span>' : '') +
+      (PL.usage ? '<span class="muted small">' + T('오늘 ' + PL.usage.used + '/' + PL.usage.limit + '회 사용', 'Used ' + PL.usage.used + '/' + PL.usage.limit + ' today', '今天已使用 ' + PL.usage.used + '/' + PL.usage.limit + ' 次') + '</span>' : '') +
       '</span><button type="button" class="btn sm neutral" data-act="plcodechange">' + T('코드 변경', 'Change code') + '</button></div>';
   }
   return '<section class="card"><label for="plCode" class="legend">' + T('평가용 접속 코드', 'Access code') + '</label>' +

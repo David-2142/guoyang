@@ -43,6 +43,13 @@ button{cursor:pointer}
 .small{font-size:12px}
 h2.sec{margin:0;font-size:16px;font-weight:700}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+/* 가이드 준비물(체크 표시)·순서(번호 원) */
+.prep,.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.65}
+.prep li,.steps li{position:relative;padding-left:34px}
+.prep li::before{content:"✓";position:absolute;left:4px;top:0;font-weight:700;color:var(--accent)}
+.steps{counter-reset:step}
+.steps li{counter-increment:step}
+.steps li::before{content:counter(step);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:500;background:var(--chip);color:var(--soft)}
 .chip.outline{background:transparent;border:1px solid var(--line-strong)}
 .st-wait{background:var(--warn-bg);color:var(--warn-strong);font-weight:700}
@@ -208,3 +215,12 @@ dl.showlist dd{margin:0;font-size:24px;font-weight:700;line-height:1.4;word-brea
 .pl-photo{width:100%;max-height:220px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 .pl-price{margin:0;font-size:26px;font-weight:700;line-height:1.3}
 .pl-conv{margin:0;font-size:17px;font-weight:500}
+
+/* 언어 메뉴 · 中文 (003) */
+:lang(zh-CN) body, body:lang(zh-CN){font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei','Noto Sans KR',system-ui,sans-serif}
+.langwrap{position:relative;display:inline-flex}
+.langmenu{position:absolute;top:calc(100% + 6px);right:0;z-index:50;display:flex;flex-direction:column;min-width:140px;padding:6px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.langmenu button{min-height:48px;padding:0 14px;border:none;border-radius:8px;background:transparent;text-align:left;font-size:15px;font-weight:500;color:var(--text)}
+.langmenu button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.chip.warn{background:var(--warn-bg);color:var(--warn-strong);font-weight:700;margin-left:4px}
+.zh-notice{align-items:stretch}

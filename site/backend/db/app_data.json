@@ -527,8 +527,36 @@
    "category": "일상",
    "title_ko": "은행 계좌·체크카드 만들기",
    "title_en": "Opening a bank account and getting a check card",
-   "action_ko": "강남대 학생증 체크카드는 샬롬관 1층 KB국민은행 강남대학교 출장소에서 발급해요(창구 5~10분). 통장을 먼저 만들어야 해요. 외국인등록증이 있으면 KB스타뱅킹 앱에서 만들고 관리점으로 '강남대학교점(7751)'을 고르세요. 여권만 있으면 앱으로는 만들 수 없으니 출장소에 전화해 창구 개설과 유학생 필요서류를 확인하세요. 학생증 사진은 종합정보시스템에 등록된 사진이 쓰여요. 새 계좌는 하루 한도가 있는 금융거래한도계좌로 시작될 수 있으니 한도 해제 서류도 물어보세요.",
-   "action_en": "Kangnam University student ID check cards are issued at the KB Kookmin Bank Kangnam Univ. branch on the 1st floor of Shalom Hall (5–10 minutes at the counter). You must open an account first. If you have a Residence Card, open it in the KB Star Banking app and choose 'Kangnam University branch (7751)' as your managing branch. With only a passport you cannot use the app, so call the branch to ask about opening an account at the counter and which documents international students need. Your student ID uses the photo registered in the school's information system. A new account may start as a limited account with daily limits, so also ask which documents you need to lift the limit.",
+   "action_ko": "강남대 학생증 체크카드는 샬롬관 1층 KB국민은행 강남대학교 출장소에서 만들어요. 통장을 먼저 만들고 출장소에 가면 돼요. 학생증·도서대출·후불 교통카드를 카드 한 장으로 쓸 수 있어요.",
+   "action_en": "Kangnam University student ID check cards are made at the KB Kookmin Bank Kangnam Univ. branch on the 1st floor of Shalom Hall. Open an account first, then go to the branch. One card works as your student ID, library card and postpaid transit card.",
+   "prep_ko": [
+    "여권 원본",
+    "외국인등록증 원본 — 아직 없으면 여권만으로 되는지 출장소에 먼저 물어보세요",
+    "본인 명의 한국 휴대폰 — 국내 통신사 번호여야 앱 본인인증이 돼요(선불 유심은 안 될 수 있어요)",
+    "학생증 사진 — 학교 종합정보시스템에 등록된 사진이 카드에 들어가요",
+    "재학증명서 등 — 지점에서 요구할 수 있으니 전화할 때 같이 물어보세요"
+   ],
+   "prep_en": [
+    "Original passport",
+    "Original Residence Card (ARC) — if you don't have it yet, ask the branch first whether a passport alone is OK",
+    "A Korean phone in your name — it must be a Korean carrier number for app identity checks (prepaid SIMs may not work)",
+    "Student ID photo — the photo registered in the school's information system goes on the card",
+    "Certificate of enrollment, etc. — the branch may ask for it, so check when you call"
+   ],
+   "steps_ko": [
+    "출장소에 전화하기: 031-282-0733. 외국인 유학생이라고 말하고 필요서류, 여권만으로 되는지, 운영 시간을 물어보세요. 영어 등 외국어 상담은 KB국민은행 외국인 전용 1599-4477.",
+    "학생증 사진 확인하기: 종합정보시스템에 등록된 사진을 보고, 바꾸고 싶으면 출장소에 가기 전에 바꾸세요.",
+    "통장 만들기: 외국인등록증이 있으면 KB스타뱅킹 앱에서 만들고 관리점은 '강남대학교점(7751)'을 고르세요. 여권만 있으면 앱으로는 못 만드니 출장소 창구에서 만드세요.",
+    "출장소에서 카드 받기: 신분증을 들고 본인이 샬롬관 1층 출장소에 가세요. 창구에서 5~10분 걸려요. 후불 교통이나 해외결제가 필요하면 이때 말하세요.",
+    "이체 한도 확인하기: 새 계좌는 하루 이체·출금 한도가 있는 금융거래한도계좌로 시작될 수 있어요(ATM·모바일 하루 100만원). 한도를 풀려면 어떤 서류가 필요한지 물어보세요."
+   ],
+   "steps_en": [
+    "Call the branch: 031-282-0733. Say you are an international student and ask which documents you need, whether a passport alone is OK, and their opening hours. For help in English and other languages, call KB Kookmin Bank's foreign customer line 1599-4477.",
+    "Check your student ID photo: look at the photo in the school's information system and change it before you go if you want a different one.",
+    "Open an account: with a Residence Card, open it in the KB Star Banking app and choose 'Kangnam University branch (7751)' as your managing branch. With only a passport you can't use the app, so open it at the branch counter.",
+    "Get your card at the branch: go in person to the branch on the 1st floor of Shalom Hall with your ID. It takes 5–10 minutes at the counter. Ask for postpaid transit or overseas payments here if you need them.",
+    "Check your transfer limit: a new account may start as a limited account with daily transfer and withdrawal limits (1,000,000 won a day by ATM or mobile). Ask which documents you need to lift the limit."
+   ],
    "show_phrase_ko": "외국인 유학생인데, 생활비에 쓸 입출금 통장과 학생증 체크카드를 만들고 싶어요. 어떤 서류가 필요해요?",
    "show_phrase_en": "I am an international student. I want to open a bank account for living costs and get a student ID check card. What documents do I need?",
    "source_ids": [

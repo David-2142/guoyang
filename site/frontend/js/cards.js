@@ -6,14 +6,14 @@ import { T } from './i18n.js';
 import { go } from './nav.js';
 import { S } from './state.js';
 
-// 카드 선택지 [한국어, English]
+// 카드 선택지 [한국어, English, 中文] (flags 는 [값, 한국어, English, 中文])
 const OPT = {
-  part: [['머리','head'],['배','stomach'],['목','throat'],['가슴','chest'],['허리','lower back'],['치아','tooth'],['피부','skin'],['눈','eye'],['귀','ear']],
-  when: [['오늘','today'],['어제','yesterday'],['2~3일 전','2–3 days ago'],['일주일 이상','over a week']],
-  sym: [['열','fever'],['기침','cough'],['콧물','runny nose'],['설사','diarrhea'],['구토','vomiting'],['어지러움','dizziness'],['두드러기','hives'],['숨쉬기 힘듦','hard to breathe']],
-  preg: [['해당 없음','not applicable'],['가능성 있음','possible'],['모름',"don't know"]],
-  items: [['돼지고기','pork'],['소고기','beef'],['모든 고기','all meat'],['해산물','seafood'],['새우·게','shrimp/crab'],['견과류','tree nuts'],['땅콩','peanuts'],['달걀','eggs'],['우유·유제품','milk/dairy'],['밀가루','wheat'],['술(알코올)','alcohol']],
-  flags: [['allergy','알레르기라 조금도 안 돼요','Allergy — not even a little'],['halal','할랄만 먹어요','Halal only'],['vegan','비건이에요','Vegan']]
+  part: [['머리','head','头'],['배','stomach','肚子'],['목','throat','喉咙'],['가슴','chest','胸口'],['허리','lower back','腰'],['치아','tooth','牙齿'],['피부','skin','皮肤'],['눈','eye','眼睛'],['귀','ear','耳朵']],
+  when: [['오늘','today','今天'],['어제','yesterday','昨天'],['2~3일 전','2–3 days ago','2~3天前'],['일주일 이상','over a week','一周以上']],
+  sym: [['열','fever','发烧'],['기침','cough','咳嗽'],['콧물','runny nose','流鼻涕'],['설사','diarrhea','腹泻'],['구토','vomiting','呕吐'],['어지러움','dizziness','头晕'],['두드러기','hives','荨麻疹'],['숨쉬기 힘듦','hard to breathe','呼吸困难']],
+  preg: [['해당 없음','not applicable','不适用'],['가능성 있음','possible','有可能'],['모름',"don't know",'不清楚']],
+  items: [['돼지고기','pork','猪肉'],['소고기','beef','牛肉'],['모든 고기','all meat','所有肉类'],['해산물','seafood','海鲜'],['새우·게','shrimp/crab','虾·蟹'],['견과류','tree nuts','坚果'],['땅콩','peanuts','花生'],['달걀','eggs','鸡蛋'],['우유·유제품','milk/dairy','牛奶·乳制品'],['밀가루','wheat','面粉（小麦）'],['술(알코올)','alcohol','酒（酒精）']],
+  flags: [['allergy','알레르기라 조금도 안 돼요','Allergy — not even a little','过敏，一点都不能吃'],['halal','할랄만 먹어요','Halal only','只吃清真食品'],['vegan','비건이에요','Vegan','纯素食者']]
 };
 
 export const CARD_INFO = {
@@ -49,36 +49,43 @@ export function saveCards(){ try { localStorage.setItem(CARD_KEY, JSON.stringify
 
 /* ---------- 카드 내용 만들기 (미리보기와 크게 보여주기가 같이 씀) ---------- */
 function optEn(list, v){ var f = OPT[list].filter(function(x){ return x[0] === v; })[0]; return f ? f[1] : v; }
+function optZh(list, v){ var f = OPT[list].filter(function(x){ return x[0] === v; })[0]; return f ? f[2] : v; }
+function optsZh(list, vs){ return vs.map(function(v){ return optZh(list, v); }).join('、'); }
 
 export function cardData(type){
-  var c = S.cards[type], rows = [], linesKo = [], linesEn = [], headKo, headEn;
-  function row(ko, en, v, vEn){ if (v) rows.push({ko: ko, en: en, v: v, vEn: vEn || v}); }
+  // 직원에게 보여줄 한국어(headKo·rows.ko·linesKo)와 사용자 언어 번역(En / Zh)
+  var c = S.cards[type], rows = [], linesKo = [], linesEn = [], linesZh = [], headKo, headEn, headZh;
+  function row(ko, en, zh, v, vEn, vZh){ if (v) rows.push({ko: ko, en: en, zh: zh, v: v, vEn: vEn || v, vZh: vZh || v}); }
   if (type === 'addr') {
     headKo = '이 주소로 가 주세요. / 이 주소로 보내 주세요.';
     headEn = 'Please take me to this address. / Please deliver to this address.';
-    row('주소', 'Address', c.addr); row('건물', 'Building', c.bldg); row('호실', 'Room', c.room); row('우편번호', 'Postal code', c.zip);
+    headZh = '请送我到这个地址。/ 请寄到这个地址。';
+    row('주소', 'Address', '地址', c.addr); row('건물', 'Building', '楼名', c.bldg); row('호실', 'Room', '房间号', c.room); row('우편번호', 'Postal code', '邮政编码', c.zip);
   } else if (type === 'med') {
     headKo = '진료를 받고 싶어요. 아래 내용을 봐 주세요.';
     headEn = 'I would like to see a doctor. Please read the details below.';
-    row('아픈 곳', 'Where it hurts', c.part.join(', '), c.part.map(function(v){ return optEn('part', v); }).join(', '));
-    row('언제부터', 'Since', c.when, optEn('when', c.when));
-    row('증상', 'Symptoms', c.sym.join(', '), c.sym.map(function(v){ return optEn('sym', v); }).join(', '));
-    row('먹고 있는 약', 'Medicine I take', c.meds);
-    row('약 알레르기', 'Drug allergy', c.allergy);
-    row('임신 가능성', 'Pregnancy', c.preg, optEn('preg', c.preg));
+    headZh = '我想看病。请看下面的内容。';
+    row('아픈 곳', 'Where it hurts', '不舒服的部位', c.part.join(', '), c.part.map(function(v){ return optEn('part', v); }).join(', '), optsZh('part', c.part));
+    row('언제부터', 'Since', '从什么时候开始', c.when, optEn('when', c.when), optZh('when', c.when));
+    row('증상', 'Symptoms', '症状', c.sym.join(', '), c.sym.map(function(v){ return optEn('sym', v); }).join(', '), optsZh('sym', c.sym));
+    row('먹고 있는 약', 'Medicine I take', '正在服用的药', c.meds);
+    row('약 알레르기', 'Drug allergy', '药物过敏', c.allergy);
+    row('임신 가능성', 'Pregnancy', '怀孕可能性', c.preg, optEn('preg', c.preg), optZh('preg', c.preg));
   } else {
     headKo = '먹을 수 없는 음식이 있어요.';
     headEn = 'There is food I cannot eat.';
-    row('못 먹는 것', 'I cannot eat', c.items.join(', '), c.items.map(function(v){ return optEn('items', v); }).join(', '));
-    if (c.flags.indexOf('allergy') !== -1) { linesKo.push('알레르기가 있어서 아주 조금만 들어가도 위험해요.'); linesEn.push('I have an allergy. Even a small amount is dangerous.'); }
-    if (c.flags.indexOf('halal') !== -1) { linesKo.push('할랄 음식만 먹어요.'); linesEn.push('I only eat halal food.'); }
-    if (c.flags.indexOf('vegan') !== -1) { linesKo.push('비건이라 고기·생선·달걀·유제품을 먹지 않아요.'); linesEn.push('I am vegan: no meat, fish, eggs or dairy.'); }
+    headZh = '有我不能吃的食物。';
+    row('못 먹는 것', 'I cannot eat', '不能吃的', c.items.join(', '), c.items.map(function(v){ return optEn('items', v); }).join(', '), optsZh('items', c.items));
+    if (c.flags.indexOf('allergy') !== -1) { linesKo.push('알레르기가 있어서 아주 조금만 들어가도 위험해요.'); linesEn.push('I have an allergy. Even a small amount is dangerous.'); linesZh.push('我过敏，哪怕只放一点点也很危险。'); }
+    if (c.flags.indexOf('halal') !== -1) { linesKo.push('할랄 음식만 먹어요.'); linesEn.push('I only eat halal food.'); linesZh.push('我只吃清真食品。'); }
+    if (c.flags.indexOf('vegan') !== -1) { linesKo.push('비건이라 고기·생선·달걀·유제품을 먹지 않아요.'); linesEn.push('I am vegan: no meat, fish, eggs or dairy.'); linesZh.push('我是纯素食者，不吃肉、鱼、蛋和乳制品。'); }
     if (rows.length || linesKo.length) {
       linesKo.push('육수·소스·양념에도 들어가나요?', '같은 조리도구나 기름을 쓰나요?');
       linesEn.push('Is it in the broth, sauce or seasoning?', 'Do you use the same cooking tools or oil?');
+      linesZh.push('高汤、酱汁或调料里也有吗？', '是否使用相同的厨具或油？');
     }
   }
-  return {headKo: headKo, headEn: headEn, rows: rows, linesKo: linesKo, linesEn: linesEn, empty: !rows.length && !linesKo.length};
+  return {headKo: headKo, headEn: headEn, headZh: headZh, rows: rows, linesKo: linesKo, linesEn: linesEn, linesZh: linesZh, empty: !rows.length && !linesKo.length};
 }
 
 function cardPreviewHtml(d){
@@ -94,7 +101,7 @@ export function renderCardPreview(){ var p = $('#cardPreview'); if (p && S.cardT
 function pickGroup(field, list, multi, ariaKo, ariaEn){
   var cur = S.cards[S.cardType][field];
   return '<div class="pick" role="group" aria-label="' + esc(T(ariaKo, ariaEn)) + '">' + OPT[list].map(function(o){
-    var v = o[0], label = list === 'flags' ? T(o[1], o[2]) : T(o[0], o[1] + ' · ' + o[0]);
+    var v = o[0], label = list === 'flags' ? T(o[1], o[2], o[3]) : T(o[0], o[1] + ' · ' + o[0], o[2] + ' · ' + o[0]);
     var on = multi ? cur.indexOf(v) !== -1 : cur === v;
     return '<button type="button" data-act="pick" data-field="' + field + '" data-v="' + esc(v) + '"' + (multi ? ' data-multi="1"' : '') + ' aria-pressed="' + on + '">' + esc(label) + '</button>';
   }).join('') + '</div>';

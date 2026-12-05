@@ -1,0 +1,21 @@
+[
+  { "ko": "외국인등록증", "zh": "外国人登录证", "keep_original": false, "note": "검수 필요. 약칭 '등록증'도 '登录证'으로 쓴다" },
+  { "ko": "체류자격", "zh": "滞留资格", "keep_original": false, "note": "검수 필요. 법무부 중국어 안내 표기" },
+  { "ko": "체류기간 연장", "zh": "延长滞留期限", "keep_original": false, "note": "검수 필요" },
+  { "ko": "체류기간", "zh": "滞留期限", "keep_original": false, "note": "검수 필요" },
+  { "ko": "출입국·외국인청", "zh": "出入境·外国人厅", "keep_original": false, "note": "검수 필요" },
+  { "ko": "하이코리아", "zh": "HiKorea", "keep_original": false, "note": "검수 필요. 사이트 이름은 영문 표기로 통일" },
+  { "ko": "1345", "zh": "1345", "keep_original": true, "note": "외국인종합안내센터 번호. 번역하지 않음" },
+  { "ko": "건강보험", "zh": "健康保险", "keep_original": false, "note": "검수 필요" },
+  { "ko": "본인인증", "zh": "实名认证", "keep_original": false, "note": "검수 필요. 휴대폰·앱 본인확인" },
+  { "ko": "재학증명서", "zh": "在读证明", "keep_original": false, "note": "검수 필요" },
+  { "ko": "대외교류센터", "zh": "对外交流中心（대외교류센터）", "keep_original": false, "note": "검수 필요. 학교 부서명: 중국어 설명 + 원래 표기(FR-007)" },
+  { "ko": "심전생활관", "zh": "心田生活馆（심전생활관）", "keep_original": false, "note": "검수 필요. 기숙사 이름: 중국어 설명 + 원래 표기" },
+  { "ko": "장애학생지원센터", "zh": "残障学生支援中心（장애학생지원센터）", "keep_original": false, "note": "검수 필요. 학교 부서명" },
+  { "ko": "인권센터", "zh": "人权中心（인권센터）", "keep_original": false, "note": "검수 필요. 학교 부서명" },
+  { "ko": "학생상담센터", "zh": "学生咨询中心（학생상담센터）", "keep_original": false, "note": "검수 필요. 학교 부서명" },
+  { "ko": "국민건강보험공단", "zh": "国民健康保险公团（국민건강보험공단）", "keep_original": false, "note": "검수 필요. 기관명" },
+  { "ko": "한국소비자원", "zh": "韩国消费者院（한국소비자원）", "keep_original": false, "note": "검수 필요. 기관명" },
+  { "ko": "이러닝캠퍼스", "zh": "e-Learning校园（이러닝캠퍼스）", "keep_original": false, "note": "검수 필요. 학교 시스템 이름" },
+  { "ko": "샬롬관", "zh": "Shalom馆（샬롬관）", "keep_original": false, "note": "검수 필요. 건물 이름(Shalom관): 현장 표지판은 한국어" }
+]

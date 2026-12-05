@@ -6,12 +6,12 @@ import { appContentFromSeed } from '../lib/app-content.js';
 
 const readSeed = (name) => JSON.parse(readFileSync(new URL(`../db/${name}`, import.meta.url), 'utf8'));
 export const seed = readSeed('items.json');
-export const content = appContentFromSeed(readSeed('app_data.json'), readSeed('slang_words.json'));
+export const content = appContentFromSeed(readSeed('app_data.json'), readSeed('slang_words.json'), readSeed('translations_zh.json'));
 
 const pickCols = (rows, cols) => rows.map((r) => Object.fromEntries(cols.map((c) => [c, r[c]])));
 // Rows the content queries in lib/app-content.js get back (already in display order).
 const CONTENT_QUERIES = [
-  ['FROM guide_categories', () => pickCols(content.guide_categories, ['name_ko', 'name_en'])],
+  ['FROM guide_categories', () => pickCols(content.guide_categories, ['name_ko', 'name_en', 'name_zh'])],
   ['FROM guides', () => content.guides.map(({ sort_order, ...g }) => g)],
   ['FROM contacts', () => content.contacts.map(({ sort_order, ...c }) => c)],
   ['FROM info_sources', () => [...content.info_sources].sort((a, b) => a.id.localeCompare(b.id))],

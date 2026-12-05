@@ -208,6 +208,9 @@ test('content: contact details come back as top-level keys; unconfirmed stays nu
   assert.equal(kangnam.postal_code, '16979');
   assert.equal(kangnam.foreign_language_support, null);
   assert.equal('details' in kangnam, false);
+  const bank = b.guides.find((g) => g.id === 'daily.bank');
+  assert.ok(Array.isArray(bank.steps_ko) && bank.steps_ko.length > 0);
+  assert.equal('details' in bank, false);
 });
 
 test('content: no DATABASE_URL → 503, DB down → 503', async () => {

@@ -31,7 +31,14 @@
         <span class="brand" data-en="Student Helper">유학생 도우미</span>
       </span>
       <div style="display:flex;align-items:center;gap:2px">
-        <button type="button" class="langbtn" data-act="langtoggle" id="langToggle" aria-label="Switch to English">EN</button>
+        <span class="langwrap">
+          <button type="button" class="langbtn" data-act="langtoggle" id="langToggle" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="화면 언어: 한국어">한</button>
+          <span class="langmenu hidden" id="langMenu" role="group" aria-label="Language / 언어 / 语言">
+            <button type="button" data-act="lang" data-lang="ko" lang="ko" aria-pressed="true">한국어</button>
+            <button type="button" data-act="lang" data-lang="en" lang="en" aria-pressed="false">English</button>
+            <button type="button" data-act="lang" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
+          </span>
+        </span>
         <button type="button" class="iconbtn" data-act="open" data-screen-to="notif" aria-label="알림" style="position:relative"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="badge hidden" id="navBadge" style="top:4px;left:24px"></span></button>
         <button type="button" class="iconbtn" data-act="open" data-screen-to="settings" aria-label="설정"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       </div>
@@ -112,6 +119,7 @@
         <div class="langseg" role="group" aria-label="화면 언어" style="align-self:flex-start">
           <button type="button" data-act="lang" data-lang="ko" aria-pressed="true">한국어</button>
           <button type="button" data-act="lang" data-lang="en" aria-pressed="false">English</button>
+          <button type="button" data-act="lang" data-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
         </div>
         <p class="srcnote" style="margin:0" data-en="This changes the app screens only. Whether staff can speak your language on site is shown on each contact.">앱 화면 언어만 바뀌어요. 현장에서 외국어 응대가 되는지는 연락처마다 따로 표시해요.</p>
       </section>

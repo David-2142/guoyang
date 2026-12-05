@@ -5,6 +5,7 @@
 
 import { $, $$ } from './dom.js';
 import { closeDrawer } from './drawer.js';
+import { closeLangMenu } from './i18n.js';
 import { render } from './render.js';
 import { S } from './state.js';
 
@@ -12,6 +13,8 @@ const TABS = ['guides', 'campus', 'home', 'qlist', 'my'];
 
 export function go(screen, isBack){
   closeDrawer(false);
+  closeLangMenu(false);
+  if (S.screen !== screen) S.showOriginal = false;  // "한국어 원문 보기"는 그 화면에서만
   if (TABS.indexOf(screen) !== -1) { S.hist = []; S.navTab = screen; }
   else if (!isBack && S.screen && S.screen !== screen) S.hist.push(S.screen);
   S.screen = screen;

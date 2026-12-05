@@ -98,6 +98,8 @@ CREATE TABLE IF NOT EXISTS guides (
   reviewed_on    date NOT NULL,
   sort_order     integer NOT NULL
 );
+-- 선택 항목: 준비물·단계 목록 (prep_ko/prep_en/steps_ko/steps_en, 각각 문자열 배열). 없으면 {}.
+ALTER TABLE guides ADD COLUMN IF NOT EXISTS details jsonb NOT NULL DEFAULT '{}'::jsonb;
 
 -- 기관 연락처와 캠퍼스 장소. foreign_language_support 가 NULL 이면 미확인 (지원 안 함이 아니다).
 -- 일부 항목에만 있는 값(주소·운영시간·이메일 등)은 details 에 원래 키 그대로 둔다.
@@ -153,6 +155,15 @@ CREATE TABLE IF NOT EXISTS slang_words (
   tip_en     text,
   sort_order integer NOT NULL
 );
+
+-- 중국어(简体中文): 원본은 db/translations_zh.json. guides·contacts 의 중국어는 details 에(title_zh, …, zh_reviewed),
+-- 카테고리·신조어는 아래 칼럼에 둔다. NULL 이면 번역 없음 → 화면은 한국어로 대체한다.
+ALTER TABLE guide_categories ADD COLUMN IF NOT EXISTS name_zh text;
+ALTER TABLE slang_words
+  ADD COLUMN IF NOT EXISTS meaning_zh text,
+  ADD COLUMN IF NOT EXISTS example_zh text,
+  ADD COLUMN IF NOT EXISTS tip_zh text,
+  ADD COLUMN IF NOT EXISTS zh_reviewed boolean NOT NULL DEFAULT false;
 
 -- 문서 단위 값 (schema_version, researched_on, publication_rules_ko, review_submission_schema 등)
 CREATE TABLE IF NOT EXISTS app_meta (

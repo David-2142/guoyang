@@ -13,7 +13,7 @@ import { cardActions, loadCards, onCardInput } from './cards.js';
 import { loadContent } from './content.js';
 import { closeDrawer, drawerActions } from './drawer.js';
 import { $, toast } from './dom.js';
-import { langActions } from './i18n.js';
+import { T, applyStatic, closeLangMenu, langActions } from './i18n.js';
 import { go, navActions } from './nav.js';
 import { updatePhrasePreview } from './phrase.js';
 import { adminActions } from './screens/admin.js';
@@ -29,11 +29,19 @@ import { S } from './state.js';
 const actions = Object.assign({},
   navActions, langActions, drawerActions, homeActions, guideActions, cardActions,
   mapActions, communityActions, authActions, myActions, adminActions, priceActions,
-  { mock: function(el, e){ if (e) e.preventDefault(); toast(el.dataset.msg); } }
+  { mock: function(el, e){ if (e) e.preventDefault(); toast(T(el.dataset.msg, el.dataset.enMsg || el.dataset.msg)); } }
 );
+
+// 설정 화면 알림 스위치 안내 [켬, 끔]
+const SETTING_TOAST = {
+  answer: [function(){ return T('답변 알림을 켰어요', 'Answer alerts on'); }, function(){ return T('답변 알림을 껐어요', 'Answer alerts off'); }],
+  schedule: [function(){ return T('학사 일정 알림을 켰어요', 'Academic calendar alerts on'); }, function(){ return T('학사 일정 알림을 껐어요', 'Academic calendar alerts off'); }],
+  email: [function(){ return T('이메일 알림을 켰어요', 'Email alerts on'); }, function(){ return T('이메일 알림을 껐어요', 'Email alerts off'); }]
+};
 
 function bindEvents(){
   document.addEventListener('click', function(e){
+    if (!e.target.closest('#langToggle, #langMenu')) closeLangMenu(false);
     var g = e.target.closest('[data-go]');
     if (g) { e.preventDefault(); go(g.dataset.go); return; }
     var a = e.target.closest('[data-act]');
@@ -54,8 +62,7 @@ function bindEvents(){
       return;
     }
     if (t.dataset.set) {
-      var names = {answer:'답변 알림', schedule:'학사 일정 알림', email:'이메일 알림'};
-      toast(names[t.dataset.set] + (t.checked ? '을 켰어요' : '을 껐어요'));
+      toast(SETTING_TOAST[t.dataset.set][t.checked ? 0 : 1]());
     }
   });
 
@@ -63,7 +70,7 @@ function bindEvents(){
 
   // 장소 검색칸에서 Enter = 검색, Esc = 사이드 메뉴 닫기
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape') closeDrawer(true);
+    if (e.key === 'Escape') { closeDrawer(true); closeLangMenu(true); }
     if (e.key === 'Enter' && e.target.id === 'placeQ') { e.preventDefault(); searchPlaces(e.target.value); }
   });
 
@@ -78,11 +85,12 @@ function bindEvents(){
 }
 
 async function start(){
+  applyStatic();  // 데이터를 기다리는 동안에도 고른 언어로 (깜빡임 방지)
   try {
     await loadContent();
   } catch (e) {
     document.body.insertAdjacentHTML('afterbegin', '<p role="alert" style="margin:16px;padding:16px;background:#FDECEC;color:#A11B1B;border-radius:12px;font-weight:700">' +
-      '가이드 정보를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요. / Could not load the guides. Check your connection and reload.</p>');
+      '가이드 정보를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요. / Could not load the guides. Check your connection and reload. / 无法加载指南，请检查网络连接后刷新。</p>');
     return;
   }
   S.profile = loadProfile();

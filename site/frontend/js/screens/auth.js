@@ -1,7 +1,7 @@
 // 로그인 (목업): 아무 값이나 넣으면 로그인된다. 질문하기·알림처럼 로그인이 필요한 기능을 시연한다.
 
 import { $, toast } from '../dom.js';
-import { T } from '../i18n.js';
+import { T, Z } from '../i18n.js';
 import { go } from '../nav.js';
 import { render } from '../render.js';
 import { S } from '../state.js';
@@ -22,9 +22,9 @@ export function requireLogin(target, msg){
 
 export const authActions = {
   authlink: function(){
-    if (S.loggedIn) { S.loggedIn = false; toast('로그아웃했어요'); if (S.tab === 'mine') S.tab = 'all'; render(); return; }
+    if (S.loggedIn) { S.loggedIn = false; toast(Z('로그아웃했어요')); if (S.tab === 'mine') S.tab = 'all'; render(); return; }
     S.afterLogin = null;
-    $('#loginMsg').textContent = '로그인하면 질문하기, 가이드 진행 저장, 알림 설정을 쓸 수 있어요.';
+    $('#loginMsg').textContent = Z('로그인하면 질문하기, 가이드 진행 저장, 알림 설정을 쓸 수 있어요.');
     go('login');
   }
 };
@@ -38,6 +38,6 @@ export function initAuth(){
     this.reset();
     var next = S.afterLogin || 'home'; S.afterLogin = null;
     go(next);
-    toast('로그인했어요 (목업)');
+    toast(Z('로그인했어요 (목업)'));
   });
 }

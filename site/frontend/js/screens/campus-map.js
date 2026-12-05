@@ -28,7 +28,7 @@ function locOf(p){
 }
 function nearQuery(q){ var o = origin(); return o ? q + ' near ' + locOf(o) : q; }
 function embedUrl(){
-  var hl = '&hl=' + S.lang + '&output=embed';
+  var hl = '&hl=' + (S.lang === 'zh' ? 'zh-CN' : S.lang) + '&output=embed';
   var o = origin();
   if (M.dest && M.route && o) return 'https://maps.google.com/maps?saddr=' + encodeURIComponent(locOf(o)) + '&daddr=' + encodeURIComponent(locOf(M.dest)) + '&dirflg=r' + hl;
   if (M.dest) return 'https://maps.google.com/maps?q=' + encodeURIComponent(locOf(M.dest)) + '&z=16' + hl;
@@ -59,7 +59,7 @@ export function searchPlaces(q){
 }
 
 /* --- 패널 --- */
-function placeName(p){ return S.lang === 'en' && p.nameEn ? p.nameEn : p.name; }
+function placeName(p){ if (S.lang === 'zh' && p.kind === 'me') return '我的位置'; return S.lang === 'en' && p.nameEn ? p.nameEn : p.name; }
 export function renderMapPanel(){
   syncMap();
   var o = origin(), knu = knuPlace();

@@ -1,0 +1,77 @@
+# CI/CD for site/ (student helper web app).
+#   - every push and pull request that touches site/: npm ci && npm test
+#   - push to main: tests must pass, then db:setup on Neon and a production deploy to Vercel
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions):
+#   VERCEL_TOKEN       Vercel -> Account Settings -> Tokens
+#   VERCEL_ORG_ID      "orgId" in site/.vercel/project.json
+#   VERCEL_PROJECT_ID  "projectId" in site/.vercel/project.json
+#   DATABASE_URL       the Neon connection string (same as site/.env)
+# The server's own secrets (OPENAI_API_KEY, GMAIL_*, AUTH_SECRET, ...) stay in the Vercel project;
+# npm run deploy from a PC updates them when they change.
+
+name: site
+
+on:
+  push:
+    paths: ['site/**', '.github/workflows/site.yml']
+  pull_request:
+    paths: ['site/**', '.github/workflows/site.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: site
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --omit=dev
+
+      # Schema and seed data first, so the new code never runs against old tables. Safe to repeat.
+      - name: Update database (db:setup)
+        run: npm run db:setup
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Deploy to Vercel (production)
+        run: npx --yes vercel@68 deploy --prod --yes --token "$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Check /api/health
+        run: |
+          body=$(curl -fsS --retry 5 --retry-delay 5 --retry-all-errors https://student-helper-price.vercel.app/api/health)
+          echo "$body"
+          echo "$body" | grep -q '"db":true'

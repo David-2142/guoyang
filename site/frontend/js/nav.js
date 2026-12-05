@@ -11,6 +11,9 @@ import { S } from './state.js';
 
 const TABS = ['guides', 'campus', 'home', 'qlist', 'my'];
 
+/** 화면에 들어갈 때 할 일 (서버에서 목록 불러오기 등). 화면 모듈이 등록한다: onEnter.qlist = fn */
+export const onEnter = {};
+
 export function go(screen, isBack){
   closeDrawer(false);
   closeLangMenu(false);
@@ -25,6 +28,7 @@ export function go(screen, isBack){
   });
   render();
   var sc = document.querySelector('.screen.active .scroll'); if (sc) sc.scrollTop = 0;
+  if (onEnter[screen]) onEnter[screen]();
 }
 
 export function back(){ go(S.hist.length ? S.hist.pop() : S.navTab, true); }

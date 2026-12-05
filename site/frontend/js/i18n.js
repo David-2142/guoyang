@@ -26,7 +26,7 @@ export function T(ko, en, zh){
   return ko;
 }
 
-/** 영어 모드에서도 한국어로 두던 문구(커뮤니티 목업 등): 中文에서만 사전으로 바꾸고, 그 밖에는 한국어 그대로 */
+/** 영어 모드에서도 한국어로 두는 문구: 中文에서만 사전으로 바꾸고, 그 밖에는 한국어 그대로 */
 export function Z(ko){ return S.lang === 'zh' ? zhOf(ko) : ko; }
 
 // 콘텐츠의 한국어 원문 값: base_ko, 없으면 base (연락처의 hours·location_detail 처럼 _ko 없이 저장된 값)
@@ -142,7 +142,7 @@ export function setLang(l){
   setMenu(false);
   applyStatic();
   render();
-  toast(l === 'en' ? 'Guides, cards and contacts are now in English (Q&A stays Korean in this mockup)' :
+  toast(l === 'en' ? 'Now in English (community posts stay in the language they were written in)' :
         l === 'zh' ? '已切换为中文（社区问答内容保持原文）' : '한국어로 보고 있어요');
 }
 

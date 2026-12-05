@@ -42,6 +42,9 @@ site/
 | `DATABASE_URL` | Neon 연결 문자열. `db:setup`, 서버 |
 | `OPENAI_API_KEY` | 서버 (이미지 인식) |
 | `ACCESS_CODES` | 서버 (평가용 접속 코드, 쉼표 구분) |
+| `GMAIL_USER` | 서버 (Q&A 로그인 코드 메일을 보내는 Gmail 주소) |
+| `GMAIL_APP_PASSWORD` | 서버 (그 Gmail의 앱 비밀번호, 16자리) |
+| `AUTH_SECRET` | 서버·`qna:role` (이메일·코드 해시용 비밀키, 32자 이상. **한 번 정하면 바꾸지 말 것**) |
 | `VERCEL_TOKEN` | `deploy` 스크립트만 |
 
 ## 명령
@@ -54,7 +57,8 @@ npm run dev -- --memory-db    # 메모리 DB + 실제 OpenAI (.env의 OPENAI_API
 npm run dev                   # .env의 DATABASE_URL(로컬 DB 또는 Neon) + 실제 OpenAI
 npm run db:local              # 로컬 PostgreSQL 17 시작 (설치·관리자 권한 불필요). -- stop / -- status
 npm run db:setup              # DATABASE_URL의 DB에 테이블 생성 + 메뉴·가이드 데이터 반영 (여러 번 실행해도 안전)
-npm run deploy                # Vercel 연결 → 서버 환경변수 3개 등록 → 프로덕션 배포
+npm run deploy                # Vercel 연결 → 서버 환경변수 등록 → 프로덕션 배포
+npm run qna:role -- 이름@kangnam.ac.kr helper   # Q&A 답변자 지정 (student | helper | staff)
 node scripts/check-recognition.mjs http://127.0.0.1:3000 <사진 폴더>   # 실제 AI 정확도 측정 (사진마다 1회 과금)
 ```
 
@@ -69,6 +73,21 @@ node scripts/check-recognition.mjs http://127.0.0.1:3000 <사진 폴더>   # 실
 데이터가 프로젝트 폴더 밖에 있는 이유: Windows의 PostgreSQL은 한글이 들어간 경로(`바탕 화면` 등)에서 시작하지 못합니다.
 
 **배포할 때**: `.env`의 `DATABASE_URL`을 Neon 주소로 바꾸고 → `npm run db:setup` → `npm run deploy` 순서로 실행합니다. `DATABASE_URL`이 로컬 주소이면 `deploy`가 실행되지 않습니다.
+
+## Q&A 커뮤니티와 학교 이메일 로그인 (specs/004)
+
+- **회원가입·로그인**: 회원가입 때 한 번만 `@kangnam.ac.kr` 메일로 6자리 코드를 받아 확인하고 비밀번호를 정합니다. 이후에는 학교 이메일 + 비밀번호로 로그인합니다. 비밀번호를 잊으면 같은 메일 인증으로 재설정합니다. 5번 연속 틀리면 15분 잠깁니다. 서버는 이메일 원문을 저장하지 않고(`AUTH_SECRET` 해시), 비밀번호는 scrypt 해시로만 저장합니다.
+- **Gmail 준비** (실제 메일 발송):
+  1. 서비스용 Google 계정을 만들고 **2단계 인증**을 켭니다.
+  2. Google 계정 → 보안 → **앱 비밀번호**에서 하나 만듭니다(16자리).
+  3. `.env`에 `GMAIL_USER=그주소@gmail.com`, `GMAIL_APP_PASSWORD=앱비밀번호`를 넣습니다(공백은 있어도 됩니다).
+  4. `AUTH_SECRET`은 아래 명령으로 한 번 만들어 넣습니다. 바꾸면 모든 계정이 새 계정이 되고 지정한 역할도 사라집니다.
+     `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`
+  - Gmail 설정이 없으면 로그인 API는 503을 돌려주고, 코드를 화면에 보여주는 대체 수단은 없습니다.
+  - 하루 메일 300통(서비스 전체), 주소당 1분에 1번·1시간에 5번까지 보냅니다.
+- **답변자 지정**: 답변은 직원(`staff`)과 학생 도우미(`helper`)만 할 수 있습니다. `npm run qna:role -- 주소 helper`로 지정하면 그 사람이 처음 로그인하기 전이어도 미리 지정됩니다. 해제는 `student`.
+- **가짜 모드로 시험하기** (`npm run dev -- --fake`): 가입·재설정 코드가 메일 대신 **서버 콘솔**에 찍힙니다. `staff`로 시작하는 주소(예: `staff1@kangnam.ac.kr`)는 직원, `helper`로 시작하면 도우미, 나머지는 학생으로 로그인됩니다. 이 규칙은 가짜 모드에만 있습니다.
+- **DB 테스트**: 로컬 DB에서 `$env:COMMUNITY_DB_TEST='1'; node --test backend/test/community-store.test.mjs` (만든 데이터는 끝나면 지웁니다).
 
 ## 데이터 원본 (`backend/db/`)
 

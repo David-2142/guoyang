@@ -165,6 +165,83 @@ ALTER TABLE slang_words
   ADD COLUMN IF NOT EXISTS tip_zh text,
   ADD COLUMN IF NOT EXISTS zh_reviewed boolean NOT NULL DEFAULT false;
 
+-- ===== Q&A 커뮤니티 (specs/004-qna-community/data-model.md) =====
+-- 이메일 원문은 저장하지 않는다: email_hash = HMAC-SHA256(AUTH_SECRET, 정규화한 이메일).
+-- 인증 코드와 세션 토큰도 해시로만 저장한다.
+
+ALTER TABLE usage DROP CONSTRAINT IF EXISTS usage_kind_check;
+ALTER TABLE usage ADD CONSTRAINT usage_kind_check CHECK (kind IN ('recognize', 'report', 'question', 'mail'));
+
+CREATE TABLE IF NOT EXISTS users (
+  id            bigserial PRIMARY KEY,
+  email_hash    text NOT NULL UNIQUE,
+  role          text NOT NULL DEFAULT 'student' CHECK (role IN ('student', 'helper', 'staff')),
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  last_login_at timestamptz
+);
+
+CREATE TABLE IF NOT EXISTS auth_codes (
+  id         bigserial PRIMARY KEY,
+  email_hash text NOT NULL,
+  code_hash  text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz NOT NULL,
+  attempts   smallint NOT NULL DEFAULT 0,
+  used_at    timestamptz
+);
+CREATE INDEX IF NOT EXISTS auth_codes_email_time ON auth_codes (email_hash, created_at DESC);
+
+-- 회원가입 + 비밀번호 로그인: 메일 코드는 가입(signup)과 비밀번호 재설정(reset)에만 쓴다
+ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash text;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS failed_logins smallint NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS locked_until timestamptz;
+ALTER TABLE auth_codes ADD COLUMN IF NOT EXISTS purpose text NOT NULL DEFAULT 'signup';
+ALTER TABLE auth_codes DROP CONSTRAINT IF EXISTS auth_codes_purpose_check;
+ALTER TABLE auth_codes ADD CONSTRAINT auth_codes_purpose_check CHECK (purpose IN ('signup', 'reset'));
+
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash text PRIMARY KEY,
+  user_id    bigint NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_user ON sessions (user_id);
+
+CREATE TABLE IF NOT EXISTS questions (
+  id         bigserial PRIMARY KEY,
+  author_id  bigint REFERENCES users (id) ON DELETE SET NULL,
+  request_id uuid NOT NULL,
+  title      text NOT NULL CHECK (char_length(title) BETWEEN 1 AND 100),
+  body       text NOT NULL CHECK (char_length(body) BETWEEN 1 AND 2000),
+  category   text NOT NULL REFERENCES guide_categories (name_ko),
+  is_public  boolean NOT NULL,
+  solved     boolean NOT NULL DEFAULT false,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (author_id, request_id)
+);
+CREATE INDEX IF NOT EXISTS questions_public_time ON questions (is_public, created_at DESC, id DESC);
+CREATE INDEX IF NOT EXISTS questions_author ON questions (author_id);
+
+CREATE TABLE IF NOT EXISTS answers (
+  id          bigserial PRIMARY KEY,
+  question_id bigint NOT NULL REFERENCES questions (id) ON DELETE CASCADE,
+  author_id   bigint REFERENCES users (id) ON DELETE SET NULL,
+  author_role text NOT NULL CHECK (author_role IN ('helper', 'staff')),
+  request_id  uuid NOT NULL,
+  body        text NOT NULL CHECK (char_length(body) BETWEEN 1 AND 3000),
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  edited_at   timestamptz,
+  UNIQUE (author_id, request_id)
+);
+CREATE INDEX IF NOT EXISTS answers_question ON answers (question_id, created_at);
+
+CREATE TABLE IF NOT EXISTS helpful (
+  answer_id  bigint NOT NULL REFERENCES answers (id) ON DELETE CASCADE,
+  user_id    bigint NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (answer_id, user_id)
+);
+
 -- 문서 단위 값 (schema_version, researched_on, publication_rules_ko, review_submission_schema 등)
 CREATE TABLE IF NOT EXISTS app_meta (
   key   text PRIMARY KEY,

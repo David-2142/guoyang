@@ -5,6 +5,8 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 export const LIMITS = {
   recognize: { code: 50, all: 300 },
   report: { code: 30 },
+  question: { user: 10 }, // Q&A: questions per account per Korean day (FR-008)
+  mail: { all: 300 },     // login-code mails per day for the whole service (Gmail allows ~500)
 };
 
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;

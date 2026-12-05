@@ -20,6 +20,23 @@ export function methodNotAllowed() {
   return fail(405, 'method_not_allowed', 'Method not allowed.');
 }
 
+/** True when a browser sent an Origin header from another site (state-changing requests only). */
+export function badOrigin(request) {
+  const origin = request.headers.get('origin');
+  if (!origin) return false;
+  try {
+    return new URL(origin).host !== new URL(request.url).host;
+  } catch {
+    return true;
+  }
+}
+
+/** Same response with Set-Cookie added. */
+export function withCookie(response, cookie) {
+  response.headers.append('Set-Cookie', cookie);
+  return response;
+}
+
 export class HttpError extends Error {
   constructor(response) {
     super('http error');

@@ -17,7 +17,7 @@ import { T, applyStatic, closeLangMenu, langActions } from './i18n.js';
 import { go, navActions } from './nav.js';
 import { updatePhrasePreview } from './phrase.js';
 import { adminActions } from './screens/admin.js';
-import { authActions, initAuth } from './screens/auth.js';
+import { authActions, initAuth, loadMe } from './screens/auth.js';
 import { M, mapActions, searchPlaces } from './screens/campus-map.js';
 import { communityActions, initCommunity } from './screens/community.js';
 import { guideActions, onFillInput } from './screens/guides.js';
@@ -95,6 +95,7 @@ async function start(){
   }
   S.profile = loadProfile();
   S.cards = loadCards();
+  await loadMe();  // 로그인 쿠키가 있으면 역할을 불러온다 (실패해도 로그아웃 상태로 계속)
   initCommunity();
   initAuth();
   bindEvents();

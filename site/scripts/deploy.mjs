@@ -1,7 +1,7 @@
 // Deploys site/ to Vercel using values from site/.env.
 //   npm run deploy
 // 1. links the Vercel project (first run only, creates .vercel/)
-// 2. sets OPENAI_API_KEY, DATABASE_URL, ACCESS_CODES as Production env vars (values go through stdin, never printed)
+// 2. sets OPENAI_API_KEY, DATABASE_URL, ACCESS_CODES, GMAIL_USER, GMAIL_APP_PASSWORD, AUTH_SECRET as Production env vars (values go through stdin, never printed)
 // 3. deploys to production
 // Run `npm run db:setup` first so the database has its tables and menu data.
 
@@ -13,7 +13,7 @@ import { ENV_PATH, loadDotEnv, missingEnv } from '../backend/lib/env.js';
 
 const SITE = fileURLToPath(new URL('..', import.meta.url));
 const PROJECT = process.env.VERCEL_PROJECT || 'student-helper-price';
-const SERVER_VARS = ['OPENAI_API_KEY', 'DATABASE_URL', 'ACCESS_CODES'];
+const SERVER_VARS = ['OPENAI_API_KEY', 'DATABASE_URL', 'ACCESS_CODES', 'GMAIL_USER', 'GMAIL_APP_PASSWORD', 'AUTH_SECRET'];
 
 if (!loadDotEnv()) {
   console.error(`No ${ENV_PATH}. Copy .env.example to .env and fill in the values.`);

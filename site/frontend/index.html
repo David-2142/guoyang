@@ -186,19 +186,25 @@
   <section class="screen" data-screen="qlist" aria-label="질문 목록">
     <header class="appbar">
       <h1><span data-en="Community">커뮤니티</span> <span class="muted" style="font-size:13px;font-weight:500" data-en="· Q&amp;A">· 질문과 답변</span></h1>
-      <button type="button" class="btn sm pill" data-act="ask" style="min-height:44px;padding:0 16px">질문하기</button>
+      <button type="button" class="btn sm pill" data-act="ask" style="min-height:48px;padding:0 16px" data-en="Ask">질문하기</button>
     </header>
     <div class="scroll">
-      <div class="search" style="height:44px">
+      <div class="search" style="height:48px">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#586070" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="qSearch" type="search" aria-label="질문 검색" placeholder="공개된 질문과 답변 검색" autocomplete="off">
+        <input id="qSearch" type="search" aria-label="질문 검색" placeholder="질문 제목·내용 검색" data-en-ph="Search questions" autocomplete="off" maxlength="50">
       </div>
-      <div class="tabs" role="tablist" aria-label="질문 보기">
-        <button type="button" role="tab" data-act="tab" data-tab="all" aria-selected="true">전체 질문</button>
-        <button type="button" role="tab" data-act="tab" data-tab="mine" aria-selected="false">내 질문</button>
+      <div class="field">
+        <label class="sr-only" for="qFilterCat" data-en="Category">카테고리</label>
+        <select id="qFilterCat" class="input" style="height:48px"></select>
       </div>
-      <p class="muted small hidden" style="margin:0" id="mineNote">비공개 질문은 나와 학생 도우미, 직원만 볼 수 있어요.</p>
-      <ul class="qlist" id="qlist"></ul>
+      <div class="tabs" role="group" aria-label="질문 보기">
+        <button type="button" data-act="tab" data-tab="all" aria-pressed="true" data-en="All questions">전체 질문</button>
+        <button type="button" data-act="tab" data-tab="mine" aria-pressed="false" data-en="My questions">내 질문</button>
+        <button type="button" data-act="tab" data-tab="waiting" aria-pressed="false" class="hidden" id="waitingTab" data-en="Waiting">답변 대기</button>
+      </div>
+      <p class="muted small hidden" style="margin:0" id="mineNote" data-en="Private questions are visible only to you, staff and student helpers.">비공개 질문은 나와 직원, 학생 도우미만 볼 수 있어요.</p>
+      <ul class="qlist" id="qlist" aria-live="polite"></ul>
+      <button type="button" class="btn ghost hidden" id="qMore" data-act="qmore" data-en="Load more">더 보기</button>
     </div>
   </section>
 
@@ -206,7 +212,7 @@
   <section class="screen" data-screen="qdetail" aria-label="질문 상세">
     <header class="appbar back">
       <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <h1>질문 상세</h1>
+      <h1 data-en="Question">질문 상세</h1>
     </header>
     <div class="scroll" id="qdetail"></div>
   </section>
@@ -215,33 +221,35 @@
   <section class="screen" data-screen="ask" aria-label="질문하기">
     <header class="appbar back">
       <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <h1>질문하기</h1>
+      <h1 data-en="Ask a question">질문하기</h1>
     </header>
     <form class="scroll" id="askForm" novalidate>
       <div class="notice">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.5"/></svg>
-        <p>여권 번호, 외국인등록번호, 전화번호 같은 개인정보는 쓰지 마세요.</p>
+        <p data-en="Do not write personal details such as your alien registration number, passport number or phone number.">외국인등록번호·여권번호·전화번호 같은 개인정보는 쓰지 마세요.</p>
       </div>
       <div class="field">
-        <label for="qCat">카테고리</label>
+        <label for="qCat" data-en="Category">카테고리</label>
         <select id="qCat" class="input"></select>
       </div>
       <div class="field">
-        <label for="qTitle">제목</label>
-        <input id="qTitle" class="input" type="text" placeholder="궁금한 점을 한 줄로 적어 주세요" maxlength="80">
+        <label for="qTitle" data-en="Title">제목</label>
+        <input id="qTitle" class="input" type="text" placeholder="궁금한 점을 한 줄로 적어 주세요" data-en-ph="Your question in one line" maxlength="100" aria-describedby="qTitleCount">
+        <span class="count" id="qTitleCount" aria-live="polite"></span>
       </div>
       <div class="field">
-        <label for="qBody">내용</label>
-        <textarea id="qBody" class="input" rows="5" placeholder="어떤 상황인지 자세히 적어 주세요. 한국어, 영어 모두 괜찮아요."></textarea>
+        <label for="qBody" data-en="Details">내용</label>
+        <textarea id="qBody" class="input" rows="6" placeholder="어떤 상황인지 자세히 적어 주세요. 어떤 언어로 써도 괜찮아요." data-en-ph="Describe your situation. Any language is fine." maxlength="2000" aria-describedby="qBodyCount"></textarea>
+        <span class="count" id="qBodyCount" aria-live="polite"></span>
       </div>
       <fieldset style="margin:0;padding:0;border:none;display:flex;flex-direction:column;gap:8px">
-        <legend class="legend" style="padding:0;margin-bottom:8px">공개 설정</legend>
-        <label class="radio on" id="radPub"><input type="radio" name="vis" value="public" checked><span><b>공개</b><span>다른 학생도 검색해서 볼 수 있어요.</span></span></label>
-        <label class="radio" id="radPriv"><input type="radio" name="vis" value="private"><span><b>비공개</b><span>나와 학생 도우미, 직원만 볼 수 있어요.</span></span></label>
+        <legend class="legend" style="padding:0;margin-bottom:8px" data-en="Who can see it">공개 설정</legend>
+        <label class="radio on" id="radPub"><input type="radio" name="vis" value="public" checked><span><b data-en="Public">공개</b><span data-en="Anyone can see it, even without logging in. You are shown only as &quot;Student&quot;.">로그인하지 않은 사람도 볼 수 있어요. 작성자는 '유학생'으로만 표시돼요.</span></span></label>
+        <label class="radio" id="radPriv"><input type="radio" name="vis" value="private"><span><b data-en="Private">비공개</b><span data-en="Only staff and student helpers can see private questions.">비공개 질문은 직원과 학생 도우미만 볼 수 있어요.</span></span></label>
       </fieldset>
-      <p class="muted small" style="margin:0;line-height:1.6">질문과 답변에서 번역 보기를 누르면 내용이 외부 번역 서비스로 전송돼요. 등록한 뒤에도 공개 설정을 바꿀 수 있어요.</p>
-      <p class="error hidden" id="askError" role="alert">제목과 내용을 모두 적어 주세요.</p>
-      <button type="submit" class="btn" style="min-height:52px">질문 등록</button>
+      <p class="muted small" style="margin:0;line-height:1.6" data-en="You can change this after posting. Posts are shown in the language you wrote them in.">등록한 뒤에도 공개 설정을 바꿀 수 있어요. 글은 쓴 언어 그대로 보여요.</p>
+      <p class="error hidden" id="askError" role="alert"></p>
+      <button type="submit" class="btn" style="min-height:52px" id="askBtn" data-en="Post question">질문 등록</button>
     </form>
   </section>
 
@@ -264,29 +272,65 @@
     <header class="appbar back" style="border-bottom:none;background:var(--surface)">
       <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     </header>
-    <form class="scroll" id="loginForm" style="background:var(--surface);padding:16px 24px 32px;gap:20px" novalidate>
+    <div class="scroll" style="background:var(--surface);padding:16px 24px 32px;gap:20px">
       <div>
-        <h2 style="margin:0 0 8px;font-size:26px">로그인</h2>
-        <p class="muted" style="margin:0;font-size:14px;line-height:1.6" id="loginMsg">로그인하면 질문하기, 가이드 진행 저장, 알림 설정을 쓸 수 있어요.</p>
+        <h2 style="margin:0 0 8px;font-size:26px" id="authTitle"></h2>
+        <p class="muted" style="margin:0;font-size:14px;line-height:1.6" id="loginMsg"></p>
       </div>
-      <div class="field">
-        <label for="loginEmail">학교 이메일</label>
-        <input id="loginEmail" class="input" type="email" autocomplete="email" placeholder="you@[학교 도메인]" style="height:52px">
-      </div>
-      <div class="field">
-        <label for="loginPw">비밀번호</label>
-        <input id="loginPw" class="input" type="password" autocomplete="current-password" style="height:52px">
-      </div>
-      <p class="error hidden" id="loginError" role="alert"></p>
-      <button type="submit" class="btn" style="min-height:52px">로그인</button>
-      <button type="button" class="textlink" style="align-self:center" data-act="mock" data-msg="학교 이메일로 인증 코드를 보내 비밀번호를 재설정해요 (목업)">비밀번호를 잊으셨나요?</button>
-      <div style="display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--bg);border-radius:12px">
-        <b style="font-size:14px">처음이신가요?</b>
-        <span class="muted" style="font-size:13px;line-height:1.6">학교 이메일로 인증 코드를 받아 가입해요. 학교 이메일만 가입할 수 있어요.</span>
-        <button type="button" class="btn ghost" data-act="mock" data-msg="학교 이메일로 인증 코드를 받아 가입해요 (목업)">학교 이메일로 가입하기</button>
-      </div>
-      <button type="button" class="textlink" style="align-self:center;color:var(--muted)" data-go="home">로그인 없이 가이드 보기</button>
-    </form>
+      <!-- 로그인: 학교 이메일 + 비밀번호 -->
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:16px" novalidate>
+        <div class="field">
+          <label for="loginEmail" data-en="School email">학교 이메일</label>
+          <input id="loginEmail" class="input" type="email" inputmode="email" autocomplete="username" placeholder="학번@kangnam.ac.kr" data-en-ph="id@kangnam.ac.kr" maxlength="100" style="height:52px">
+        </div>
+        <div class="field">
+          <label for="loginPw" data-en="Password">비밀번호</label>
+          <input id="loginPw" class="input" type="password" autocomplete="current-password" maxlength="100" style="height:52px">
+        </div>
+        <p class="error hidden" id="loginError" role="alert"></p>
+        <button type="submit" class="btn" style="min-height:52px" id="loginBtn" data-en="Log in">로그인</button>
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <button type="button" class="textlink" data-act="authmode" data-mode="signup" data-en="Sign up">회원가입</button>
+          <button type="button" class="textlink" style="color:var(--muted)" data-act="authmode" data-mode="reset" data-en="Forgot password?">비밀번호를 잊으셨나요?</button>
+        </div>
+      </form>
+      <!-- 회원가입·비밀번호 재설정 1단계: 학교 이메일로 인증 코드 받기 (가입은 처음 한 번만) -->
+      <form id="codeReqForm" class="hidden" style="display:flex;flex-direction:column;gap:16px" novalidate>
+        <div class="field">
+          <label for="regEmail" data-en="School email">학교 이메일</label>
+          <input id="regEmail" class="input" type="email" inputmode="email" autocomplete="username" placeholder="학번@kangnam.ac.kr" data-en-ph="id@kangnam.ac.kr" maxlength="100" style="height:52px">
+        </div>
+        <p class="muted small" style="margin:0;line-height:1.6" data-en="We email a 6-digit code to check that it is your school email. Your email is never shown to others.">본인 학교 메일인지 확인하려고 6자리 인증 코드를 보내드려요. 이메일 주소는 다른 사람에게 보이지 않아요.</p>
+        <p class="error hidden" id="codeReqError" role="alert"></p>
+        <button type="submit" class="btn" style="min-height:52px" id="codeBtn" data-en="Get a code">인증 코드 받기</button>
+        <button type="button" class="textlink" style="align-self:center" data-act="authmode" data-mode="login" data-en="Back to log in">로그인으로 돌아가기</button>
+      </form>
+      <!-- 2단계: 코드 + 새 비밀번호 -->
+      <form id="codeForm" class="hidden" style="display:flex;flex-direction:column;gap:16px" novalidate>
+        <p style="margin:0;line-height:1.6" id="codeSentTo"></p>
+        <div class="field">
+          <label for="loginCode" data-en="6-digit code">인증 코드 6자리</label>
+          <input id="loginCode" class="input codein" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" style="height:56px">
+        </div>
+        <p class="muted small" style="margin:0" data-en="No email? Check your spam folder.">메일이 안 오면 스팸함을 확인하세요.</p>
+        <div class="field">
+          <label for="newPw" data-en="Password">비밀번호</label>
+          <input id="newPw" class="input" type="password" autocomplete="new-password" maxlength="100" style="height:52px" aria-describedby="pwRule">
+          <span class="muted small" id="pwRule" data-en="8 or more characters, with letters and numbers">영문과 숫자를 섞어 8자 이상</span>
+        </div>
+        <div class="field">
+          <label for="newPw2" data-en="Confirm password">비밀번호 확인</label>
+          <input id="newPw2" class="input" type="password" autocomplete="new-password" maxlength="100" style="height:52px">
+        </div>
+        <p class="error hidden" id="codeError" role="alert"></p>
+        <button type="submit" class="btn" style="min-height:52px" id="verifyBtn"></button>
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <button type="button" class="textlink" data-act="codeback" data-en="Use another email">다른 이메일 쓰기</button>
+          <button type="button" class="textlink" data-act="coderesend" id="resendBtn" disabled></button>
+        </div>
+      </form>
+      <button type="button" class="textlink" style="align-self:center;color:var(--muted)" data-go="home" data-en="Browse guides without logging in">로그인 없이 가이드 보기</button>
+    </div>
   </section>
 
   <!-- PRICE CHECK: 사진으로 가격 확인 (app/lib 의 Price Lens 기능과 같은 데이터·규칙) -->
@@ -336,7 +380,7 @@
 <!-- ===================== ADMIN ===================== -->
 <div class="hidden" id="admin" style="padding:0 16px">
 <div class="admin">
-  <div class="admin-banner" role="note">가이드 목록은 서버 DB에서 읽어요(GET /api/content). 질문·도우미 신청은 목업이에요.</div>
+  <div class="admin-banner" role="note">가이드 목록은 서버 DB에서 읽어요(GET /api/content). 도우미 신청은 목업이에요. 질문 답변은 학생 화면 커뮤니티에서 해요.</div>
   <header class="admin-head"><b style="font-size:18px">유학생 도우미 · 관리자</b><span class="muted">[관리자 이름]</span></header>
   <div class="admin-body">
     <nav class="admin-nav" aria-label="관리 메뉴">

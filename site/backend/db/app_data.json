@@ -53,33 +53,72 @@
    "category": "입국",
    "title_ko": "인천공항에서 강남대 가기",
    "title_en": "From Incheon Airport to Kangnam University",
-   "action_ko": "도착 터미널을 선택해 인천공항 버스 검색에서 탑승 위치와 당일 시간표를 확인하세요. 철도나 버스로 강남대역에 접근할 때 학교 교통 안내를 함께 보세요. 큰 짐이 있거나 막차 이후라면 택시와 임시 숙소를 확인하세요.",
-   "action_en": "Choose your arrival terminal and use the Incheon Airport bus search to check where to get on and today's timetable. If you go to Kangnam Univ. Station by train or bus, also look at the school's transportation guide. If you have big luggage or it is after the last bus/train, check taxis and a temporary place to stay.",
+   "action_ko": "인천공항에서 강남대역까지 한 번에 가는 공항버스 8852번(용인행)이 있어요. 요금은 16,400원이고, 강남대역에서 내려요. 시간표는 바뀔 수 있으니 타기 전에 인천공항 버스 검색에서 다시 확인하세요.",
+   "action_en": "Airport bus 8852 (to Yongin) goes from Incheon Airport straight to Kangnam Univ. Station. The fare is 16,400 won; get off at Kangnam Univ. Station. Timetables can change, so check the Incheon Airport bus search again before you ride.",
+   "prep_ko": [
+    "버스 요금 16,400원",
+    "학교 주소 메모 — 경기도 용인시 기흥구 강남로 40",
+    "기숙사에 들어가면 입사 시간과 행정실 전화번호 — 늦어지면 미리 연락해야 해요"
+   ],
+   "prep_en": [
+    "Bus fare 16,400 won",
+    "School address note — 40 Gangnam-ro, Giheung-gu, Yongin-si, Gyeonggi-do",
+    "If you move into the dormitory, the move-in hours and the office phone number — call ahead if you will be late"
+   ],
+   "steps_ko": [
+    "타는 곳 찾기: 제1여객터미널은 1층 7번 승차장, 제2여객터미널은 교통센터 지하 1층 40번 승차장이에요.",
+    "시간 확인하기: 첫차는 제2터미널 06:20·제1터미널 06:40, 막차는 제2터미널 22:15·제1터미널 22:35예요(평일·주말 같음, 2026-12-08 공항 홈페이지 기준).",
+    "내리기: 신갈역, 기흥역(세종그랑시아)을 지나 다음 정류장이 강남대역이에요. 버스 회사는 경남여객(031-321-3721)이에요.",
+    "막차를 놓쳤을 때: 심야버스 N8877(한국민속촌행)이 제2터미널 00:10·03:50, 제1터미널 00:30·04:10에 있어요(요금 13,200원). 강남대역에는 서지 않으니 내릴 곳과 이후 이동 방법을 경기도콜센터 031-120에 물어보세요.",
+    "서울에서 갈 때: 서울역 환승센터 5000·5005번, 강남역·양재역 5001·5003번, 잠실·강변역 5600번 버스가 강남대역에 서요.",
+    "모를 때: 인천공항 고객센터 1577-2600(07:00~22:00, 연중무휴)."
+   ],
+   "steps_en": [
+    "Find the stop: Terminal 1 is stop 7 on the 1st floor; Terminal 2 is stop 40 on basement level 1 of the Transportation Center.",
+    "Check the times: first bus 06:20 from T2 and 06:40 from T1; last bus 22:15 from T2 and 22:35 from T1 (same on weekdays and weekends, per the airport website on 2026-12-08).",
+    "Get off: after Singal Station and Giheung Station (Sejong Grand Sia), the next stop is Kangnam Univ. Station. The bus company is Kyungnam Yeogaek (031-321-3721).",
+    "If you missed the last bus: late-night bus N8877 (to Korean Folk Village) leaves T2 at 00:10 and 03:50 and T1 at 00:30 and 04:10 (fare 13,200 won). It does not stop at Kangnam Univ. Station, so ask the Gyeonggi call center (031-120) where to get off and how to continue.",
+    "From Seoul: buses 5000 and 5005 from the Seoul Station Transfer Center, 5001 and 5003 from Gangnam and Yangjae Stations, and 5600 from Jamsil and Gangbyeon Stations stop at Kangnam Univ. Station.",
+    "If unsure: Incheon Airport customer center 1577-2600 (07:00–22:00, every day)."
+   ],
    "show_phrase_ko": "경기도 용인시 기흥구 강남로 40 강남대학교로 가 주세요.",
    "show_phrase_en": "Please take me to Kangnam University, 40 Gangnam-ro, Giheung-gu, Yongin-si, Gyeonggi-do.",
    "source_ids": [
-    "air",
-    "air2",
-    "campus"
+    "air_bus_yongin",
+    "campus",
+    "air"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "arrival.late",
    "category": "입국",
    "title_ko": "밤·주말 기숙사 도착",
    "title_en": "Arriving at the dormitory at night or on a weekend",
-   "action_ko": "해당 학기 입사 공지를 열고 야간 체크인 가능 여부와 연락처를 확인하세요. 공항 픽업은 학교에 문의하고, 입사가 어려우면 임시 숙소의 늦은 체크인 조건을 확인하세요.",
-   "action_en": "Open this semester's move-in notice and check if night check-in is possible and who to contact. Ask the school about airport pickup. If you cannot move in that day, check the late check-in rules of a temporary place to stay.",
+   "action_ko": "기숙사 입사는 정해진 시간에만 받아요(2026학년도 2학기는 휴일 10:00~16:00, 평일 09:00~16:00 또는 20:00). 그 시간 밖에 도착하면 생활관 행정실에 미리 연락하고, 그날 묵을 곳을 따로 준비하세요.",
+   "action_en": "The dormitory only accepts move-ins at set times (Fall 2026: holidays 10:00–16:00, weekdays 09:00–16:00 or 20:00). If you arrive outside those hours, contact the dormitory office in advance and arrange somewhere else to stay that night.",
+   "steps_ko": [
+    "입사 시간 확인하기: 2026학년도 2학기 예 — 08.29.~08.30.(주말) 10:00~16:00, 08.31. 09:00~16:00, 09.01.~09.03. 09:00~20:00, 09.04. 09:00~16:00(점심 12~13시). 마감 30분 전까지 가야 해요. 학기마다 공지를 다시 보세요.",
+    "늦어질 때: 행정실에 미리 전화하세요. 심전1관 031-280-3905~3912, 심전2관 031-899-7120~7127. 알리지 않고 입사 기간에 안 오면 입사 포기로 봐요.",
+    "공항에서 늦게 출발할 때: 강남대역행 8852번 막차는 제2터미널 22:15, 제1터미널 22:35예요. 그 뒤에는 심야버스 N8877(신갈·한국민속촌행)뿐이에요.",
+    "그날 밤 묵을 곳: 입사하기 전에는 호실에 짐을 풀거나 두고 갈 수 없어요. 첫날 숙소를 미리 예약하세요."
+   ],
+   "steps_en": [
+    "Check move-in hours: Fall 2026 example — 08.29.–08.30. (weekend) 10:00–16:00, 08.31. 09:00–16:00, 09.01.–09.03. 09:00–20:00, 09.04. 09:00–16:00 (lunch 12–13). Arrive at least 30 minutes before closing. Check the notice again each semester.",
+    "If you will be late: call the office in advance. Shimjeon Hall 1 031-280-3905~3912, Hall 2 031-899-7120~7127. If you don't come during the move-in period without telling them, you are treated as giving up your place.",
+    "If you leave the airport late: the last 8852 bus to Kangnam Univ. Station leaves T2 at 22:15 and T1 at 22:35. After that there is only late-night bus N8877 (to Singal and Korean Folk Village).",
+    "Where to sleep that night: before you check in, you cannot unpack or leave luggage in your room. Book a place for the first night in advance."
+   ],
    "show_phrase_ko": "오늘 밤 [시간]에 도착합니다. 입사가 가능할까요?",
    "show_phrase_en": "I will arrive tonight at [time]. Can I move into the dormitory?",
    "source_ids": [
-    "dorm",
-    "oia"
+    "dorm_in_2026_2",
+    "air_bus_yongin",
+    "dorm"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "arrival.connection",
@@ -104,15 +143,39 @@
    "title_en": "What to do in your first week",
    "action_ko": "학교 체크인·기숙사 입사·오리엔테이션 날짜를 먼저 적고, 외국인등록 단체 접수 여부를 학교에 문의하세요. 통신·은행·학생증은 각각 필요한 신분증과 선행 절차를 확인하세요.",
    "action_en": "First write down the dates for school check-in, dormitory move-in and orientation. Ask the school if they apply for the Residence Card (ARC) as a group. For a phone plan, bank account and student ID, check what ID you need and what steps come first for each.",
+   "steps_ko": [
+    "기숙사 입사: 입사하는 날 폐결핵(흉부 X-ray) 진단서를 꼭 내야 해요. 한국에 오기 전에 기준일과 서류 조건을 확인하세요 → '기숙사 신청·입사·퇴사' 가이드.",
+    "외국인등록: 입국일부터 90일 안에 수원출입국·외국인청에 신청해요. 하이코리아 방문 예약이 필요해요 → '외국인등록 처음 신청' 가이드.",
+    "건강보험: 유학(D-2)은 외국인등록을 하면 자동으로 가입되고, 보험료는 매월 25일까지 다음 달 치를 내요 → '보험 가입·진료비' 가이드.",
+    "휴대폰·은행: SK텔레콤 신규가입과 KB스타뱅킹 앱 계좌 개설은 외국인등록증을 기준으로 안내돼 있어요. 등록증이 없으면 여권만으로 되는지 매장·은행에 먼저 물어보세요.",
+    "아르바이트: 일을 시작하기 전에 시간제취업 허가가 필요해요 → '알바·인턴 시작 전 허가 확인' 가이드.",
+    "수강신청: 개강 첫 주가 수강신청 변경 기간이에요. 학사일정을 확인하세요 → '수강신청·정정' 가이드."
+   ],
+   "steps_en": [
+    "Dormitory move-in: you must submit a tuberculosis (chest X-ray) certificate on move-in day. Check the date and document rules before you come to Korea → see the 'Dormitory' guide.",
+    "Residence Card: apply at the Suwon Immigration Office within 90 days of arrival. You need to book a visit on HiKorea → see the 'Applying for your Residence Card' guide.",
+    "Health insurance: D-2 students are enrolled automatically after registering, and pay next month's contribution by the 25th of each month → see the 'Health insurance' guide.",
+    "Phone and bank: SK Telecom sign-up and KB Star Banking app accounts are described as needing a Residence Card. If you don't have one yet, ask the store or bank first whether a passport alone is OK.",
+    "Part-time job: you need part-time work permission before you start → see the 'Check permission before a part-time job' guide.",
+    "Course registration: the first week of classes is the change period. Check the academic calendar → see the 'Course registration' guide."
+   ],
    "show_phrase_ko": "외국인 유학생 체크인 일정과 등록증 단체 접수 일정을 알려주세요.",
    "show_phrase_en": "Please tell me the check-in schedule for international students and the schedule for the group Residence Card (ARC) application.",
    "source_ids": [
+    "dorm_in_2026_2",
+    "oia_arc",
+    "imm_offices",
+    "nhis_pay",
+    "skt_foreign",
+    "kb_foreign_acct",
+    "oia_work",
+    "oia_cal",
     "oia",
     "dorm",
     "imm"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "arrival.budget",
@@ -135,52 +198,161 @@
    "category": "체류",
    "title_ko": "외국인등록 처음 신청",
    "title_en": "Applying for your Residence Card (ARC) for the first time",
-   "action_ko": "학교 단체 접수 여부를 확인하세요. 개별 접수라면 하이코리아와 1345에서 관할·예약·본인 서류·수수료·사진·수령 방법을 확인하고 접수증을 보관하세요.",
-   "action_en": "Check if the school applies for you as a group. If you apply by yourself, use HiKorea and 1345 to check which office is in charge, how to book, your documents, the fee, the photo, and how to receive the card. Keep your application receipt.",
+   "action_ko": "한국에 90일 넘게 머무르면 입국한 날부터 90일 안에 외국인등록을 해야 해요. 강남대가 있는 용인시는 수원출입국·외국인청 관할이에요. 하이코리아에서 방문 예약을 하고, 모르는 건 1345에 물어보세요.",
+   "action_en": "If you stay in Korea for more than 90 days, you must register as a foreigner within 90 days of arrival. Yongin, where Kangnam University is, belongs to the Suwon Immigration Office. Book a visit on HiKorea, and ask 1345 if you are unsure.",
+   "prep_ko": [
+    "통합신청서 — 하이코리아에서 양식을 내려받아요",
+    "여권 원본과 사본",
+    "여권용 사진 1장 — 6개월 안에 찍은 것",
+    "재학증명서 — 입국한 날 이후에 발급받은 것",
+    "등록금 납입 영수증 — 입학 전에 신청할 때만",
+    "체류지 입증서류 — 기숙사에 살면 어떤 서류를 내야 하는지 심전생활관 행정실에 물어보세요",
+    "결핵검진 진단서 — 대상자만 내요. 내가 대상인지 대외교류센터에 물어보세요",
+    "수수료 35,000원 — 학교 안내에는 현금으로 적혀 있어요"
+   ],
+   "prep_en": [
+    "Integrated application form — download it from HiKorea",
+    "Original passport and a copy",
+    "1 passport photo — taken within the last 6 months",
+    "Certificate of enrollment — issued after the date you entered Korea",
+    "Tuition payment receipt — only if you apply before the semester starts",
+    "Proof of address — if you live in the dormitory, ask the Shimjeon Dormitory office which document to submit",
+    "Tuberculosis test certificate — only for some students. Ask the Office of International Affairs if you need one",
+    "Fee 35,000 won — the school guide says to pay in cash"
+   ],
+   "steps_ko": [
+    "기한 확인하기: 입국일부터 90일 안에 신청해야 해요. 늦으면 출입국관리법 위반으로 벌금을 낼 수 있어요.",
+    "관할 출입국 확인하기: 수원출입국·외국인청(수원시 영통구 반달로 39, 031-695-3817)이에요. 수인분당선 영통역 1번 출구에서 597m예요.",
+    "학교에 먼저 물어보기: 대외교류센터(본관 116호, 평일 09:00~17:30)에 학교가 따로 안내하는 접수 일정이 있는지 물어보세요. 중국 유학생 담당 031-280-3426, 031-280-3428.",
+    "방문 예약하기: 하이코리아(www.hikorea.go.kr)에서 방문 예약을 하고 예약증을 들고 가세요.",
+    "신청하고 받기: 준비물을 모두 들고 예약한 날 가요. 등록증을 받는 방법과 걸리는 기간은 접수할 때 물어보세요.",
+    "등록증 들고 다니기: 등록증이나 여권은 항상 가지고 다녀야 해요. 안 가지고 다니면 범칙금이 부과될 수 있어요.",
+    "모를 때: 외국인종합안내센터 1345(평일 09:00~22:00, 중국어 상담 가능, 18:00 이후는 한국어·영어·중국어만)."
+   ],
+   "steps_en": [
+    "Check the deadline: apply within 90 days of arrival. If you are late, you may have to pay a fine for breaking the Immigration Act.",
+    "Check your immigration office: it is the Suwon Immigration Office (39 Bandal-ro, Yeongtong-gu, Suwon, 031-695-3817). It is 597 m from Exit 1 of Yeongtong Station on the Suin-Bundang Line.",
+    "Ask the school first: ask the Office of International Affairs (Main Building Room 116, weekdays 09:00–17:30) whether the school has its own application schedule. Staff for Chinese students: 031-280-3426, 031-280-3428.",
+    "Book a visit: book on HiKorea (www.hikorea.go.kr) and bring the booking slip.",
+    "Apply and receive the card: go on your booking date with everything on the list. Ask at the counter how you will receive the card and how long it takes.",
+    "Carry your card: always carry your Residence Card or passport. If you don't, you may get a fine.",
+    "If unsure: Immigration Contact Center 1345 (weekdays 09:00–22:00, Chinese available; after 18:00 Korean, English and Chinese only)."
+   ],
    "show_phrase_ko": "제 체류자격은 [자격]이고 주소는 [주소]입니다. 관할 기관과 필요한 서류가 무엇인가요?",
    "show_phrase_en": "My visa status is [status] and my address is [address]. Which office is in charge, and what documents do I need?",
    "source_ids": [
-    "hi",
-    "imm",
+    "oia_arc",
+    "imm_offices",
+    "imm_suwon",
     "oia",
-    "oiav"
+    "oiac",
+    "hi",
+    "imm"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "stay.extend",
    "category": "체류",
    "title_ko": "체류기간 연장",
    "title_en": "Extending your period of stay",
-   "action_ko": "등록증의 만료일과 체류자격을 확인하세요. 1345에 신청 가능 시점·접수 경로·거주 증빙을 문의하고, 학교에 재학 관련 증명서 발급을 요청하세요.",
-   "action_en": "Check the expiry date and visa status on your Residence Card. Ask 1345 when you can apply, how to apply and what proof of address you need. Ask the school to issue enrollment-related certificates.",
+   "action_ko": "체류기간이 끝나기 4개월 전부터 연장 신청을 할 수 있어요. 만료일이 지나기 전에 하이코리아에서 수원출입국·외국인청 방문 예약을 하고, 궁금한 건 1345에 물어보세요.",
+   "action_en": "You can apply for an extension from 4 months before your period of stay ends. Before it ends, book a visit to the Suwon Immigration Office on HiKorea, and ask 1345 if you have questions.",
+   "prep_ko": [
+    "통합신청서 — 하이코리아에서 양식을 내려받아요",
+    "여권 원본과 사본",
+    "외국인등록증",
+    "재학증명서",
+    "성적증명서",
+    "재정능력 입증서류 — 본인 명의 잔고증명서(20,000USD 이상), 등록금 납입영수증, 장학증서 등",
+    "체류지 입증서류 — 임대계약서, 숙소제공 확인서, 기숙사비 영수증 등",
+    "결핵검진 진단서 — 중국, 베트남, 몽골, 우즈베키스탄 등 16개 나라 학생만(학교 안내 목록 확인)",
+    "수수료 60,000원 — 학교 안내에는 현금으로 적혀 있어요"
+   ],
+   "prep_en": [
+    "Integrated application form — download it from HiKorea",
+    "Original passport and a copy",
+    "Residence Card",
+    "Certificate of enrollment",
+    "Transcript",
+    "Proof of finances — a bank balance certificate in your name (20,000 USD or more), tuition receipt, scholarship certificate, etc.",
+    "Proof of address — lease contract, housing provision confirmation, dormitory fee receipt, etc.",
+    "Tuberculosis test certificate — only for students from 16 countries such as China, Vietnam, Mongolia and Uzbekistan (see the school's list)",
+    "Fee 60,000 won — the school guide says to pay in cash"
+   ],
+   "steps_ko": [
+    "만료일 확인하기: 외국인등록증에서 체류기간 만료일을 보고, 만료 4개월 전부터 만료일 전까지 신청하세요.",
+    "학교 서류 받기: 재학증명서와 성적증명서를 준비해요. 발급 방법은 학교 홈페이지 '인터넷증명' 메뉴를 보거나 대외교류센터에 물어보세요.",
+    "거주 서류 받기: 기숙사에 살면 기숙사비 영수증이나 숙소제공 확인서를 심전생활관 행정실(1관 031-280-3905~3912, 2관 031-899-7120~7127)에 요청하세요.",
+    "건강보험료 확인하기: 건강보험료가 밀려 있으면 비자 연장이 제한돼요. 미리 다 냈는지 확인하세요.",
+    "방문 예약하기: 하이코리아(www.hikorea.go.kr)에서 수원출입국·외국인청(031-695-3817) 방문을 예약하고 예약증을 들고 가세요.",
+    "결과 확인하기: 처리 기간과 결과 받는 방법은 접수할 때 물어보세요."
+   ],
+   "steps_en": [
+    "Check the expiry date: look at the expiry date of your stay on your Residence Card and apply between 4 months before it and the expiry date.",
+    "Get school documents: prepare a certificate of enrollment and a transcript. See the 'Internet Certificate' menu on the school website or ask the Office of International Affairs how to get them.",
+    "Get proof of address: if you live in the dormitory, ask the Shimjeon Dormitory office (Hall 1: 031-280-3905~3912, Hall 2: 031-899-7120~7127) for a dormitory fee receipt or housing provision confirmation.",
+    "Check your health insurance: if you have unpaid health insurance contributions, your extension can be limited. Make sure everything is paid.",
+    "Book a visit: book a visit to the Suwon Immigration Office (031-695-3817) on HiKorea (www.hikorea.go.kr) and bring the booking slip.",
+    "Check the result: ask at the counter how long it takes and how you will get the result."
+   ],
    "show_phrase_ko": "제 체류기간 만료일은 [날짜]입니다. 언제부터 신청할 수 있나요?",
    "show_phrase_en": "My period of stay ends on [date]. From when can I apply?",
    "source_ids": [
+    "oiav",
+    "imm_offices",
+    "oia_nhi",
+    "dorm",
     "hi",
-    "imm",
-    "oia"
+    "imm"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "stay.change",
    "category": "체류",
    "title_ko": "이사 또는 여권 재발급",
    "title_en": "Moving to a new address or getting a new passport",
-   "action_ko": "변경일과 현재 거주 형태를 적고 1345에서 신고 기한·접수 경로·증빙을 확인하세요. 기숙사라면 생활관에 거주 확인서 발급 여부를 물어보세요.",
-   "action_en": "Write down the date of the change and how you live now (type of housing). Check with 1345 the reporting deadline, how to report and what proof you need. If you live in the dormitory, ask the dormitory office if they can issue a proof of residence.",
+   "action_ko": "이사하면 새 곳으로 옮긴 날부터 15일 안에 체류지 변경신고를 해야 해요. 여권을 새로 받았을 때도 15일 안에 외국인등록사항 변경신고를 해요. 모르는 건 1345에 물어보세요.",
+   "action_en": "When you move, you must report your new address within 15 days of moving in. When you get a new passport, you must also report the change within 15 days. Ask 1345 if you are unsure.",
+   "prep_ko": [
+    "외국인등록증 — 신고할 때 내면 바뀐 내용을 적어서 돌려줘요",
+    "새 여권 — 여권을 새로 받았을 때",
+    "체류지 입증서류 — 임대계약서, 숙소제공 확인서, 기숙사비 영수증 등. 무엇이 되는지 신고할 곳에 먼저 물어보세요"
+   ],
+   "prep_en": [
+    "Residence Card — when you report, they write the change on it and give it back",
+    "New passport — if you got a new one",
+    "Proof of address — lease contract, housing provision confirmation, dormitory fee receipt, etc. Ask the office first which ones they accept"
+   ],
+   "steps_ko": [
+    "이사했을 때: 새 주소의 시·군·구청이나 읍·면·동 주민센터, 또는 관할 출입국(용인은 수원출입국·외국인청, 031-695-3817)에 15일 안에 전입신고를 해요.",
+    "여권을 바꿨을 때: 체류지 관할 출입국에 15일 안에 외국인등록사항 변경신고를 해요.",
+    "건강보험 주소: 주소를 바꿀 때 동·호수까지 정확히 신고해야 건강보험 고지서를 제때 받아요.",
+    "기숙사에 살 때: 임대계약서가 없으면 심전생활관 행정실(1관 031-280-3905~3912, 2관 031-899-7120~7127)에 숙소제공 확인서나 기숙사비 영수증을 받을 수 있는지 물어보세요.",
+    "모를 때: 1345(평일 09:00~22:00, 중국어 상담 가능)."
+   ],
+   "steps_en": [
+    "When you move: report your new address within 15 days at the city/county/district office or community center of your new address, or at your immigration office (for Yongin, the Suwon Immigration Office, 031-695-3817).",
+    "When you get a new passport: report the change within 15 days at the immigration office for your address.",
+    "Health insurance address: report your address correctly down to the building and room number so you get your health insurance bills on time.",
+    "If you live in the dormitory: if you have no lease contract, ask the Shimjeon Dormitory office (Hall 1: 031-280-3905~3912, Hall 2: 031-899-7120~7127) whether they can give you a housing provision confirmation or dormitory fee receipt.",
+    "If unsure: 1345 (weekdays 09:00–22:00, Chinese available)."
+   ],
    "show_phrase_ko": "기숙사에 살고 있어서 임대차계약서가 없어요. 어떤 서류를 제출하면 되나요?",
    "show_phrase_en": "I live in the dormitory, so I don't have a lease contract. What document can I submit?",
    "source_ids": [
-    "hi",
-    "imm",
-    "dorm"
+    "law_imm36",
+    "imm_offices",
+    "nhis_join",
+    "oiav",
+    "dorm",
+    "imm"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "stay.status",
@@ -235,17 +407,53 @@
    "category": "체류",
    "title_ko": "알바·인턴 시작 전 허가 확인",
    "title_en": "Check permission before starting a part-time job or internship",
-   "action_ko": "근무 형태·업종·주소·시간을 정리해 학교와 1345에 허가 필요 여부를 확인하세요. 과외·배달·프리랜서나 근무처 변경도 조건을 확인한 뒤 시작하세요.",
-   "action_en": "Write down the type of work, the business type, the address and the hours, then ask the school and 1345 if you need permission. For tutoring, delivery or freelance work, or when you change workplaces, also check the rules before you start.",
+   "action_ko": "아르바이트는 시작하기 전에 꼭 시간제취업 허가를 받아야 해요. 근로계약서를 쓰고, 대외교류센터 유학생 담당자에게 확인서를 받은 다음 하이코리아나 출입국에 신청해요.",
+   "action_en": "You must get part-time work permission before you start a part-time job. Sign a work contract, get a confirmation form from the international student staff at the Office of International Affairs, then apply on HiKorea or at the immigration office.",
+   "prep_ko": [
+    "여권, 외국인등록증, 신청서",
+    "외국인 유학생 시간제취업 확인서 — 대외교류센터 유학생 담당자가 작성해요",
+    "성적 또는 출석 증명서",
+    "한국어 능력 증빙서류(TOPIK 등) — 해당자만",
+    "사업자등록증 사본과 표준근로계약서 — 일할 곳에서 받아요",
+    "시간제취업 요건 준수 확인서 — 해당자만"
+   ],
+   "prep_en": [
+    "Passport, Residence Card and application form",
+    "Part-time work confirmation for international students — the international student staff at the Office of International Affairs fills it in",
+    "Transcript or attendance certificate",
+    "Proof of Korean ability (TOPIK, etc.) — only if it applies to you",
+    "Copy of the business registration and a standard work contract — get them from your workplace",
+    "Confirmation of compliance with part-time work requirements — only if it applies to you"
+   ],
+   "steps_ko": [
+    "일 종류 확인하기: 배달대행 라이더, 택배기사, 대리기사, 보험설계사, 학습지교사, 방문판매원 같은 일과 파견·도급·알선으로 하는 일, 먼 곳에서 하는 일은 허가가 제한돼요.",
+    "성적 확인하기: 직전 학기 평균 성적이 C(2.0) 미만이면 허가가 제한될 수 있어요.",
+    "내 허용 시간 확인하기: 일할 수 있는 시간은 과정·학년과 한국어 능력(TOPIK 등)에 따라 달라요. 학교 안내표에는 한국어 능력 기준이 안 되면 학사는 주 10시간(석·박사 15시간)까지로 나와 있어요. 기준이 바뀔 수 있으니 내 시간을 대외교류센터에 꼭 확인하세요.",
+    "근로계약서 쓰기: 일할 곳과 표준근로계약서를 쓰고 사업자등록증 사본을 받아요.",
+    "학교 확인서 받기: 대외교류센터(본관 116호, 평일 09:00~17:30, global@kangnam.ac.kr)에서 시간제취업 확인서를 받아요. 중국 유학생 담당 031-280-3426, 031-280-3428.",
+    "신청하고 기다리기: 하이코리아 온라인이나 출입국 방문으로 신청해요. 허가 스티커나 온라인 허가서를 받은 뒤에 일을 시작하세요. 허가 없이 일하거나 신청한 장소·시간과 다르게 일하면 불이익을 받을 수 있어요.",
+    "월급 문제가 생기면: 고용노동부 1350에 상담하세요."
+   ],
+   "steps_en": [
+    "Check the type of work: jobs like delivery agency rider, parcel courier, designated driver, insurance agent, home-study tutor and door-to-door sales, work through dispatch, subcontracting or agencies, and work far away are restricted.",
+    "Check your grades: if your average grade last semester was below C (2.0), permission may be limited.",
+    "Check your allowed hours: your hours depend on your program, year and Korean ability (TOPIK, etc.). The school's table says that without the Korean requirement, undergraduates can work up to 10 hours a week (graduate students 15). Rules can change, so always confirm your hours with the Office of International Affairs.",
+    "Sign a contract: sign a standard work contract with the workplace and get a copy of its business registration.",
+    "Get the school confirmation: get the part-time work confirmation at the Office of International Affairs (Main Building Room 116, weekdays 09:00–17:30, global@kangnam.ac.kr). Staff for Chinese students: 031-280-3426, 031-280-3428.",
+    "Apply and wait: apply online on HiKorea or at the immigration office. Start working only after you get the permission sticker or online permit. Working without permission, or at a different place or time than you applied for, can get you penalized.",
+    "If you have wage problems: call the Ministry of Employment and Labor at 1350."
+   ],
    "show_phrase_ko": "제 체류자격으로 [업무]를 할 수 있나요? 시작 전에 어떤 허가가 필요한가요?",
    "show_phrase_en": "Can I do [job] with my visa status? What permission do I need before I start?",
    "source_ids": [
-    "work",
-    "imm",
-    "oia"
+    "oia_work",
+    "oia",
+    "oiac",
+    "hi",
+    "labor"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "stay.docs",
@@ -269,16 +477,33 @@
    "category": "학업",
    "title_ko": "수강신청·정정·교환 학점 인정",
    "title_en": "Course registration, changes and exchange credit transfer",
-   "action_ko": "학교 학사 공지와 포털에서 신청·정정·철회 기간을 확인하세요. 강의계획서에서 수업 언어·평가를 보고, 정원이나 전공 제한은 학과에 문의하세요. 교환학생은 본교에 학점 인정과 제출서류를 문의하세요.",
-   "action_en": "Check the school's academic notices and portal for the registration, change and withdrawal periods. Look at the syllabus for the teaching language and grading, and ask the department about class limits or major restrictions. Exchange students should ask their home university about credit transfer and the documents to submit.",
+   "action_ko": "수강신청은 학기마다 예비수강신청 → 전체 수강신청 → 개강 첫 주 수강신청 변경 → 수강포기 순서로 진행돼요. 정확한 날짜는 대외교류센터 홈페이지의 학사일정에서 확인하세요.",
+   "action_en": "Each semester, course registration goes in this order: pre-registration → registration for all students → change period in the first week → course withdrawal. Check the exact dates in the academic calendar on the Office of International Affairs website.",
+   "steps_ko": [
+    "1학기 예(2026학년도): 예비수강신청 01.13.~01.14., 수강신청(전체 학생) 02.04.~02.05., 신·편입생 수강신청 02.27., 개강 03.03., 수강신청 변경 03.03.~03.09., 수강포기 03.10.~03.30.",
+    "2학기 예(2026학년도): 예비수강신청 07.14.~07.15., 수강신청(전체 학생) 08.12.~08.13., 개강 09.01., 수강신청 변경 09.01.~09.07., 수강포기 09.08.~09.28.",
+    "다음 학기 날짜 확인하기: 2027학년도 일정은 이 앱에서 아직 확인하지 못했어요. 대외교류센터 홈페이지 Academic Calendar에 새 학사일정 파일이 올라오면 확인하세요.",
+    "과목 고르기: 강의계획서에서 수업 언어와 평가 방법을 보고, 정원이나 전공 제한은 학과 사무실에 물어보세요.",
+    "교환학생: 학점 인정과 제출 서류는 본국 학교에 먼저 확인하세요.",
+    "모를 때: 대외교류센터(본관 116호, 평일 09:00~17:30). 중국 유학생 담당 031-280-3426, 031-280-3428."
+   ],
+   "steps_en": [
+    "Spring example (2026): pre-registration 01.13.–01.14., registration for all students 02.04.–02.05., registration for new and transfer students 02.27., classes start 03.03., change period 03.03.–03.09., withdrawal 03.10.–03.30.",
+    "Fall example (2026): pre-registration 07.14.–07.15., registration for all students 08.12.–08.13., classes start 09.01., change period 09.01.–09.07., withdrawal 09.08.–09.28.",
+    "Check next semester's dates: this app has not confirmed the 2027 schedule yet. Check the Academic Calendar on the Office of International Affairs website when the new calendar file is posted.",
+    "Choose classes: check the teaching language and grading in the syllabus, and ask the department office about class limits or major restrictions.",
+    "Exchange students: check credit transfer and the documents to submit with your home university first.",
+    "If unsure: Office of International Affairs (Main Building Room 116, weekdays 09:00–17:30). Staff for Chinese students: 031-280-3426, 031-280-3428."
+   ],
    "show_phrase_ko": "교환학생인데 이 수업을 신청할 수 있나요? 실제 강의 언어가 무엇인가요?",
    "show_phrase_en": "I am an exchange student. Can I register for this class? What language is the class actually taught in?",
    "source_ids": [
-    "campus",
-    "oia"
+    "oia_cal",
+    "oia",
+    "oiac"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "school.class",
@@ -447,15 +672,49 @@
    "category": "주거",
    "title_ko": "기숙사 신청·입사·퇴사",
    "title_en": "Dormitory application, move-in and move-out",
-   "action_ko": "심전생활관 공지에서 해당 학기의 일정과 식비·보증금·준비물을 확인하세요. 공식 사이트에 입사·퇴사·방학 모집 공지와 고장수리 신고 메뉴가 있습니다.",
-   "action_en": "Check the Shimjeon Dormitory notices for this semester's schedule, meal fees, deposit and what to bring. The official website has notices for move-in, move-out and vacation stays, and a menu to report repairs.",
+   "action_ko": "강남대 기숙사는 심전생활관(심전1관·심전2관)이에요. 유학생은 생활관 행정실에 직접 가서 신청하고, 입사하는 날 폐결핵 진단서를 꼭 내야 해요. 날짜와 금액은 학기마다 공지로 나오니 공지사항을 확인하세요.",
+   "action_en": "Kangnam University's dormitory is Shimjeon Dormitory (Shimjeon Hall 1 and Hall 2). International students apply in person at the dormitory office and must submit a tuberculosis certificate on move-in day. Dates and fees are announced each semester, so check the notices.",
+   "prep_ko": [
+    "폐결핵(흉부 X-ray) 진단서 — 보건소나 병·의원 발급, '이상 없음/완치/전염성 없음'과 검진일이 적힌 것만 돼요. 보건증은 안 돼요. 학기마다 정한 기준일 이후에 검진해야 해요(2026학년도 2학기는 2026.08.01. 이후)",
+    "본인 확인용 신분증",
+    "이불·베개 같은 침구, 생활용품, 먹는 상비약, 청소용품",
+    "가져오면 안 되는 것 — 라이터·가스버너 같은 화기, 전기장판, 비데"
+   ],
+   "prep_en": [
+    "Tuberculosis (chest X-ray) certificate — issued by a public health center or clinic, and it must say 'normal / cured / not infectious' and show the test date. A health certificate (bogeonjeung) is not accepted. The test must be after the date set each semester (for Fall 2026: on or after 2026.08.01.)",
+    "ID to confirm who you are",
+    "Bedding such as a blanket and pillow, daily necessities, oral medicines you may need, cleaning supplies",
+    "Not allowed — open flames such as lighters and gas burners, electric blankets, bidets"
+   ],
+   "steps_ko": [
+    "신청하기: 유학생은 심전생활관(1·2관) 행정실에 가서 신청서와 희망 룸메이트 신청을 같이 해요. 2026 동계방학과 2027학년도 1학기 신청은 2026.11.16.~11.22.에 함께 받았어요. 처음 입사하려는 유학생은 대외교류센터와 먼저 상의하세요.",
+    "합격 확인하고 내기: 종합정보시스템 '심전관 관리'에서 합격을 확인하고 기간 안에 기숙사비를 내요. 2026 동계방학 공고의 계좌는 국민은행 775101-00-042240(예금주 강남대학교 심전생활관 기숙사비), 입금자명은 학번+이름이었어요. 계좌는 매번 공고에서 다시 확인하세요. 기간 안에 안 내면 입사 포기로 봐요.",
+    "비용 예: 2026 동계방학 공고 기준 심전1관 유학생은 75일 450,000원(하루 6,000원), 심전2관은 하루 12,000원이에요. 학기 중 금액은 그 학기 공고를 보세요.",
+    "입사하기: 입사 기간에 행정실에 가서 본인 확인 → 서류 제출 → 입사서약서 → 호실키·출입증 받기 → 호실 시설점검표 제출 순서로 해요. 2026학년도 2학기 입사는 08.29.~09.04. 16:00(점심 12~13시)이었어요. 늦어지면 행정실에 미리 연락하세요.",
+    "생활 규칙: 외박하려면 평일 17시 전에 행정실에서 외박 신청서를 써요. 택배는 보관해 주지 않고, 관생이 아닌 사람(부모님 포함)은 들어갈 수 없어요.",
+    "퇴사하기: 퇴사 기간에 호실키·에어컨 리모컨·매트리스 커버를 반납하면 시설보증금(1관 10,000원, 2관 20,000원)을 돌려받아요. 유학생은 낸 통장 사본의 본인 계좌로 받아요. 2026학년도 2학기 퇴사 기간은 12.07.~12.15. 16:00이에요.",
+    "문의·고장: 심전1관 031-280-3905~3912, 심전2관 031-899-7120~7127. 고장은 심전생활관 홈페이지 '고장수리 신고' 메뉴로 신고해요."
+   ],
+   "steps_en": [
+    "Apply: international students apply at the Shimjeon Dormitory (Hall 1 or 2) office, filling in the application and roommate request together. Applications for Winter 2026 and Spring 2027 were taken together on 2026.11.16.–11.22. If you are moving in for the first time, talk to the Office of International Affairs first.",
+    "Check acceptance and pay: check acceptance in the school information system ('Shimjeon Hall management') and pay the fee within the period. In the Winter 2026 notice the account was Kookmin Bank 775101-00-042240 (holder: Kangnam Univ. Shimjeon Dormitory fees), with your student ID + name as the sender name. Always check the account again in each notice. If you don't pay in time, you are treated as giving up your place.",
+    "Cost example: in the Winter 2026 notice, Hall 1 for international students was 450,000 won for 75 days (6,000 won a day), and Hall 2 was 12,000 won a day. For semester fees, see that semester's notice.",
+    "Move in: during the move-in period, go to the office: ID check → submit documents → sign the pledge → get your room key/access card → submit the room facility checklist. Fall 2026 move-in was 08.29.–09.04. 16:00 (lunch 12–13). If you will be late, contact the office in advance.",
+    "House rules: to stay out overnight, fill in an overnight form at the office before 17:00 on a weekday. Parcels are not kept for you, and non-residents (including parents) cannot enter.",
+    "Move out: during the move-out period, return your room key, air conditioner remote and mattress cover to get your facility deposit back (Hall 1: 10,000 won, Hall 2: 20,000 won). International students get it in the bank account of the passbook copy they submitted. The Fall 2026 move-out period is 12.07.–12.15. 16:00.",
+    "Questions and repairs: Shimjeon Hall 1 031-280-3905~3912, Hall 2 031-899-7120~7127. Report repairs with the 'Repair request' menu on the dormitory website."
+   ],
    "show_phrase_ko": "침구를 가져가야 하나요? 입사할 때 어떤 서류가 필요한가요?",
    "show_phrase_en": "Do I need to bring bedding? What documents do I need when I move in?",
    "source_ids": [
+    "dorm_winter_2026",
+    "dorm_in_2026_2",
+    "dorm_out_2026_2",
+    "dorm_rules",
     "dorm"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "housing.dorm_problem",
@@ -575,15 +834,39 @@
    "category": "일상",
    "title_ko": "휴대폰 개통·본인인증",
    "title_en": "Getting a phone plan and identity verification",
-   "action_ko": "선불·후불·eSIM의 본인인증 지원과 약정·해지비를 판매처에 확인하세요. 인증이 막히면 여권·등록증·통신·은행에 등록된 영문 이름과 번호를 비교하고 해당 서비스에 대체 절차를 문의하세요.",
-   "action_en": "Ask the seller whether prepaid, postpaid and eSIM plans support identity verification, and about contracts and cancellation fees. If verification fails, compare the English name and number registered on your passport, Residence Card, phone plan and bank, and ask that service about another way to verify.",
+   "action_ko": "SK텔레콤 안내에 따르면 외국인은 외국인등록증을 들고 매장에 가면 휴대폰을 새로 가입할 수 있어요. 등록증이 아직 없으면 여권만으로 되는 요금제가 있는지 매장에 먼저 물어보세요.",
+   "action_en": "According to SK Telecom, foreigners can sign up for a new phone plan by visiting a store with their Residence Card. If you don't have the card yet, ask the store first whether any plan works with a passport only.",
+   "prep_ko": [
+    "외국인등록증 원본 — SK텔레콤은 본인이 매장에 갈 때 이것을 필요 서류로 안내해요",
+    "여권 — 등록증이 아직 없으면 여권만으로 되는지 매장에 물어보세요"
+   ],
+   "prep_en": [
+    "Original Residence Card — SK Telecom lists this as the required document when you visit a store yourself",
+    "Passport — if you don't have the Residence Card yet, ask the store whether a passport alone is OK"
+   ],
+   "steps_ko": [
+    "통신사 고르기: SK텔레콤·KT·LG U+ 등 회사마다 필요 서류가 다를 수 있어요. 가기 전에 매장에 전화해서 외국인 유학생이 가입할 때 필요한 서류를 물어보세요.",
+    "본인 명의로 만들기: 은행 앱 본인인증은 국내 통신사의 본인 명의 휴대폰이 필요하고, 선불 유심은 어려울 수 있어요. 등록증이 나오면 본인 명의로 가입하세요.",
+    "이름 맞추기: 은행 앱 인증에서는 이름이 띄어쓰기까지 같아야 해요. 가입할 때 등록증과 같은 영문 이름으로 적혔는지 확인하세요.",
+    "대신 가입할 때: SK텔레콤은 대리인이 가면 명의자 외국인등록증과 대리인 신분증이 필요하다고 안내해요.",
+    "인증이 막히면: 통신사 고객센터와 막힌 앱(은행 등) 고객센터에 각각 다른 인증 방법이 있는지 물어보세요."
+   ],
+   "steps_en": [
+    "Choose a carrier: SK Telecom, KT, LG U+ and others may ask for different documents. Call the store before you go and ask what an international student needs to sign up.",
+    "Use your own name: bank app identity checks need a Korean-carrier phone in your own name, and prepaid SIMs may not work. Once you have your Residence Card, sign up in your own name.",
+    "Match your name: bank app checks need your name to match exactly, including spaces. When you sign up, check that your English name is written the same as on your Residence Card.",
+    "If someone signs up for you: SK Telecom says a representative needs the account holder's Residence Card and the representative's own ID.",
+    "If verification fails: ask both the carrier's customer center and the blocked app's (e.g. bank's) customer center whether there is another way to verify."
+   ],
    "show_phrase_ko": "이 유심으로 한국 휴대폰 본인인증을 할 수 있나요?",
    "show_phrase_en": "Can I use this SIM for Korean mobile identity verification?",
    "source_ids": [
+    "skt_foreign",
+    "kb_foreign_acct",
     "life"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "daily.transit",
@@ -814,33 +1097,89 @@
    "category": "건강",
    "title_ko": "야간·휴일 병원과 약국 찾기",
    "title_en": "Finding hospitals and pharmacies at night and on holidays",
-   "action_ko": "E-Gen에서 날짜·지역·진료과목으로 검색한 후 전화로 접수 마감과 외국어 응대를 확인하세요. 응급 상황이면 119에 위치와 증상을 전달하세요.",
-   "action_en": "Search E-Gen by date, area and medical department, then call to check the last registration time and foreign language service. In an emergency, call 119 and tell them your location and symptoms.",
+   "action_ko": "위급하면 바로 119에 전화하세요. 급하지 않으면 E-Gen에서 지금 문을 연 응급실·병원·약국을 찾고, 가기 전에 전화로 접수 마감 시간과 외국어 응대를 물어보세요.",
+   "action_en": "In an emergency, call 119 right away. If it is not urgent, find an emergency room, hospital or pharmacy that is open now on E-Gen, and call before you go to ask about the last registration time and foreign language service.",
+   "prep_ko": [
+    "외국인등록증이나 여권",
+    "아픈 곳·증상·먹는 약 메모 — 앱의 '아플 때' 카드를 보여줘도 돼요"
+   ],
+   "prep_en": [
+    "Residence Card or passport",
+    "A note of where it hurts, your symptoms and medicines you take — you can also show the app's 'When sick' card"
+   ],
+   "steps_ko": [
+    "위급할 때: 화재·구조·구급은 119, 범죄는 112예요. 긴급하지 않은 민원 상담은 110이에요. 도로명주소나 건물명·층을 먼저 말하세요.",
+    "응급실 찾기: E-Gen '응급실 찾기' https://www.e-gen.or.kr/egen/search_emergency_room.do",
+    "병원·약국 찾기: E-Gen '병원 찾기'(https://www.e-gen.or.kr/egen/search_hospital.do)와 '약국 찾기'(https://www.e-gen.or.kr/egen/search_pharmacy.do)를 써요. 영어 화면은 https://www.e-gen.or.kr/english/main.do",
+    "전화로 확인하기: 가기 전에 오늘 접수 마감 시간과 영어·중국어 응대나 통역이 되는지 물어보세요.",
+    "큰 병원: 학교 근처 용인세브란스병원은 기흥구 동백죽전대로 363이에요. 국제진료센터는 이용 대상이 제한되니, 일반 진료과 예약이 되는지 병원에 물어보세요.",
+    "말이 안 통할 때: 1345(평일 09:00~22:00)에서 중국어 등 20개 언어로 생활 상담을 받을 수 있어요."
+   ],
+   "steps_en": [
+    "In an emergency: 119 for fire, rescue and ambulance; 112 for crime. 110 is for non-urgent public service questions. Say your road name address or building name and floor first.",
+    "Find an emergency room: E-Gen 'Find ER' https://www.e-gen.or.kr/egen/search_emergency_room.do",
+    "Find a hospital or pharmacy: use E-Gen 'Find hospital'(https://www.e-gen.or.kr/egen/search_hospital.do) and 'Find pharmacy'(https://www.e-gen.or.kr/egen/search_pharmacy.do). English site: https://www.e-gen.or.kr/english/main.do",
+    "Call to check: before you go, ask today's last registration time and whether they can help in English or Chinese or provide an interpreter.",
+    "Large hospital: Yongin Severance Hospital near the school is at 363 Dongbaekjukjeon-daero, Giheung-gu. Its International Health Care Center only accepts certain patients, so ask the hospital whether you can book a regular department.",
+    "If you can't communicate: 1345 (weekdays 09:00–22:00) offers life counseling in 20 languages including Chinese."
+   ],
    "show_phrase_ko": "오늘 진료 접수할 수 있나요? [언어]로 상담하거나 통역을 이용할 수 있나요?",
    "show_phrase_en": "Can I register for treatment today? Can I talk in [language] or use an interpreter?",
    "source_ids": [
     "egen",
-    "egen_ref",
-    "emergency"
+    "emergency",
+    "hospital",
+    "ihc",
+    "imm",
+    "egen_ref"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "health.insurance",
    "category": "건강",
    "title_ko": "보험 가입·진료비·민간보험 청구",
    "title_en": "Health insurance, medical costs and private insurance claims",
-   "action_ko": "국민건강보험공단에 가입 상태와 고지를 확인하세요. 병원에 보험 적용 항목과 예상 진료비를 문의하고 민간보험은 보험사에 영수증·세부내역 등 청구서류를 확인하세요.",
-   "action_en": "Check your membership status and notices with the National Health Insurance Service (NHIS). Ask the hospital which items insurance covers and the expected cost. For private insurance, check with the insurance company which claim documents they need, such as receipts and detailed bills.",
+   "action_ko": "유학(D-2) 학생은 외국인등록을 하면 국민건강보험에 자동으로 가입돼요. 보험료는 다음 달 치를 매월 25일까지 미리 내요. 밀리면 병원에서 보험 혜택을 못 받고 비자 연장도 제한돼요.",
+   "action_en": "Students on a D-2 visa are automatically enrolled in National Health Insurance once they register as foreigners. You pay next month's contribution in advance by the 25th of each month. If you fall behind, you lose insurance benefits at hospitals and your visa extension can be limited.",
+   "prep_ko": [
+    "외국인등록증",
+    "정확한 체류지 주소 — 고지서와 건강보험증이 등록한 주소로 우편으로 와요. 동·호수까지 정확히 신고하세요",
+    "보험료를 낼 본인 계좌나 카드 — 자동이체를 걸어 두면 편해요"
+   ],
+   "prep_en": [
+    "Residence Card",
+    "Your exact registered address — bills and the insurance card are mailed there. Report it correctly down to the building and room number",
+    "Your own bank account or card for paying — setting up automatic transfer makes it easy"
+   ],
+   "steps_ko": [
+    "가입 확인하기: 유학(D-2)은 입국일(외국인등록이 더 늦으면 등록일)부터 가입돼요. 고지서나 건강보험증이 안 오면 가까운 공단 지사(외국인 민원센터)에 가서 신고하세요.",
+    "보험료 알기: 외국인 지역가입자는 보통 전체 평균보험료가 부과되고, 유학(D-2)은 50% 깎아 줘요(체류자격으로 자동 적용). 2024년 평균보험료는 150,990원(장기요양 포함)이었어요. 내 금액은 고지서로 확인하세요.",
+    "보험료 내기: 다음 달 보험료를 매월 25일까지 미리 내요. 자동이체, 가상계좌, 은행, 공단 지사(신용카드) 등으로 낼 수 있어요.",
+    "출국할 때: 1개월 넘게 한국을 떠나 있거나 체류기간이 끝나면 자격이 없어질 수 있어요. 체류기간이 끝난 뒤 건강보험으로 진료받으면 돈을 돌려내야 할 수 있어요.",
+    "병원에서: 접수할 때 건강보험이 되는지, 검사 전에 예상 비용이 얼마인지 물어보세요. 민간보험은 보험사에 영수증·세부내역 등 청구서류를 물어보세요.",
+    "모를 때: 공단 외국어 상담 033-811-2000 또는 1577-1000(내선 6), 09:00~18:00, 영어·중국어·우즈베크어·베트남어."
+   ],
+   "steps_en": [
+    "Check your enrollment: D-2 students are enrolled from the date of entry (or the registration date if you registered later). If you don't receive a bill or insurance card, go to the nearest NHIS branch (foreigner service center) and report it.",
+    "Know your contribution: foreign self-employed insured persons are usually charged the national average contribution, and D-2 students get 50% off (applied automatically by visa status). The 2024 average was 150,990 won (including long-term care). Check your own amount on your bill.",
+    "Pay: pay next month's contribution in advance by the 25th of each month. You can use automatic transfer, a virtual account, a bank, or an NHIS branch (credit card).",
+    "When leaving Korea: if you are abroad for more than 1 month or your period of stay ends, you may lose eligibility. If you use health insurance after your stay ends, you may have to pay it back.",
+    "At the hospital: ask whether health insurance applies and how much the test will cost before it. For private insurance, ask the insurer which claim documents they need, such as receipts and detailed bills.",
+    "If unsure: NHIS foreign language line 033-811-2000 or 1577-1000 (extension 6), 09:00–18:00, English, Chinese, Uzbek and Vietnamese."
+   ],
    "show_phrase_ko": "건강보험이 적용되나요? 검사 전에 예상 비용을 알 수 있나요?",
    "show_phrase_en": "Is National Health Insurance accepted? Can I know the expected cost before the test?",
    "source_ids": [
+    "oia_nhi",
+    "nhis_join",
+    "nhis_pay",
     "nhis",
     "life"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "health.symptoms",
@@ -1547,7 +1886,7 @@
    "title_en": "Immigration Contact Center (Ministry of Justice)",
    "url": "https://www.immigration.go.kr/immigration/1530/subview.do",
    "source_type": "institutional_reference",
-   "researched_on": "2026-11-23"
+   "researched_on": "2026-12-08"
   },
   {
    "id": "hi",
@@ -1571,7 +1910,7 @@
    "title_en": "Kangnam Univ. Office of International Affairs",
    "url": "https://oia.kangnam.ac.kr/menu/80590067164efa749066309ef12ac044.do",
    "source_type": "institutional_reference",
-   "researched_on": "2026-11-23"
+   "researched_on": "2026-12-08"
   },
   {
    "id": "dorm",
@@ -1579,7 +1918,7 @@
    "title_en": "Kangnam Univ. Shimjeon Dormitory",
    "url": "https://shimjeon.kangnam.ac.kr/",
    "source_type": "institutional_reference",
-   "researched_on": "2026-11-23"
+   "researched_on": "2026-12-08"
   },
   {
    "id": "campus",
@@ -1587,7 +1926,7 @@
    "title_en": "Kangnam Univ. Directions",
    "url": "https://web.kangnam.ac.kr/menu/ee7fb0d82360c73c988d9f26d07f6cfd.do",
    "source_type": "institutional_reference",
-   "researched_on": "2026-11-23"
+   "researched_on": "2026-12-08"
   },
   {
    "id": "map",
@@ -1667,7 +2006,7 @@
    "title_en": "NHIS Foreign Language Contacts",
    "url": "https://www.nhis.or.kr/english/wbheaa02000m01.do",
    "source_type": "institutional_reference",
-   "researched_on": "2026-11-23"
+   "researched_on": "2026-12-08"
   },
   {
    "id": "egen",
@@ -1675,7 +2014,7 @@
    "title_en": "E-Gen Emergency Medical Portal",
    "url": "https://www.e-gen.or.kr/egen/main.do",
    "source_type": "institutional_reference",
-   "researched_on": "2026-11-23"
+   "researched_on": "2026-12-08"
   },
   {
    "id": "egen_ref",
@@ -1747,7 +2086,7 @@
    "title_en": "Emergency Call Guide (Ministry of the Interior)",
    "url": "https://mois.go.kr/frt/sub/a06/b10/emergencycall/screen.do",
    "source_type": "institutional_reference",
-   "researched_on": "2026-11-23"
+   "researched_on": "2026-12-08"
   },
   {
    "id": "lost",
@@ -1803,7 +2142,7 @@
    "title_en": "Kangnam Univ. OIA Contacts",
    "url": "https://oia.kangnam.ac.kr/menu/eadbd10b3f575c28fbb03acd6ef074df.do",
    "source_type": "institutional_reference",
-   "researched_on": "2026-11-23"
+   "researched_on": "2026-12-08"
   },
   {
    "id": "oiav",
@@ -1811,7 +2150,7 @@
    "title_en": "Kangnam Univ. Visa Guide for International Students",
    "url": "https://oia.kangnam.ac.kr/menu/680390e6063850844ce0341b2427cf66.do",
    "source_type": "institutional_reference",
-   "researched_on": "2026-11-23"
+   "researched_on": "2026-12-08"
   },
   {
    "id": "yisc",
@@ -1892,6 +2231,126 @@
    "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=07964&mainCC=a",
    "source_type": "institutional_reference",
    "researched_on": "2026-12-05"
+  },
+  {
+   "id": "oia_arc",
+   "title": "강남대학교 대외교류센터 외국인등록증 안내",
+   "title_en": "Kangnam Univ. OIA: Alien Registration Card",
+   "url": "https://oia.kangnam.ac.kr/menu/fc655f4a1e72314c42766644141f2c2b.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "oia_nhi",
+   "title": "강남대학교 대외교류센터 국민건강보험 안내",
+   "title_en": "Kangnam Univ. OIA: National Health Insurance",
+   "url": "https://oia.kangnam.ac.kr/menu/d0aa53b476d4a5c646428080367e3574.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "oia_work",
+   "title": "강남대학교 대외교류센터 시간제취업(아르바이트) 안내",
+   "title_en": "Kangnam Univ. OIA: Part-time Work",
+   "url": "https://oia.kangnam.ac.kr/menu/d838873a5988290dccc4582962d8117a.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "oia_cal",
+   "title": "강남대학교 대외교류센터 학사일정(2026학년도)",
+   "title_en": "Kangnam Univ. OIA: Academic Calendar (2026)",
+   "url": "https://oia.kangnam.ac.kr/menu/030cf6cdfab55701cad9c9cfe786ad35.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "imm_offices",
+   "title": "법무부 출입국·외국인정책본부 소속기관(서울/인천/경기) 관할구역",
+   "title_en": "Immigration Offices in Seoul/Incheon/Gyeonggi and Their Areas",
+   "url": "https://www.immigration.go.kr/immigration/2057/subview.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "imm_suwon",
+   "title": "수원출입국·외국인청 오시는 길",
+   "title_en": "Suwon Immigration Office: Directions",
+   "url": "https://www.immigration.go.kr/immigration/1651/subview.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "law_imm36",
+   "title": "출입국관리법 제35조·제36조(변경신고·체류지 변경신고)",
+   "title_en": "Immigration Act Art. 35–36 (Reporting Changes and New Address)",
+   "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B6%9C%EC%9E%85%EA%B5%AD%EA%B4%80%EB%A6%AC%EB%B2%95/%EC%A0%9C36%EC%A1%B0",
+   "source_type": "legal_text",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "nhis_join",
+   "title": "국민건강보험공단 외국인·재외국민 가입자관리",
+   "title_en": "NHIS: Enrollment for Foreign Residents",
+   "url": "https://www.nhis.or.kr/nhis/policy/wbhada02400m01.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "nhis_pay",
+   "title": "국민건강보험공단 외국인 보험료 부과 및 납부",
+   "title_en": "NHIS: Contributions and Payment for Foreign Residents",
+   "url": "https://www.nhis.or.kr/nhis/policy/wbhada02500m01.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "dorm_rules",
+   "title": "심전생활관 입/퇴사 안내",
+   "title_en": "Shimjeon Dormitory: Move-in and Move-out Rules",
+   "url": "https://shimjeon.kangnam.ac.kr/menu/028c1247e62f5397e3fb2da7d921aa4b.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "dorm_in_2026_2",
+   "title": "2026학년도 2학기 심전생활관 입사 안내 (2026-08-06 공지)",
+   "title_en": "Shimjeon Dormitory: Fall 2026 Move-in Notice",
+   "url": "https://shimjeon.kangnam.ac.kr/menu/board/info/9541c1620860e0bc522b4eeb02be4524.do?encMenuSeq=822b28fa2bab16c7a4298c48ba2051eb&encMenuBoardSeq=8eaf3ddf5d91ff0f50d57adaa00acab9",
+   "source_type": "campus_notice",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "dorm_out_2026_2",
+   "title": "2026학년도 2학기 심전생활관 퇴사 안내 (2026-11-17 공지)",
+   "title_en": "Shimjeon Dormitory: Fall 2026 Move-out Notice",
+   "url": "https://shimjeon.kangnam.ac.kr/menu/board/info/9541c1620860e0bc522b4eeb02be4524.do?encMenuSeq=822b28fa2bab16c7a4298c48ba2051eb&encMenuBoardSeq=f9b85f2d2752466fde38df0bf4d98265",
+   "source_type": "campus_notice",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "dorm_winter_2026",
+   "title": "2026학년도 동계방학 심전생활관 관생 선발 공고 (2026-11-03 공지)",
+   "title_en": "Shimjeon Dormitory: Winter 2026 Resident Selection",
+   "url": "https://shimjeon.kangnam.ac.kr/menu/board/info/9541c1620860e0bc522b4eeb02be4524.do?encMenuSeq=822b28fa2bab16c7a4298c48ba2051eb&encMenuBoardSeq=3d7619e9b26f62ea932ffd5062f5bbca",
+   "source_type": "campus_notice",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "air_bus_yongin",
+   "title": "인천공항 버스 검색: 8852(용인)·N8877(한국민속촌)",
+   "title_en": "Incheon Airport Bus Search: 8852 (Yongin), N8877 (Korean Folk Village)",
+   "url": "https://www.airport.kr/ap_ko/976/subview.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "skt_foreign",
+   "title": "T world FAQ: 외국인 휴대폰 신규가입 필요 서류",
+   "title_en": "T world (SK Telecom) FAQ: Documents for Foreign Customers",
+   "url": "https://m.tworld.co.kr/customer/faq/view?faq_Id=0000000161",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
   }
  ]
 }

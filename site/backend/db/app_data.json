@@ -1759,18 +1759,38 @@
    "category": "진로",
    "title_ko": "유학생 채용·교내 근로 알아보기",
    "title_en": "Looking for jobs for international students and on-campus work",
-   "action_ko": "Study in Korea 채용정보와 학교 대학일자리플러스센터에서 모집을 찾으세요. 업무·시간·급여·언어 기준을 확인하고 지원 자격과 체류 관련 허가를 문의하세요.",
-   "action_en": "Look for job openings on Study in Korea's job information and at the school's University Job Plus Center. Check the duties, hours, pay and language requirements, and ask about eligibility and any visa-related permission.",
+   "action_ko": "Study in Korea 채용정보에는 KoMate(사람인), 잡코리아, 원티드, 인크루트, K-Work 등의 채용 정보와 E-7 비자 지원 메뉴가 있어요. 학교 대학일자리플러스센터와 함께 확인하고, 지원 전에 유학생 지원 가능 여부와 체류자격별 허가를 확인하세요.",
+   "action_en": "Study in Korea’s job page links listings from KoMate (Saramin), JobKorea, Wanted, Incruit and K-Work, and includes an E-7 visa support section. Check it alongside the university Job Plus Center; before applying, verify whether international students can apply and what work authorization your visa requires.",
    "show_phrase_ko": "유학생도 지원할 수 있나요? 근무시간과 업무 내용을 알려주세요.",
    "show_phrase_en": "Can international students apply too? Please tell me the working hours and what the job involves.",
    "source_ids": [
-    "jobs",
-    "campus",
-    "work"
+      "jobs",
+      "campus",
+      "work"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
-  },
+   "reviewed_on": "2026-12-08",
+   "prep_ko": [
+      "이력서와 전공·희망 직무·가능한 근무 시간을 정리하세요.",
+      "체류자격과 허용되는 근무 조건을 확인하세요. D-2 시간제 취업은 첫 근무 전에 허가 여부를 확인해야 해요."
+   ],
+   "prep_en": [
+      "Prepare a resume and note your major, preferred role and available working hours.",
+      "Check your stay status and permitted work conditions. D-2 part-time work requires checking authorization before starting."
+   ],
+   "steps_ko": [
+      "Study in Korea 채용정보에서 직무와 지역을 검색하세요. 페이지에는 KoMate(사람인), 잡코리아, 원티드, 인크루트, K-Work 채용정보와 E-7 비자 지원 메뉴가 연결돼 있어요.",
+      "공고의 업무·근무시간·급여·언어 요건을 읽고, 고용주에게 유학생 지원 가능 여부를 물어보세요.",
+      "D-2 시간제 취업은 대외교류센터와 출입국 안내에서 신청 자격·서류를 확인하고, 허가 전에 일을 시작하지 마세요.",
+      "교내 대학일자리플러스센터에 이력서 검토와 면접 준비를 문의하세요."
+   ],
+   "steps_en": [
+      "Search by role and location on Study in Korea’s job information page. It links to KoMate (Saramin), JobKorea, Wanted, Incruit and K-Work, and has an E-7 visa support section.",
+      "Read duties, hours, pay and language requirements, and ask the employer whether international students are eligible.",
+      "For D-2 part-time work, check eligibility and documents with the OIA and immigration guidance; do not start before authorization.",
+      "Ask the university Job Plus Center about resume review and interview preparation."
+   ]
+},
   {
    "id": "career.contract",
    "category": "진로",

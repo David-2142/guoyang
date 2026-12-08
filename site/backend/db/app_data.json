@@ -359,48 +359,138 @@
    "category": "체류",
    "title_ko": "휴학·자퇴·전학·졸업·교환 연장",
    "title_en": "Leave of absence, dropping out, transferring, graduating, or extending an exchange",
-   "action_ko": "학적 변경일과 출국 예정일을 준비해 학교와 1345에 문의하세요. 현재 체류자격에 미치는 영향과 추가로 신청할 업무가 있는지 확인하세요.",
-   "action_en": "Have your student status change date and planned departure date ready, then ask the school and 1345. Check how it affects your current visa status and if you need to apply for anything else.",
+   "action_ko": "휴학·자퇴·졸업처럼 학적이 바뀌면 체류에도 영향이 있어요. 신청하기 전에 본관 116호 대외교류센터(031-280-3426)에서 먼저 상담하고, 바뀌는 날짜를 1345에 말해 해야 할 출입국 절차를 확인하세요.",
+   "action_en": "A change in your student status (leave of absence, withdrawal, graduation) also affects your stay. Before you apply, talk to the Office of International Affairs in Main Building Room 116 (031-280-3426), then tell 1345 the date of the change and ask which immigration steps you need.",
+   "prep_ko": [
+    "외국인등록증과 여권",
+    "학번과 학적이 바뀌는 날짜(휴학·자퇴·졸업일)와 출국 예정일",
+    "자퇴라면 본인 명의 통장 사본 — 등록금을 돌려받을 때 필요해요",
+    "질병휴학이라면 종합병원에서 받은 4주 이상 진단서"
+   ],
+   "prep_en": [
+    "Residence Card and passport",
+    "Student ID number, the date your status changes (leave, withdrawal, graduation) and your planned departure date",
+    "For withdrawal, a copy of a bank book in your name — needed for a tuition refund",
+    "For a medical leave, a general hospital diagnosis covering 4 weeks or more"
+   ],
+   "steps_ko": [
+    "먼저 대외교류센터 상담: 본관 116호, 체류관리 031-280-3426. 자퇴하는 유학생은 학과장 상담 전에 대외교류센터에서 담당자 확인서를 받아야 해요.",
+    "일반휴학: 종합정보시스템 → 학적변동관리 → 일반휴학신청(모바일 불가). 휴학신청기간이나 개강 후 4주 안에 신청하고, 학과장 승인 뒤 학사지원팀이 처리해요. 입학 첫 학기에는 일반휴학을 할 수 없어요.",
+    "자퇴: 자퇴원서와 신분증을 들고 본인이 학사지원팀에 직접 가요(샬롬관 109호 또는 경천관 105호). 대리·팩스·이메일 접수는 안 되고 점심 12~13시에는 처리하지 않아요.",
+    "등록금 반환: 학기 시작 30일까지 6분의 5, 60일까지 3분의 2, 90일까지 2분의 1을 돌려받고 그 뒤에는 돌려받지 못해요.",
+    "출입국 확인: 바뀌는 날짜와 출국 예정일을 1345(평일 09:00~22:00, 중국어 가능)에 말하고 해야 할 신고와 기한을 물어보세요."
+   ],
+   "steps_en": [
+    "Talk to the OIA first: Main Building Room 116, stay management 031-280-3426. International students who withdraw must get a confirmation form from the OIA before meeting their department head.",
+    "Regular leave of absence: Integrated Information System → Student Record Changes → Regular Leave (not on mobile). Apply during the leave period or within 4 weeks after classes start; the department head approves and the Academic Affairs Team processes it. You cannot take a regular leave in your first semester.",
+    "Withdrawal: take the withdrawal form and your ID to the Academic Affairs Team in person (Shalom Hall Room 109 or Gyeongcheon Hall Room 105). No proxies, fax or email, and no processing during lunch 12–13.",
+    "Tuition refund: up to 30 days after the semester starts you get 5/6 back, up to 60 days 2/3, up to 90 days 1/2, and nothing after that.",
+    "Check immigration: tell 1345 (weekdays 09:00–22:00, Chinese available) the date of the change and your departure date, and ask which reports you must make and by when."
+   ],
    "show_phrase_ko": "학적 변경일은 [날짜]입니다. 체류자격과 출국 일정에 어떤 영향이 있나요?",
    "show_phrase_en": "My student status changes on [date]. How does this affect my visa status and my departure plans?",
    "source_ids": [
-    "imm",
-    "oia"
+    "knu_withdraw",
+    "knu_leave",
+    "knu_refund",
+    "oiac",
+    "imm"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "stay.reentry",
    "category": "체류",
    "title_ko": "방학 출국과 재입국",
    "title_en": "Leaving Korea during vacation and coming back",
-   "action_ko": "항공권 확정 전에 여권·등록증·체류 만료일과 처리 중인 출입국 신청을 확인하고 1345에 출국일과 재입국일을 알려 상담하세요.",
-   "action_en": "Before you confirm your flight, check your passport, Residence Card, the end date of your stay, and any immigration application still in process. Tell 1345 your departure and return dates and ask for advice.",
+   "action_ko": "외국인등록을 한 유학생은 출국한 날부터 1년 안에(남은 체류기간이 더 짧으면 그 안에) 돌아오면 재입국허가를 따로 받지 않아도 돼요. 비행기표를 사기 전에 체류기간 만료일과 처리 중인 출입국 신청부터 확인하세요.",
+   "action_en": "Registered international students do not need a separate re-entry permit if they come back within 1 year of leaving (or before their stay ends, if that is sooner). Before you buy a ticket, check your stay expiry date and any immigration application still in process.",
+   "prep_ko": [
+    "여권 — 유효기간이 남았는지 확인",
+    "외국인등록증 — 체류기간 만료일 확인",
+    "돌아오는 비행기 날짜",
+    "처리 중인 연장·변경 신청이 있으면 접수증"
+   ],
+   "prep_en": [
+    "Passport — check it is still valid",
+    "Residence Card — check your stay expiry date",
+    "Your return flight date",
+    "Receipt of any extension or change application still in process"
+   ],
+   "steps_ko": [
+    "날짜 확인: 출국한 날부터 1년 안이고 외국인등록증의 체류기간 안에 돌아오면 재입국허가가 면제돼요(출입국관리법 시행규칙 제44조의2).",
+    "체류기간이 곧 끝나면: 만료 4개월 전부터 연장 신청이 되니, 나가기 전에 연장부터 하세요(앱의 체류기간 연장 가이드 참고).",
+    "처리 중인 신청이 있으면: 결과가 나오기 전에 나가도 되는지 1345에 꼭 물어보세요.",
+    "외국인등록증: 잠깐 다녀오는 출국은 반납 예외가 있어요. 공항 출국심사 때 다시 들어올 예정이라고 말하고 등록증을 가져가도 되는지 확인하세요.",
+    "건강보험: 1개월 넘게 나가 있으면 건강보험 자격이 상실돼요. 돌아온 뒤 국민건강보험공단(1577-1000, 평일 09:00~18:00)에 자격과 보험료를 확인하세요."
+   ],
+   "steps_en": [
+    "Check the dates: if you come back within 1 year of leaving and within the stay period on your Residence Card, you are exempt from a re-entry permit (Enforcement Rule of the Immigration Act, Art. 44-2).",
+    "If your stay ends soon: you can apply for an extension from 4 months before expiry, so extend before you leave (see the app’s stay extension guide).",
+    "If an application is in process: be sure to ask 1345 whether you may leave before the result comes out.",
+    "Residence Card: short trips have an exception to returning the card. At departure immigration, say you will come back and check that you may keep your card.",
+    "Health insurance: if you stay abroad more than 1 month you lose your health insurance status. After you return, check your status and premiums with the NHIS (1577-1000, weekdays 09:00–18:00)."
+   ],
    "show_phrase_ko": "[날짜]에 출국하고 [날짜]에 돌아옵니다. 접수 중인 신청이 있는데 재입국 전에 무엇을 확인해야 하나요?",
    "show_phrase_en": "I am leaving on [date] and coming back on [date]. I have an application in process. What should I check before I come back?",
    "source_ids": [
-    "imm",
-    "hi"
+    "law_imm_rule44_2",
+    "law_imm37",
+    "oiav",
+    "nhis_join",
+    "imm"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "stay.lost",
    "category": "체류",
    "title_ko": "여권 또는 등록증 분실",
    "title_en": "Lost passport or Residence Card",
-   "action_ko": "분실 시간·장소를 기록하고 경찰 분실 서비스를 확인하세요. 여권은 자국 대사관·영사관과, 등록증은 1345와 재발급 방법·기한을 확인하세요.",
-   "action_en": "Write down when and where you lost it and check the police lost-item service. For a passport, contact your country's embassy or consulate. For a Residence Card, check with 1345 how and by when to get a new one.",
+   "action_ko": "외국인등록증을 잃어버리면 수원출입국·외국인청에 재발급 신청서와 사진 1장을 내고 다시 받아요. 여권은 자기 나라 대사관·영사관에서 새로 받아야 해요. 먼저 경찰청 LOST112에서 습득물을 찾아보세요.",
+   "action_en": "If you lose your Residence Card, submit a reissue application and 1 photo to the Suwon Immigration Office. A lost passport must be reissued by your country’s embassy or consulate. First, search the police LOST112 service for found items.",
+   "prep_ko": [
+    "여권(등록증만 잃어버렸을 때)",
+    "여권용 사진 1장",
+    "잃어버린 날짜·시간·장소 메모",
+    "재발급 수수료 — 금액은 하이코리아 방문 예약 때 확인하세요"
+   ],
+   "prep_en": [
+    "Passport (if you lost only the Residence Card)",
+    "1 passport-size photo",
+    "A note of the date, time and place you lost it",
+    "Reissue fee — check the amount when you book a HiKorea visit"
+   ],
+   "steps_ko": [
+    "먼저 찾아보기: 경찰청 LOST112에서 습득물을 검색하고 분실 신고를 해요. 학교 안이라면 강남대 홈페이지 분실/습득물신고 게시판도 보세요.",
+    "외국인등록증 재발급: 하이코리아에서 수원출입국·외국인청 방문을 예약하고 재발급 신청서, 사진 1장, 여권을 내요. 주소는 수원시 영통구 반달로 39(수인분당선 영통역 1번 출구), 전화 031-695-3817.",
+    "여권 분실: 자기 나라 대사관·영사관에 재발급 방법을 물어보세요. 새 여권을 받으면 15일 안에 출입국에 여권 변경신고를 해야 해요(출입국관리법 제35조).",
+    "학생증 분실: 교내 KB국민은행(샬롬관 1층, 031-282-0733)에 분실 신고하면 바로 재발급돼요. 학생증이 없으면 도서관에 들어갈 수 없어요.",
+    "도난이 의심되면 112, 잘 모르겠으면 1345(중국어 가능)에 물어보세요."
+   ],
+   "steps_en": [
+    "Search first: search for found items and report the loss on the police LOST112 service. If you lost it on campus, also check the Lost & Found board on the Kangnam University website.",
+    "Residence Card reissue: book a visit to the Suwon Immigration Office on HiKorea and submit the reissue form, 1 photo and your passport. Address: 39 Bandal-ro, Yeongtong-gu, Suwon (Suin-Bundang Line Yeongtong Station Exit 1), phone 031-695-3817.",
+    "Lost passport: ask your embassy or consulate how to get a new one. After you get it, report the new passport details to immigration within 15 days (Immigration Act, Art. 35).",
+    "Lost student ID: report it at the on-campus KB Kookmin Bank (Shalom Hall 1F, 031-282-0733) and get a new one right away. Without it you cannot enter the library.",
+    "If you think it was stolen, call 112. If you are not sure what to do, ask 1345 (Chinese available)."
+   ],
    "show_phrase_ko": "[장소]에서 [여권/외국인등록증]을 잃어버렸어요. 분실 신고를 하고 싶어요.",
    "show_phrase_en": "I lost my [passport/Residence Card] at [place]. I want to report it as lost.",
    "source_ids": [
+    "law_imm_dec42",
+    "imm_offices",
+    "imm_suwon",
+    "law_imm36",
     "lost",
+    "knu_lib_faq",
+    "knu_kb_card",
     "imm"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "stay.work",
@@ -460,17 +550,45 @@
    "category": "체류",
    "title_ko": "재학·성적·거주 증명서 받기",
    "title_en": "Getting enrollment, transcript and residence certificates",
-   "action_ko": "재학·성적증명은 학교 인터넷증명 또는 담당 부서에 문의하세요. 거주 증빙은 계약상 거주 형태를 설명하고 해당 접수 기관에 제출 가능 서류를 확인하세요.",
-   "action_en": "For enrollment and transcript certificates, use the school's online certificate service or ask the office in charge. For proof of residence, explain your housing type under your contract and ask the office where you submit it which documents they accept.",
+   "action_ko": "재학·성적증명서는 학교 홈페이지 인터넷 증명발급에서 바로 출력하거나 샬롬관 1층 증명서자동발급기에서 뽑아요. 영문 증명서는 종합정보시스템에 영문 이름이 있어야 나와요.",
+   "action_en": "Print certificates of enrollment and transcripts from Internet Certificates on the school website, or get them from the certificate kiosk on Shalom Hall 1F. English certificates need your English name in the Integrated Information System.",
+   "prep_ko": [
+    "학번과 통합로그인 비밀번호(2차 인증용 스마트폰)",
+    "여권 영문 이름 — 학교 시스템 영문 이름과 같은지 확인",
+    "온라인으로 받을 때는 프린터",
+    "제출처가 원하는 발급일 조건(예: 입국일 이후 발급)"
+   ],
+   "prep_en": [
+    "Student ID number and single sign-on password (smartphone for 2-step verification)",
+    "Your passport English name — check it matches the English name in the school system",
+    "A printer if you get it online",
+    "Any issue-date rule from the office you submit it to (e.g. issued after your entry date)"
+   ],
+   "steps_ko": [
+    "온라인: 학교 홈페이지 → 자주 찾는 서비스 → 인터넷 증명발급에서 신청하고 개인 프린터로 출력해요.",
+    "학교에서: 샬롬관 1층 증명서자동발급기, 또는 학사지원팀(샬롬관 1층·경천관 1층)에 가요.",
+    "영문 증명서: 종합정보시스템에 영문 성명이 입력돼 있어야 해요. 여권 이름과 다르면 먼저 학적부 정정을 신청하세요(정정원서 + 증빙서류, 제출 다음 날 처리).",
+    "출입국 제출용: 외국인등록에는 입국일 이후에 발급한 재학증명서가 필요해요. 연장 신청에는 재학증명서와 성적증명서를 함께 내요.",
+    "거주 증빙: 출입국 체류지 입증서류로 임대차계약서·숙소제공 확인서·기숙사비 영수증 등을 내요. 기숙사생은 심전생활관 행정실에 어떤 서류를 받을 수 있는지 물어보세요."
+   ],
+   "steps_en": [
+    "Online: school website → Frequently used services → Internet Certificates; apply and print on your own printer.",
+    "On campus: use the certificate kiosk on Shalom Hall 1F, or go to the Academic Affairs Team (Shalom Hall 1F or Gyeongcheon Hall 1F).",
+    "English certificates: your English name must be entered in the Integrated Information System. If it differs from your passport, first request a record correction (correction form + proof, processed the next day).",
+    "For immigration: alien registration needs a certificate of enrollment issued after your entry date. An extension needs a certificate of enrollment and a transcript.",
+    "Proof of address: immigration accepts a lease, an accommodation confirmation or dormitory fee receipts, among others. Dorm residents should ask the Shimjeon Dormitory office which document they can get."
+   ],
    "show_phrase_ko": "[서류명]을 영문으로 발급받을 수 있나요?",
    "show_phrase_en": "Can I get a [document name] in English?",
    "source_ids": [
-    "campus",
-    "oia",
-    "imm"
+    "knu_cert",
+    "knu_correct",
+    "oia_arc",
+    "oiav",
+    "dorm"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "school.course",
@@ -480,126 +598,292 @@
    "action_ko": "수강신청은 학기마다 예비수강신청 → 전체 수강신청 → 개강 첫 주 수강신청 변경 → 수강포기 순서로 진행돼요. 정확한 날짜는 대외교류센터 홈페이지의 학사일정에서 확인하세요.",
    "action_en": "Each semester, course registration goes in this order: pre-registration → registration for all students → change period in the first week → course withdrawal. Check the exact dates in the academic calendar on the Office of International Affairs website.",
    "steps_ko": [
-    "1학기 예(2026학년도): 예비수강신청 01.13.~01.14., 수강신청(전체 학생) 02.04.~02.05., 신·편입생 수강신청 02.27., 개강 03.03., 수강신청 변경 03.03.~03.09., 수강포기 03.10.~03.30.",
-    "2학기 예(2026학년도): 예비수강신청 07.14.~07.15., 수강신청(전체 학생) 08.12.~08.13., 개강 09.01., 수강신청 변경 09.01.~09.07., 수강포기 09.08.~09.28.",
-    "다음 학기 날짜 확인하기: 2027학년도 일정은 이 앱에서 아직 확인하지 못했어요. 대외교류센터 홈페이지 Academic Calendar에 새 학사일정 파일이 올라오면 확인하세요.",
-    "과목 고르기: 강의계획서에서 수업 언어와 평가 방법을 보고, 정원이나 전공 제한은 학과 사무실에 물어보세요.",
-    "교환학생: 학점 인정과 제출 서류는 본국 학교에 먼저 확인하세요.",
-    "모를 때: 대외교류센터(본관 116호, 평일 09:00~17:30). 중국 유학생 담당 031-280-3426, 031-280-3428."
+      "1학기 예(2026학년도): 예비수강신청 01.13.~01.14., 수강신청(전체 학생) 02.04.~02.05., 신·편입생 수강신청 02.27., 개강 03.03., 수강신청 변경 03.03.~03.09., 수강포기 03.10.~03.30.",
+      "2학기 예(2026학년도): 예비수강신청 07.14.~07.15., 수강신청(전체 학생) 08.12.~08.13., 개강 09.01., 수강신청 변경 09.01.~09.07., 수강포기 09.08.~09.28.",
+      "다음 학기 날짜 확인하기: 2027학년도 일정은 이 앱에서 아직 확인하지 못했어요. 대외교류센터 홈페이지 Academic Calendar에 새 학사일정 파일이 올라오면 확인하세요.",
+      "과목 고르기: 강의계획서에서 수업 언어와 평가 방법을 보고, 정원이나 전공 제한은 학과 사무실에 물어보세요.",
+      "교환학생: 학점 인정과 제출 서류는 본국 학교에 먼저 확인하세요.",
+      "학점 기준: 학사안내는 한 학기 12~19학점, 졸업 학기 최소 9학점으로 안내해요. 교환학생의 학점 인정은 본국 학교에도 확인하세요.",
+      "모를 때: 대외교류센터(본관 116호, 평일 09:00~17:30). 중국 유학생 담당 031-280-3426, 031-280-3428."
    ],
    "steps_en": [
-    "Spring example (2026): pre-registration 01.13.–01.14., registration for all students 02.04.–02.05., registration for new and transfer students 02.27., classes start 03.03., change period 03.03.–03.09., withdrawal 03.10.–03.30.",
-    "Fall example (2026): pre-registration 07.14.–07.15., registration for all students 08.12.–08.13., classes start 09.01., change period 09.01.–09.07., withdrawal 09.08.–09.28.",
-    "Check next semester's dates: this app has not confirmed the 2027 schedule yet. Check the Academic Calendar on the Office of International Affairs website when the new calendar file is posted.",
-    "Choose classes: check the teaching language and grading in the syllabus, and ask the department office about class limits or major restrictions.",
-    "Exchange students: check credit transfer and the documents to submit with your home university first.",
-    "If unsure: Office of International Affairs (Main Building Room 116, weekdays 09:00–17:30). Staff for Chinese students: 031-280-3426, 031-280-3428."
+      "Spring example (2026): pre-registration 01.13.–01.14., registration for all students 02.04.–02.05., registration for new and transfer students 02.27., classes start 03.03., change period 03.03.–03.09., withdrawal 03.10.–03.30.",
+      "Fall example (2026): pre-registration 07.14.–07.15., registration for all students 08.12.–08.13., classes start 09.01., change period 09.01.–09.07., withdrawal 09.08.–09.28.",
+      "Check next semester's dates: this app has not confirmed the 2027 schedule yet. Check the Academic Calendar on the Office of International Affairs website when the new calendar file is posted.",
+      "Choose classes: check the teaching language and grading in the syllabus, and ask the department office about class limits or major restrictions.",
+      "Exchange students: check credit transfer and the documents to submit with your home university first.",
+      "Credit load: the academic guide lists 12–19 credits per semester and a minimum of 9 in the graduation semester. Exchange students should also confirm transfer rules with their home university.",
+      "If unsure: Office of International Affairs (Main Building Room 116, weekdays 09:00–17:30). Staff for Chinese students: 031-280-3426, 031-280-3428."
    ],
    "show_phrase_ko": "교환학생인데 이 수업을 신청할 수 있나요? 실제 강의 언어가 무엇인가요?",
    "show_phrase_en": "I am an exchange student. Can I register for this class? What language is the class actually taught in?",
    "source_ids": [
-    "oia_cal",
-    "oia",
-    "oiac"
+      "knu_sugang",
+      "oia_cal",
+      "oia",
+      "oiac"
    ],
    "scope": "kangnam_yongin",
    "reviewed_on": "2026-12-08"
-  },
+},
   {
    "id": "school.class",
    "category": "학업",
    "title_ko": "결석·과제·시험 문제",
    "title_en": "Absence, assignment and exam problems",
-   "action_ko": "이러닝캠퍼스의 강의계획서와 과목 공지를 확인하세요. 교수님께 과목명·학번과 결석 또는 제출 불가 날짜를 적고 필요한 절차를 물어보세요.",
-   "action_en": "Check the syllabus and course notices on e-Learning Campus. Write to your professor with the course name, your student ID and the date you were absent or cannot submit, and ask what steps you need to take.",
+   "action_ko": "아프거나 가족 일로 결석하면 유고결석으로 인정받을 수 있어요. 종합정보시스템 → 수업관리 → 출석인정신청에서 늦어도 2주 안에 증빙서류를 올리세요. 출석 체크는 강남대 전자출결 앱으로 해요.",
+   "action_en": "If you miss class because of illness or a family matter, it can be counted as an excused absence. Upload proof within 2 weeks at Integrated Information System → Class Management → Attendance Recognition. Attendance is checked with the Kangnam Univ. e-attendance app.",
+   "prep_ko": [
+    "증빙서류 — 입·퇴원 확인서, 의사 소견서, 사망진단서와 가족관계 서류 등",
+    "과목명·학번·결석 날짜",
+    "스마트폰에 강남대 전자출결 앱"
+   ],
+   "prep_en": [
+    "Proof — hospital admission/discharge confirmation, doctor’s note, death certificate with family relationship document, etc.",
+    "Course name, student ID number and the dates you missed",
+    "The Kangnam Univ. e-attendance app on your phone"
+   ],
+   "steps_ko": [
+    "출석 앱: 안드로이드는 플레이스토어에서 강남대 전자출결을, 아이폰은 http://atrox.kangnam.ac.kr/app 에서 설치해요. 학번·홈페이지 비밀번호로 로그인하고 블루투스는 항상 켜 두세요.",
+    "지각·결석 기준: 20분 넘게 늦으면 결석이고, 지각 3번은 결석 1번이에요.",
+    "유고결석 신청: 종합정보시스템 → 수업관리 → 출석인정신청. 일이 생기기 전이나 바로, 늦어도 2주 안에 증빙 파일을 올려요. 사고·긴급수술 입원은 4주 이내, 법정감염병 격리는 4주 이내, 가족 사망은 7일 이내까지 인정돼요.",
+    "교수님께 메일: 과목명·학번·결석 날짜와 이유를 적고 과제·시험은 어떻게 하면 되는지 여쭤보세요.",
+    "수강포기: 개강 후 4주 안에 학기당 2과목까지 포기할 수 있어요. 포기 신청 없이 안 나가면 F예요.",
+    "앱 오류 문의: 학사지원팀 샬롬관 031-280-3873, 경천관 031-280-3461."
+   ],
+   "steps_en": [
+    "Attendance app: on Android, install Kangnam Univ. e-attendance (강남대 전자출결) from the Play Store; on iPhone, install it from http://atrox.kangnam.ac.kr/app . Log in with your student ID and website password and keep Bluetooth always on.",
+    "Late and absent rules: more than 20 minutes late counts as an absence, and 3 late arrivals count as 1 absence.",
+    "Excused absence: Integrated Information System → Class Management → Attendance Recognition. Upload proof before or right after it happens, at the latest within 2 weeks. Accident or emergency surgery stays count up to 4 weeks, quarantine for a legally designated infectious disease up to 4 weeks, and a family death up to 7 days.",
+    "Email your professor: write the course name, student ID number, dates and reason, and ask how to handle assignments and exams.",
+    "Dropping a course: within 4 weeks after classes start you can drop up to 2 courses per semester. If you just stop going without dropping, you get an F.",
+    "App problems: Academic Affairs Team, Shalom Hall 031-280-3873, Gyeongcheon Hall 031-280-3461."
+   ],
    "show_phrase_ko": "교수님, [과목명]을 수강하는 [이름/학번]입니다. [날짜] 수업에 참석하기 어려워 필요한 절차를 여쭙습니다.",
    "show_phrase_en": "Professor, I am [name/student ID], taking [course name]. It is difficult for me to attend class on [date], so I would like to ask what I need to do.",
    "source_ids": [
-    "campus"
+    "knu_absence",
+    "knu_attend",
+    "knu_sugang"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "school.team",
    "category": "학업",
    "title_ko": "한국어 수업·팀플이 어려울 때",
    "title_en": "When classes in Korean or team projects are hard",
-   "action_ko": "교수나 조교에게 역할과 마감일을 글로 공유해 달라고 부탁하세요. 대외교류센터에 한국어 과정이나 학습 지원 제공 여부를 문의하세요.",
-   "action_en": "Ask your professor or teaching assistant to share roles and deadlines in writing. Ask the Office of International Affairs if they offer Korean language courses or study support.",
+   "action_ko": "버디 멘토링을 신청하면 한국인 학생과 1:1로 매주 한국어·전공 공부를 할 수 있어요. 팀플에서는 내 역할과 마감일을 글로 받아 두고, 공부 방법이 막막하면 교수학습지원센터 학습코칭(031-899-7217)에 물어보세요.",
+   "action_en": "Apply for Buddy Mentoring to study Korean and your major 1:1 with a Korean student every week. In team projects, get your role and deadline in writing, and if you are stuck on how to study, ask the Center for Teaching and Learning’s learning coaching (031-899-7217).",
+   "prep_ko": [
+    "과목 강의계획서 — 평가 방법과 팀플 비중 확인",
+    "내가 맡은 부분과 마감일 메모",
+    "번역기·사전 앱"
+   ],
+   "prep_en": [
+    "The course syllabus — check grading and how much the team project counts",
+    "A note of your part and the deadline",
+    "A translator or dictionary app"
+   ],
+   "steps_ko": [
+    "버디 멘토링: 매 학기 참가자를 모집해 한국인 학생과 1:1로 매칭해요. 매주 활동하고 TOPIK·전공·회화 공부를 같이 해요. 대외교류센터 공지를 보고 신청하세요.",
+    "역할을 글로: 팀 단톡방에 내가 맡을 부분과 제출 날짜를 적어 달라고 부탁하세요(아래 문장을 보여줘도 돼요).",
+    "강의계획서 확인: 이러닝캠퍼스나 학교 홈페이지 강의계획서 메뉴에서 평가 방법과 과제 일정을 봐요.",
+    "교수님께 미리: 발표나 시험에서 사전을 써도 되는지, 질문을 영어로 해도 되는지 수업 전후에 여쭤보세요.",
+    "학습코칭: 교수학습지원센터 학습코칭 031-899-7217에 상담할 수 있는지 물어보세요."
+   ],
+   "steps_en": [
+    "Buddy Mentoring: each semester the OIA recruits participants and matches you 1:1 with a Korean student. You meet every week and study TOPIK, your major or conversation together. Watch the OIA notices and apply.",
+    "Get roles in writing: ask your team chat to write down your part and the due date (you can show the sentence below).",
+    "Check the syllabus: see grading and assignment dates on e-Learning Campus or the syllabus menu on the school website.",
+    "Ask the professor early: before or after class, ask whether you may use a dictionary in presentations or exams and whether you may ask questions in English.",
+    "Learning coaching: ask the Center for Teaching and Learning’s learning coaching line 031-899-7217 whether you can get counseling."
+   ],
    "show_phrase_ko": "제가 맡을 부분과 제출 날짜를 채팅에 적어주실 수 있나요?",
    "show_phrase_en": "Could you write my part and the due date in the chat?",
    "source_ids": [
-    "oia",
+    "oia_buddy",
+    "knu_phonebook",
     "campus"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "school.fees",
    "category": "학업",
    "title_ko": "등록금·장학금",
    "title_en": "Tuition and scholarships",
-   "action_ko": "학교 공지에서 납부·신청 일정과 자격을 확인하세요. 국내 계좌가 없다면 해외송금이나 대체 납부 방법을 문의하고, 교환학생은 비용을 낼 학교를 확인하세요.",
-   "action_en": "Check school notices for payment and application dates and who can apply. If you don't have a Korean bank account, ask about paying by overseas transfer or other ways. Exchange students should check which school they pay.",
+   "action_ko": "등록금은 방학 중 종합정보시스템 → 등록관리에서 고지서를 출력해 등록기간 안에 지정은행에 내요. 유학생 장학금은 직전 학기 성적에 따라 수업료의 25~67%를 감면해 줘요.",
+   "action_en": "During vacation, print your tuition bill from Integrated Information System → Registration and pay it at the designated bank within the registration period. The international student scholarship reduces tuition by 25–67% based on your previous semester’s grades.",
+   "prep_ko": [
+    "학번과 종합정보시스템 로그인",
+    "등록금 — 해외송금이면 수수료와 환율 차이까지 여유 있게",
+    "국내 계좌가 없으면 해외송금으로 낼 수 있는지 미리 문의"
+   ],
+   "prep_en": [
+    "Student ID number and Integrated Information System login",
+    "Tuition money — if sending from abroad, leave room for fees and exchange rates",
+    "If you have no Korean account, ask in advance whether you can pay by overseas transfer"
+   ],
+   "steps_ko": [
+    "고지서 출력: 방학 중 종합정보시스템 → 등록관리 → 등록금 고지서 출력.",
+    "납부: 고지서에 적힌 지정은행에 등록기간 안에 내요. 국내 계좌가 없으면 해외송금으로 낼 수 있는지 총무회계팀(등록) 031-280-3563에 물어보세요.",
+    "유학생 장학금(2025.02.06. 기준, 직전 학기 성적): A급 3.8 이상·상위 30% 수업료 67%, B급 3.5 이상 47%, C급 3.3 이상 30%, E급 3.8 이상 25%. 신·편입생이 TOPIK 3급 이상이면 첫 학기 47%(D급).",
+    "장학 조건: 외국인특별전형 입학자만 받을 수 있고, 직전 학기 16학점 이상(4학년은 12학점) 들어야 해요. 이중언어(중국어트랙)·영어트랙 입학자는 A·B·C·E급에서 빠져요.",
+    "환불: 자퇴하면 학기 시작 30일까지 수업료 6분의 5, 60일까지 3분의 2, 90일까지 2분의 1을 돌려받아요.",
+    "장학 문의: 유학생 장학은 대외교류센터(031-280-3426), 교내장학 일반은 학생지원팀 031-280-3551에 물어보세요."
+   ],
+   "steps_en": [
+    "Print the bill: during vacation, Integrated Information System → Registration → Print tuition bill.",
+    "Pay: pay at the designated bank shown on the bill within the registration period. If you have no Korean account, ask the General Affairs & Accounting Team (registration) at 031-280-3563 whether you can pay by overseas transfer.",
+    "International student scholarship (as of 2025-02-06, based on the previous semester): Grade A 3.8+ and top 30% gets 67% of tuition, B 3.5+ 47%, C 3.3+ 30%, E 3.8+ 25%. New or transfer students with TOPIK level 3+ get 47% in the first semester (Grade D).",
+    "Conditions: only for students admitted through the special admission for international students, with 16+ credits in the previous semester (12 for 4th-year). Bilingual (Chinese track) and English track students are excluded from A, B, C and E.",
+    "Refund: if you withdraw, you get back 5/6 of tuition up to 30 days after the semester starts, 2/3 up to 60 days and 1/2 up to 90 days.",
+    "Scholarship questions: ask the OIA (031-280-3426) about international student scholarships, and the Student Support Team at 031-280-3551 about general campus scholarships."
+   ],
    "show_phrase_ko": "국내 계좌가 아직 없는데 등록금을 어떻게 낼 수 있나요?",
    "show_phrase_en": "I don't have a Korean bank account yet. How can I pay my tuition?",
    "source_ids": [
-    "campus",
-    "oia"
+    "knu_regular",
+    "oia_schol",
+    "knu_refund",
+    "knu_phonebook",
+    "knu_leave"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "school.account",
    "category": "학업",
    "title_ko": "학생증·학교 플랫폼 문제",
    "title_en": "Student ID and school platform problems",
-   "action_ko": "학교 대표 홈페이지에서 이러닝캠퍼스·메일·중앙도서관으로 이동하세요. 오류 화면에서 개인정보를 가리고 학번과 오류 발생 시점을 담당자에게 전달하세요.",
-   "action_en": "Go to e-Learning Campus, school email and the Central Library from the main school website. Hide your personal information on the error screen, and send your student ID number and the time of the error to the person in charge.",
+   "action_ko": "학교 시스템은 통합로그인 하나로 써요. 처음 로그인할 때 비밀번호를 바꾸고 i-onepass 앱으로 2차 인증을 등록해야 해요. 학생증을 잃어버리면 교내 KB국민은행에서 분실 신고 후 바로 재발급받아요.",
+   "action_en": "All school systems use one single sign-on. At your first login you must change your password and register 2-step verification with the i-onepass app. If you lose your student ID, report it at the on-campus KB Kookmin Bank and get a new one right away.",
+   "prep_ko": [
+    "학번",
+    "스마트폰 — i-onepass 앱 설치",
+    "보조 이메일 주소 — 2차 인증 등록에 필수"
+   ],
+   "prep_en": [
+    "Student ID number",
+    "Smartphone with the i-onepass app",
+    "A backup email address — required to register 2-step verification"
+   ],
+   "steps_ko": [
+    "통합로그인: i-onepass 앱으로 최초 1회 인증 → 비밀번호 변경과 보조 이메일 등록 → 그다음부터는 로그인할 때 폰에서 2차 인증. 문의 031-899-7275.",
+    "학교 메일: 홈페이지에 로그인해 메일스튜디오를 누르면 처음 한 번 계정을 만들어요. 비밀번호는 홈페이지 비밀번호와 같게 넣어요. 문의 031-899-7273.",
+    "Microsoft 365: 재학생은 개인 PC 5대, 모바일 5대까지 정품 오피스를 무료로 설치해요. 문의 031-280-3593.",
+    "학생증 분실: 샬롬관 1층 KB국민은행 출장소(031-282-0733)에 분실 신고하고 재발급받아요.",
+    "다른 전산 오류: 전산 헬프데스크 031-280-3119. 학번과 오류 화면(개인정보는 가리고)을 함께 알려 주세요."
+   ],
+   "steps_en": [
+    "Single sign-on: verify once with the i-onepass app → change your password and register a backup email → after that, approve each login on your phone. Help: 031-899-7275.",
+    "School email: log in to the website and click Mail Studio to create your account the first time. Use the same password as the website. Help: 031-899-7273.",
+    "Microsoft 365: current students can install genuine Office free on up to 5 PCs and 5 mobile devices. Help: 031-280-3593.",
+    "Lost student ID: report it at the KB Kookmin Bank branch on Shalom Hall 1F (031-282-0733) and get a new one.",
+    "Other IT problems: IT help desk 031-280-3119. Give your student ID number and a screenshot of the error (hide personal information)."
+   ],
    "show_phrase_ko": "학생증이 작동하지 않아요. 재발급 또는 계정 확인은 어디에서 하나요?",
    "show_phrase_en": "My student ID card is not working. Where can I get a new one or have my account checked?",
    "source_ids": [
-    "campus"
+    "knu_sso",
+    "knu_mail",
+    "knu_m365",
+    "knu_lib_faq",
+    "knu_kb_card",
+    "knu_phonebook"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "school.routing",
    "category": "학업",
    "title_ko": "담당 부서 찾기",
    "title_en": "Finding the right office",
-   "action_ko": "유학생·교환 프로그램은 대외교류센터, 기숙사 문제는 심전생활관, 인권침해는 인권센터에 문의하세요. 담당이 불명확하면 학교 대표전화로 안내를 요청하세요.",
-   "action_en": "Contact the Office of International Affairs for international student and exchange programs, Shimjeon Dormitory for dormitory problems, and the Human Rights Center for human rights violations. If you are not sure who is in charge, call the school's main number and ask.",
+   "action_ko": "유학생 체류·비자는 대외교류센터(본관 116호, 031-280-3426), 휴학·성적·증명서는 학사지원팀, 장학금은 학생지원팀이에요. 어디인지 모르겠으면 대표전화 031-280-3114로 물어보세요.",
+   "action_en": "Visa and stay questions go to the Office of International Affairs (Main Building Room 116, 031-280-3426); leave, grades and certificates to the Academic Affairs Team; scholarships to the Student Support Team. If you are not sure, call the main number 031-280-3114.",
+   "prep_ko": [
+    "학번",
+    "문의 내용 한 줄 메모 — 예: “외국인등록 서류 문의”"
+   ],
+   "prep_en": [
+    "Student ID number",
+    "A one-line note of your question — e.g. “question about alien registration documents”"
+   ],
+   "steps_ko": [
+    "체류·비자·유학생 생활: 대외교류센터(국제교육팀) 본관 116호, 031-280-3426, 평일 09:00~17:30, global@kangnam.ac.kr",
+    "학적·성적·증명서·출결: 학사지원팀 샬롬관 1층 031-280-3873 / 경천관 1층 031-280-3461",
+    "장학금: 학생지원팀 031-280-3551. 등록금 납부·환불: 총무회계팀 031-280-3563",
+    "기숙사: 심전1관 031-280-3905, 심전2관 031-899-7120. 상담: 마음나눔상담소 031-899-7205. 차별·괴롭힘: 인권센터 031-280-3113",
+    "와이파이·전산: 031-280-3119. 그 밖의 부서는 학교 홈페이지 통합전화번호부에서 찾아요."
+   ],
+   "steps_en": [
+    "Stay, visa and student life: Office of International Affairs (International Education Team), Main Building Room 116, 031-280-3426, weekdays 09:00–17:30, global@kangnam.ac.kr",
+    "Student records, grades, certificates, attendance: Academic Affairs Team, Shalom Hall 1F 031-280-3873 / Gyeongcheon Hall 1F 031-280-3461",
+    "Scholarships: Student Support Team 031-280-3551. Tuition payment and refunds: General Affairs & Accounting Team 031-280-3563",
+    "Dormitory: Shimjeon Hall 1 031-280-3905, Shimjeon Hall 2 031-899-7120. Counseling: Maeum Nanum Counseling Center 031-899-7205. Discrimination or harassment: Human Rights Center 031-280-3113",
+    "Wi-Fi and IT: 031-280-3119. For other offices, use the phone directory on the school website."
+   ],
    "show_phrase_ko": "[문제] 때문에 문의드렸어요. 어느 부서로 연락하면 되나요?",
    "show_phrase_en": "I am contacting you about [problem]. Which office should I contact?",
    "source_ids": [
-    "oia",
+    "knu_phonebook",
+    "knu_withdraw",
+    "oiac",
+    "knu_attend",
     "dorm",
     "rights",
-    "campus"
+    "knu_counsel_use"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "school.access",
    "category": "학업",
    "title_ko": "장애·건강 관련 수업 편의",
    "title_en": "Class support for disability or health reasons",
-   "action_ko": "강남대 장애학생지원센터는 지정좌석·강의실 변경·기자재 대여를 안내합니다. 일시적 부상이나 질병도 학과나 센터에 적용 가능 지원과 서류를 문의하세요.",
-   "action_en": "Kangnam University's Center for Students with Disabilities offers reserved seats, classroom changes and equipment rental. For a temporary injury or illness, ask your department or the center what support you can get and what documents you need.",
+   "action_ko": "장애학생지원센터(031-899-7177)에서 지정좌석·강의실 변경·기자재 대여를 신청할 수 있어요. 다치거나 아파서 입원했다면 유고결석(입원기간 4주 이내)도 함께 신청하세요.",
+   "action_en": "You can request reserved seats, classroom changes and equipment rental from the Center for Students with Disabilities (031-899-7177). If you were hospitalized because of an injury or illness, also apply for an excused absence (up to 4 weeks of hospitalization).",
+   "prep_ko": [
+    "진단서·소견서 등 지금 상태를 보여주는 서류",
+    "수강 과목·강의실 목록",
+    "입원했다면 입·퇴원 확인서"
+   ],
+   "prep_en": [
+    "A diagnosis or doctor’s note showing your current condition",
+    "A list of your courses and classrooms",
+    "Hospital admission/discharge confirmation if you were hospitalized"
+   ],
+   "steps_ko": [
+    "센터에 연락: 장애학생 일반지원 031-899-7177. 학기 전에 개인별 수요조사 공지가 올라오니 기간 안에 필요한 지원을 적어 내세요.",
+    "필요한 지원 말하기: 지정좌석, 강의실 변경, 기자재 대여 등을 요청할 수 있어요.",
+    "입원·수술: 유고결석은 입원기간 4주 이내까지 인정돼요. 종합정보시스템 → 수업관리 → 출석인정신청에 입·퇴원 확인서를 올리세요.",
+    "오래 아프면: 질병휴학은 종합병원 4주 이상 진단서로 언제든 신청해요(학과장 상담 후 학사지원팀 방문).",
+    "교내 진료: 대학진료소 진료비는 무료예요. 진료 문의 031-280-3868."
+   ],
+   "steps_en": [
+    "Contact the center: general support 031-899-7177. Before each semester a needs survey notice is posted; submit the support you need within the period.",
+    "Say what you need: you can ask for reserved seats, classroom changes, equipment rental and more.",
+    "Hospital or surgery: excused absences cover up to 4 weeks of hospitalization. Upload the admission/discharge confirmation at Integrated Information System → Class Management → Attendance Recognition.",
+    "Long illness: a medical leave can be requested any time with a general hospital diagnosis of 4+ weeks (talk to your department head, then visit the Academic Affairs Team).",
+    "Campus clinic: treatment at the university clinic is free. Clinic phone 031-280-3868."
+   ],
    "show_phrase_ko": "[상황] 때문에 이동과 시험에 어려움이 있습니다. 신청할 수 있는 지원이 있나요?",
    "show_phrase_en": "Because of [situation], it is hard for me to move around and take exams. Is there any support I can apply for?",
    "source_ids": [
     "access",
-    "campus"
+    "knu_phonebook",
+    "knu_absence",
+    "knu_leave",
+    "knu_clinic"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
+   "reviewed_on": "2026-12-08"
   },
   {
    "id": "campus.rooms",
@@ -622,34 +906,73 @@
    "category": "캠퍼스",
    "title_ko": "프린터·편의점·도서관 찾기",
    "title_en": "Finding printers, convenience stores and the library",
-   "action_ko": "복지시설 안내에서 무인출력기와 편의점 위치를 찾아보고 중앙도서관은 별도 공지에서 열람실·스터디룸 운영, 학생증과 예약 여부를 확인하세요.",
-   "action_en": "Look in the welfare facilities guide for self-service printers and convenience stores. For the Central Library, check its own notices for reading room and study room hours and whether you need a student ID or a reservation.",
+   "action_ko": "복지시설 안내에서 무인출력기·편의점 위치를 찾아보세요. 도서관은 운영시간과 학생증·예약 조건을 별도 공지로 확인하세요. 학생증을 잃어버렸다면 교내 KB국민은행에 분실 신고 후 바로 재발급해야 해요.",
+   "action_en": "Use the welfare facilities guide to find self-service printers and convenience stores. Check separate notices for library hours and student ID or reservation rules. If you lose your student ID, report it at the on-campus KB Kookmin Bank branch and have it reissued immediately.",
+   "prep_ko": [
+      "도서관 이용 시 학생증을 준비하세요. 출입 조건과 열람실·스터디룸 운영시간은 방문 전에 확인하세요.",
+      "학생증을 분실했다면 본인 확인에 쓸 신분증을 준비하고 교내 KB국민은행 출장소에 문의하세요."
+   ],
+   "prep_en": [
+      "Bring your student ID to the library. Check entry requirements and reading/study room hours before visiting.",
+      "If your student ID is lost, bring another ID and contact the on-campus KB Kookmin Bank branch."
+   ],
+   "steps_ko": [
+      "무인출력기와 편의점은 강남대학교 복지시설 안내에서 위치를 확인하세요.",
+      "중앙도서관 이용시간, 열람실·스터디룸 예약 여부는 도서관 공지를 확인하세요.",
+      "중앙도서관 FAQ에 따르면 학생증을 잃어버렸을 때 교내 KB국민은행에서 분실 신고 후 즉시 재발급해야 해요. 학생증이 없으면 출입이 제한될 수 있어요."
+   ],
+   "steps_en": [
+      "Find self-service printers and convenience stores in Kangnam University’s welfare facilities guide.",
+      "Check library notices for opening hours and whether reading rooms or study rooms require reservations.",
+      "The Central Library FAQ says to report a lost student ID at the on-campus KB Kookmin Bank branch and have it reissued immediately. Entry may be restricted without the ID."
+   ],
    "show_phrase_ko": "오늘 학생증 없이 이용할 수 있나요? 예약이 필요한가요?",
    "show_phrase_en": "Can I use it today without a student ID? Do I need a reservation?",
    "source_ids": [
-    "fac",
-    "campus"
+      "knu_lib_faq",
+      "knu_kb_card",
+      "fac",
+      "campus"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
-  },
+   "reviewed_on": "2026-12-08"
+},
   {
    "id": "campus.special",
    "category": "캠퍼스",
    "title_ko": "기도실·휴식공간·접근 가능한 시설",
    "title_en": "Prayer rooms, rest areas and accessible facilities",
-   "action_ko": "대외교류센터나 장애학생지원센터에 기도실, 휴게 공간, 엘리베이터와 접근 가능한 화장실의 위치를 문의하세요. 확인된 출입구와 층을 저장하세요.",
-   "action_en": "Ask the Office of International Affairs or the Center for Students with Disabilities where the prayer room, rest areas, elevators and accessible restrooms are. Save the entrance and floor once you confirm them.",
+   "action_ko": "기도실·휴게 공간과 접근 가능한 출입구·화장실 위치는 대외교류센터 또는 장애학생지원센터에 확인하세요. 장애학생지원센터 일반 문의는 031-280-7177이에요. 확인한 출입구와 층을 저장하세요.",
+   "action_en": "Ask the Office of International Affairs or the Center for Students with Disabilities about prayer and rest areas, accessible entrances and restrooms. The Center’s general support number is 031-280-7177. Save the entrance and floor once confirmed.",
+   "prep_ko": [
+      "이용할 건물명과 강의실·목적지 층을 준비하세요.",
+      "필요한 지원(무단차 출입구, 엘리베이터, 접근 가능한 화장실 등)을 구체적으로 정리하세요."
+   ],
+   "prep_en": [
+      "Have the building name and classroom or destination floor ready.",
+      "Note the specific access support you need (step-free entrance, elevator, accessible restroom, etc.)."
+   ],
+   "steps_ko": [
+      "캠퍼스맵에서 건물 위치를 확인하고, 접근 가능한 경로가 보이지 않으면 장애학생지원센터에 문의하세요.",
+      "장애학생지원센터 일반 문의: 031-280-7177. 출입구·엘리베이터·화장실 위치는 방문 전에 확인하세요.",
+      "기도실과 휴게 공간 위치는 대외교류센터나 학교 시설 안내에 확인하세요. 이 가이드에서 확인되지 않은 공간 위치는 임의로 안내하지 않아요."
+   ],
+   "steps_en": [
+      "Find the building on the campus map. If an accessible route is not shown, contact the Center for Students with Disabilities.",
+      "General inquiries for the Center for Students with Disabilities: 031-280-7177. Confirm entrances, elevators and restroom locations before visiting.",
+      "Ask the OIA or check the university facilities guide for prayer and rest areas. This guide does not guess unverified room locations."
+   ],
    "show_phrase_ko": "휠체어로 들어갈 수 있는 출입구와 가까운 화장실이 어디인가요?",
    "show_phrase_en": "Where is an entrance I can use with a wheelchair, and where is the nearest restroom?",
    "source_ids": [
-    "map",
-    "oia",
-    "access"
+      "knu_phonebook",
+      "map",
+      "oia",
+      "access"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
-  },
+   "reviewed_on": "2026-12-08"
+},
   {
    "id": "campus.nearby",
    "category": "캠퍼스",
@@ -1202,18 +1525,37 @@
    "category": "건강",
    "title_ko": "외로움·학업 스트레스 상담",
    "title_en": "Counseling for loneliness and study stress",
-   "action_ko": "학교 대표 안내나 대외교류센터를 통해 학생상담센터에 예약·비용·외국어 지원·비밀보장 범위를 문의하세요. 즉각적인 위급 상황은 119에 연락하세요.",
-   "action_en": "Through the school's main information line or the Office of International Affairs, ask the Student Counseling Center about booking, cost, foreign language support and how private your counseling will be. In an immediate emergency, call 119.",
+   "action_ko": "강남대 마음나눔상담소로 직접 연락해 상담 예약과 지원 언어를 문의하세요. 상담 번호는 031-899-7201, 7202, 7206이에요. 기숙사생 전담 상담실은 화·수·목 16~21시에 031-899-7203으로 연락할 수 있어요. 즉각적인 응급 상황은 119에 연락하세요.",
+   "action_en": "Contact Kangnam University’s Mind Sharing Counseling Center directly to ask about appointments and language support: 031-899-7201, 7202 or 7206. Dormitory residents can contact the dedicated counseling office at 031-899-7203 on Tue/Wed/Thu, 16:00–21:00. For an immediate emergency, call 119.",
+   "prep_ko": [
+      "상담에서 이야기하고 싶은 고민과 가능한 시간대를 간단히 적어 두세요.",
+      "원하는 상담 언어가 있다면 예약 전에 지원 가능 여부를 문의하세요."
+   ],
+   "prep_en": [
+      "Briefly note what you would like to discuss and when you are available.",
+      "If you prefer a particular language, ask whether support is available before booking."
+   ],
+   "steps_ko": [
+      "마음나눔상담소 일반 상담 번호 031-899-7201, 7202, 7206으로 전화해 예약 방법과 가능한 언어를 물어보세요.",
+      "기숙사생이면 전담 상담실(화·수·목 16:00~21:00, 031-899-7203)을 이용할 수 있는지 문의하세요.",
+      "상담 시간과 비용, 비밀보장 범위는 상담소에 직접 확인하세요. 위급한 응급 상황은 119, 범죄 등 경찰 도움이 급하면 112에 연락하세요."
+   ],
+   "steps_en": [
+      "Call the Mind Sharing Counseling Center at 031-899-7201, 7202 or 7206 to ask how to book and which languages are available.",
+      "If you live in a dorm, ask about the dedicated counseling office (Tue/Wed/Thu, 16:00–21:00, 031-899-7203).",
+      "Confirm appointment times, cost and confidentiality with the center. Call 119 for an urgent medical emergency, or 112 for urgent police help."
+   ],
    "show_phrase_ko": "학생 상담을 예약하고 싶어요. [언어] 상담이 가능한가요?",
    "show_phrase_en": "I would like to book a student counseling session. Is counseling in [language] available?",
    "source_ids": [
-    "campus",
-    "oia",
-    "emergency"
+      "knu_phonebook",
+      "campus",
+      "oia",
+      "emergency"
    ],
-   "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
-  },
+   "scope": "kangnam_yongin",
+   "reviewed_on": "2026-12-08"
+},
   {
    "id": "safety.emergency",
    "category": "안전",
@@ -1300,17 +1642,39 @@
    "category": "교류",
    "title_ko": "버디·멘토링·동아리 찾기",
    "title_en": "Finding buddy programs, mentoring and clubs",
-   "action_ko": "대외교류센터와 학교 공지에서 버디·멘토링·동아리를 검색하세요. 모집 대상, 언어, 혼자 신청 가능 여부와 일정부터 확인하세요.",
-   "action_en": "Search the Office of International Affairs and school notices for buddy programs, mentoring and clubs. First check who can join, the language, whether you can apply alone, and the schedule.",
+   "action_ko": "강남대 대외교류센터 버디 멘토링은 매 학기 모집해요. 한국인 학생과 1:1로 연결되고 매주 활동보고서를 작성해요. TOPIK·전공·한국어 회화 활동이 안내돼 있어요. 신청 기간과 자격은 그 학기 공지에서 확인하세요.",
+   "action_en": "Kangnam University OIA recruits for Buddy Mentoring each semester. Participants are paired 1:1 with a Korean student and submit a weekly activity report. TOPIK, major-related study and Korean conversation activities are listed. Check that semester’s notice for application dates and eligibility.",
+   "prep_ko": [
+      "해당 학기 대외교류센터 버디 멘토링 모집 공지—신청기간·대상·방법은 매 학기 확인하세요.",
+      "관심 있는 활동 주제(TOPIK, 전공 공부, 한국어 회화 등)와 가능한 시간을 정리하세요."
+   ],
+   "prep_en": [
+      "The OIA Buddy Mentoring notice for this semester—check its application dates, eligibility and method each semester.",
+      "Note which activities interest you (TOPIK, major-related study, Korean conversation) and when you are available."
+   ],
+   "steps_ko": [
+      "대외교류센터 Buddy Mentoring 페이지에서 이번 학기 공지를 확인해 신청기간, 지원 대상과 신청 방법을 읽어요.",
+      "공지에 적힌 방법으로 신청해요. 선발·배정 방식은 그 학기 공지를 따르세요.",
+      "한국인 학생과 1:1로 배정된 뒤 매주 활동보고서를 작성해요.",
+      "문의: 대외교류센터 본관 116호, 031-280-3426 또는 031-280-3428. 모집 일정과 자격은 전화로 다시 확인하세요."
+   ],
+   "steps_en": [
+      "Open the OIA Buddy Mentoring page and read the notice for this semester: application dates, eligibility and how to apply.",
+      "Apply using the method in the notice. Follow that semester’s notice for selection and pairing.",
+      "After being paired 1:1 with a Korean student, submit an activity report each week.",
+      "Questions: OIA, Main Building Room 116, 031-280-3426 or 031-280-3428. Confirm dates and eligibility by phone."
+   ],
    "show_phrase_ko": "유학생이 혼자 신청할 수 있나요? 활동에 필요한 한국어 수준은 어느 정도인가요?",
    "show_phrase_en": "Can an international student apply alone? What level of Korean is needed for the activities?",
    "source_ids": [
-    "oia",
-    "campus"
+      "oia_buddy",
+      "oiac",
+      "oia",
+      "campus"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
-  },
+   "reviewed_on": "2026-12-08"
+},
   {
    "id": "community.events",
    "category": "교류",
@@ -1540,10 +1904,17 @@
    "location_detail_en": "Main Building (#116)",
    "email": "global@kangnam.ac.kr",
    "source_ids": [
-    "oiac"
+    "oiac",
+    "knu_withdraw",
+    "knu_phonebook"
    ],
-   "reviewed_on": "2026-11-23",
-   "foreign_language_support": null
+   "reviewed_on": "2026-12-08",
+   "foreign_language_support": null,
+   "phone": "031-280-3426",
+   "hours": "평일 09:00–17:30",
+   "hours_en": "Weekdays 09:00–17:30",
+   "service_ko": "외국인등록·체류기간 연장·시간제취업 확인서·유학생 장학 문의. 자퇴하는 유학생은 학과장 상담 전에 먼저 방문해야 해요.",
+   "service_en": "Alien registration, stay extensions, part-time work confirmation and international student scholarships. International students who withdraw must visit here before meeting their department head."
   },
   {
    "id": "place.dorm1",
@@ -1699,6 +2070,56 @@
     "ihc"
    ],
    "reviewed_on": "2026-11-23",
+   "foreign_language_support": null
+  },
+  {
+   "id": "place.academic",
+   "name_ko": "강남대학교 학사지원팀",
+   "name_en": "Kangnam University Academic Affairs Team",
+   "phone": "031-280-3873",
+   "alternate_phone": "031-280-3461",
+   "location_detail": "샬롬관 1층(109호) · 경천관 1층(105호)",
+   "location_detail_en": "Shalom Hall 1F (Room 109) · Gyeongcheon Hall 1F (Room 105)",
+   "service_ko": "휴학·자퇴·학적부 정정·증명서·전자출결 문의. 031-280-3873은 샬롬관(경영관리·복지융합·예체능대학), 031-280-3461은 경천관(공과·사범·글로벌문화콘텐츠대학) 담당이에요.",
+   "service_en": "Leave of absence, withdrawal, record corrections, certificates and e-attendance. 031-280-3873 is the Shalom Hall office (Business & Management, Welfare Convergence, Arts & Physical Education); 031-280-3461 is the Gyeongcheon Hall office (Engineering, Education, Global Culture & Contents).",
+   "source_ids": [
+    "knu_withdraw",
+    "knu_attend",
+    "knu_cert"
+   ],
+   "reviewed_on": "2026-12-08",
+   "foreign_language_support": null
+  },
+  {
+   "id": "place.it_help",
+   "name_ko": "강남대학교 전산 헬프데스크·무선랜",
+   "name_en": "Kangnam University IT Help Desk and Wi-Fi",
+   "phone": "031-280-3119",
+   "alternate_phone": "031-280-3971",
+   "service_ko": "와이파이·전산 오류 문의. 통합로그인 031-899-7275, 학교 메일 031-899-7273, Microsoft 365 031-280-3593.",
+   "service_en": "Wi-Fi and IT problems. Single sign-on 031-899-7275, school email 031-899-7273, Microsoft 365 031-280-3593.",
+   "source_ids": [
+    "knu_wifi",
+    "knu_sso",
+    "knu_mail",
+    "knu_m365",
+    "knu_phonebook"
+   ],
+   "reviewed_on": "2026-12-08",
+   "foreign_language_support": null
+  },
+  {
+   "id": "place.student_support",
+   "name_ko": "강남대학교 학생지원팀(장학)",
+   "name_en": "Kangnam University Student Support Team (Scholarships)",
+   "phone_range_display": "031-280-3551~3553",
+   "service_ko": "교내장학·국가장학·국가근로 문의. 유학생 장학금은 대외교류센터에도 함께 물어보세요.",
+   "service_en": "Campus scholarships, national scholarships and national work-study. For international student scholarships, also ask the OIA.",
+   "source_ids": [
+    "knu_phonebook",
+    "knu_leave"
+   ],
+   "reviewed_on": "2026-12-08",
    "foreign_language_support": null
   }
  ],
@@ -2350,6 +2771,182 @@
    "title_en": "T world (SK Telecom) FAQ: Documents for Foreign Customers",
    "url": "https://m.tworld.co.kr/customer/faq/view?faq_Id=0000000161",
    "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_phonebook",
+   "title": "강남대학교 통합전화번호부",
+   "title_en": "Kangnam Univ. phone directory",
+   "url": "https://web.kangnam.ac.kr/menu/d32b0ae4b98a62cad835c588275d3407.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_leave",
+   "title": "강남대학교 학사안내: 휴복학",
+   "title_en": "Kangnam Univ. academic guide: leave of absence and return",
+   "url": "https://web.kangnam.ac.kr/menu/12d2ee44cc4e95562f84a01bf953a054.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_withdraw",
+   "title": "강남대학교 학사안내: 자퇴(유학생 담당자 연락처 포함)",
+   "title_en": "Kangnam Univ. academic guide: withdrawal (incl. international student contacts)",
+   "url": "https://web.kangnam.ac.kr/menu/41c4ba211ab06cbc003455e07441b4f8.do?encMenuSeq=68d833d94c47988fc5697afe26b3f24e",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_correct",
+   "title": "강남대학교 학사안내: 학적부 정정",
+   "title_en": "Kangnam Univ. academic guide: correcting student records",
+   "url": "https://web.kangnam.ac.kr/menu/41c4ba211ab06cbc003455e07441b4f8.do?encMenuSeq=aae15b6582fd0db16b41e1db42c86a7a",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_cert",
+   "title": "강남대학교 학사안내: 증명서 발급",
+   "title_en": "Kangnam Univ. academic guide: certificates",
+   "url": "https://web.kangnam.ac.kr/menu/b46b6e20bc53a0234ac9fc9a238b113a.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_absence",
+   "title": "강남대학교 학사안내: 결석조치(유고결석)",
+   "title_en": "Kangnam Univ. academic guide: excused absences",
+   "url": "https://web.kangnam.ac.kr/menu/fd8c126ac0e81458620beb18302bc271.do?encMenuSeq=0c1a4788f43e44817e2cb11ffca2a77d",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_sugang",
+   "title": "강남대학교 학사안내: 수강신청·수강포기",
+   "title_en": "Kangnam Univ. academic guide: course registration and dropping courses",
+   "url": "https://web.kangnam.ac.kr/menu/fd8c126ac0e81458620beb18302bc271.do?encMenuSeq=0eb6196506a4fcd8504a16f2fdcfb011",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_attend",
+   "title": "강남대학교 학사안내: 전자출결시스템",
+   "title_en": "Kangnam Univ. academic guide: mobile attendance app",
+   "url": "https://web.kangnam.ac.kr/menu/86b86ff51a4c7d33a2cea85a3f4d8d40.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_regular",
+   "title": "강남대학교 학사안내: 정규등록",
+   "title_en": "Kangnam Univ. academic guide: tuition registration",
+   "url": "https://web.kangnam.ac.kr/menu/2af7d58d42bb566f3d177204bfacd937.do?encMenuSeq=09f2c2f27a9575a0557eaa8efa85c6f9",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_refund",
+   "title": "강남대학교 학사안내: 등록금 반환",
+   "title_en": "Kangnam Univ. academic guide: tuition refunds",
+   "url": "https://web.kangnam.ac.kr/menu/b044668e4cdff06c9e979c1e6ebf535c.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "oia_schol",
+   "title": "강남대 대외교류센터 외국인 유학생 장학금 지급 기준(2025.02.06. 기준)",
+   "title_en": "Kangnam Univ. OIA: international student scholarship criteria (as of 2025-02-06)",
+   "url": "https://oia.kangnam.ac.kr/menu/adb2b38010900e527d2b8a00e20cfe9f.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "oia_buddy",
+   "title": "강남대 대외교류센터 버디 멘토링",
+   "title_en": "Kangnam Univ. OIA: Buddy Mentoring",
+   "url": "https://oia.kangnam.ac.kr/menu/ef8ae8e7381f96dcb2174f0582602f33.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_sso",
+   "title": "강남대 전산정보원 통합로그인 안내",
+   "title_en": "Kangnam Univ. IT: single sign-on",
+   "url": "https://cominfo.kangnam.ac.kr/menu/686f04ec25d2e3b6910f0cabff2a1f48.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_wifi",
+   "title": "강남대 전산정보원 무선랜(WI-FI) 안내",
+   "title_en": "Kangnam Univ. IT: Wi-Fi",
+   "url": "https://cominfo.kangnam.ac.kr/menu/78d98f9c10771d94e1f4c20bdd82e9c4.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_counsel_use",
+   "title": "강남대 마음나눔상담소 이용 방법",
+   "title_en": "Kangnam Univ. Maeum Nanum Counseling Center: how to use",
+   "url": "https://counsel.kangnam.ac.kr/menu/a71735ed87d6e90d867c8a3bf8330e26.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_mail",
+   "title": "강남대 전산정보원 메일서비스 안내",
+   "title_en": "Kangnam Univ. IT: email service",
+   "url": "https://cominfo.kangnam.ac.kr/menu/e6346a8e85be689e2e0e7db9005b7107.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_m365",
+   "title": "강남대 전산정보원 Microsoft 365 안내",
+   "title_en": "Kangnam Univ. IT: Microsoft 365",
+   "url": "https://cominfo.kangnam.ac.kr/menu/5e5ddcedbb3658f5c1c42bd11db19b6e.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_lib_faq",
+   "title": "강남대 중앙도서관 FAQ(이용시간·신분증 분실·스터디룸·열람실)",
+   "title_en": "Kangnam Univ. Library FAQ (hours, lost ID, study rooms, reading rooms)",
+   "url": "https://lib.kangnam.ac.kr/Common?html=/Users/Knul/Docs/Faq.cshtml",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "knu_clinic",
+   "title": "강남대학교 후생기관(대학진료소)",
+   "title_en": "Kangnam Univ. welfare facilities (campus clinic)",
+   "url": "https://web.kangnam.ac.kr/menu/b71566183e4ee1e2eedb079521ddb5b4.do",
+   "source_type": "institutional_reference",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "law_imm_rule44_2",
+   "title": "출입국관리법 시행규칙 제44조의2(재입국허가 면제기준)",
+   "title_en": "Enforcement Rule of the Immigration Act, Art. 44-2 (re-entry permit exemption)",
+   "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B6%9C%EC%9E%85%EA%B5%AD%EA%B4%80%EB%A6%AC%EB%B2%95%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99/%EC%A0%9C44%EC%A1%B0%EC%9D%982",
+   "source_type": "legal_text",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "law_imm37",
+   "title": "출입국관리법 제37조(외국인등록증의 반납 등)",
+   "title_en": "Immigration Act, Art. 37 (returning the Residence Card)",
+   "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B6%9C%EC%9E%85%EA%B5%AD%EA%B4%80%EB%A6%AC%EB%B2%95/%EC%A0%9C37%EC%A1%B0",
+   "source_type": "legal_text",
+   "researched_on": "2026-12-08"
+  },
+  {
+   "id": "law_imm_dec42",
+   "title": "출입국관리법 시행령 제42조(외국인등록증의 재발급)",
+   "title_en": "Enforcement Decree of the Immigration Act, Art. 42 (Residence Card reissue)",
+   "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%B6%9C%EC%9E%85%EA%B5%AD%EA%B4%80%EB%A6%AC%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C42%EC%A1%B0",
+   "source_type": "legal_text",
    "researched_on": "2026-12-08"
   }
  ]

@@ -6,7 +6,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test backend/test/",
+    "test": "node --test \"backend/test/**/*.test.mjs\"",
     "db:local": "node scripts/local-db.mjs",
     "db:setup": "node backend/db/setup.mjs",
     "dev": "node scripts/dev.mjs",

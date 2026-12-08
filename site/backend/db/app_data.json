@@ -1216,17 +1216,35 @@
    "category": "일상",
    "title_ko": "버스·지하철·택시 처음 이용",
    "title_en": "Using the bus, subway and taxi for the first time",
-   "action_ko": "교통카드 구매·충전 가능 수단을 확인하고 환승할 때 승하차 태그 안내를 따르세요. 막차·방향은 탑승 당일에 조회하고 택시는 한글 주소를 보여주세요.",
-   "action_en": "Check where and how you can buy and top up a transportation card, and follow the guide for tapping your card when you get on and off for transfers. Check the last bus/train and the direction on the day you travel. In a taxi, show the address in Korean.",
+   "action_ko": "강남대학교 공식 오시는 길에는 안산·인천·부천에서 강남대역으로 오는 직행 버스 경로가 안내돼 있어요. 정류장·운행 시간·요금은 바뀔 수 있으니 타기 전에 확인하세요. 시내버스와 지하철은 교통카드 사용·환승 태그를 확인하고, 택시에는 한글 주소를 보여주세요.",
+   "action_en": "Kangnam University’s official directions page lists direct bus routes from Ansan, Incheon and Bucheon to Kangnam Univ. Station. Stops, schedules and fares can change, so check before boarding. For local buses and the subway, check transit card and transfer taps; show a taxi driver the address in Korean.",
    "show_phrase_ko": "이 버스가 강남대역에 가나요? 어느 정류장에서 내려야 하나요?",
    "show_phrase_en": "Does this bus go to Kangnam Univ. Station? Which stop should I get off at?",
    "source_ids": [
-    "campus",
-    "air"
+      "campus",
+      "air"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
-  },
+   "reviewed_on": "2026-12-08",
+   "prep_ko": [
+      "출발지와 강남대역 도착 여부를 확인하세요.",
+      "교통카드를 준비하고 잔액을 확인하세요."
+   ],
+   "prep_en": [
+      "Check your starting point and whether the route reaches Kangnam Univ. Station.",
+      "Bring a transportation card and check its balance."
+   ],
+   "steps_ko": [
+      "공식 안내에 나온 경로 예: 안산→고속도로→동수원IC→아주대→영통→신갈→용인→강남대역. 인천과 부천 출발 경로도 안내돼 있어요.",
+      "공식 페이지에 버스 번호·배차시간·요금은 확인되지 않아요. 탑승 전에 버스 회사나 지도 앱에서 최신 정보를 확인하세요.",
+      "시내버스·지하철은 승하차 시 교통카드를 태그하고, 환승할 때도 안내를 따르세요. 택시에는 목적지 한글 주소를 보여주세요."
+   ],
+   "steps_en": [
+      "Example on the official page: Ansan → expressway → Dong Suwon IC → Ajou University → Yeongtong → Singal → Yongin → Kangnam Univ. Station. Routes from Incheon and Bucheon are also listed.",
+      "The official page does not list bus numbers, headways or fares. Check current details with the bus operator or a map app before travel.",
+      "Tap your transportation card when boarding and exiting local buses/subways and follow transfer instructions. Show the taxi driver the destination in Korean."
+   ]
+},
   {
    "id": "daily.tickets",
    "category": "일상",

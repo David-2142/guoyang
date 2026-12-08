@@ -278,6 +278,33 @@ CREATE TABLE IF NOT EXISTS board_comments (
 );
 CREATE INDEX IF NOT EXISTS board_comments_post ON board_comments (post_id, id);
 
+-- 댓글 작성자 익명 번호 (글마다 유학생1, 유학생2 …). 그 글에 처음 댓글을 달 때 정해져 계속 간다:
+-- 댓글을 지우거나 탈퇴해도 다른 사람 번호가 밀리지 않는다. 탈퇴하면 user_id 만 NULL (번호는 남아 재사용되지 않음)
+CREATE TABLE IF NOT EXISTS board_post_aliases (
+  post_id  bigint NOT NULL REFERENCES board_posts (id) ON DELETE CASCADE,
+  user_id  bigint REFERENCES users (id) ON DELETE SET NULL,
+  alias_no integer NOT NULL CHECK (alias_no >= 1),
+  UNIQUE (post_id, alias_no),
+  UNIQUE (post_id, user_id)
+);
+-- author_no: 0 = 글쓴이, n = 유학생n. 댓글 행에도 저장해 탈퇴 뒤(author_id NULL)에도 같은 이름으로 보인다
+ALTER TABLE board_comments ADD COLUMN IF NOT EXISTS author_no integer CHECK (author_no >= 0);
+-- 이미 있던 댓글 채우기 (재실행 안전: 번호가 없는 글/행만)
+INSERT INTO board_post_aliases (post_id, user_id, alias_no)
+SELECT s.post_id, s.author_id, row_number() OVER (PARTITION BY s.post_id ORDER BY s.first_id)
+FROM (
+  SELECT c.post_id, c.author_id, min(c.id) AS first_id
+  FROM board_comments c JOIN board_posts p ON p.id = c.post_id
+  WHERE c.author_id IS NOT NULL AND c.author_id IS DISTINCT FROM p.author_id
+  GROUP BY c.post_id, c.author_id
+) s
+WHERE NOT EXISTS (SELECT 1 FROM board_post_aliases a WHERE a.post_id = s.post_id)
+ON CONFLICT DO NOTHING;
+UPDATE board_comments c SET author_no = 0
+  FROM board_posts p WHERE p.id = c.post_id AND c.author_no IS NULL AND c.author_id IS NOT NULL AND c.author_id = p.author_id;
+UPDATE board_comments c SET author_no = a.alias_no
+  FROM board_post_aliases a WHERE a.post_id = c.post_id AND a.user_id = c.author_id AND c.author_no IS NULL;
+
 CREATE TABLE IF NOT EXISTS board_likes (
   post_id    bigint NOT NULL REFERENCES board_posts (id) ON DELETE CASCADE,
   user_id    bigint NOT NULL REFERENCES users (id) ON DELETE CASCADE,

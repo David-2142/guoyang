@@ -15,7 +15,7 @@
 import { LIMITS, kstDay, nextKstMidnight } from './access.js';
 import { COOKIE_NAME, parseCookies, tokenHash } from './auth.js';
 import {
-  BOARD_LIMITS, REPORT_HIDE_AT, authorNumbers, canManage, canModerate, canReport, canSee, commentView,
+  BOARD_LIMITS, REPORT_HIDE_AT, authorNumbers, canDelete, canManage, canModerate, canReport, canSee, commentView,
   encodeCursor, isModerator, likePattern, parseBoardListQuery, parseId, postView, validateComment,
   validateCommentPatch, validatePost, validatePostPatch, validateReport,
 } from './board-rules.js';
@@ -31,6 +31,8 @@ const notFound = () => fail(404, 'post_not_found', 'This post is not available.'
 const commentNotFound = () => fail(404, 'comment_not_found', 'This comment is not available.');
 const badRequest = (field) => fail(400, 'bad_request', 'Some input is not valid.', field ? { field } : {});
 const blockedOrigin = () => fail(403, 'bad_origin', 'Request from another site.');
+const underReview = () => fail(409, 'board_under_review', 'Hidden writing cannot be deleted until a moderator has reviewed it.');
+const requestReused = () => fail(409, 'request_reused', 'This request id was already used for another post.');
 
 export function createBoardHandlers({ getStore, now = () => new Date() }) {
   async function currentUser(store, request) {
@@ -115,8 +117,9 @@ export function createBoardHandlers({ getStore, now = () => new Date() }) {
       return json(200, { post: postView(row, user, { withBody: true }) });
     }
 
-    // DELETE
+    // DELETE (not while hidden: the reports must stay for moderator review)
     if (!canManage(user, post)) return forbidden();
+    if (!canDelete(user, post)) return underReview();
     await store.deleteBoardPost(post.id);
     return json(200, { ok: true });
   }
@@ -129,11 +132,20 @@ export function createBoardHandlers({ getStore, now = () => new Date() }) {
       if (!v.ok) return badRequest(v.field);
       const post = await store.getBoardPost(v.value.postId, user.id);
       if (!canSee(user, post)) return notFound();
+      // A retry (same requestId) returns the saved comment before the daily limit is checked;
+      // the same requestId on another post is refused, never answered with the other post's comment.
+      const again = await store.findBoardCommentByRequest(user.id, v.value.requestId, user.id);
+      if (again) {
+        if (Number(again.post_id) !== Number(post.id)) return requestReused();
+        const numbers = authorNumbers(post, await store.listBoardComments(post.id, user.id));
+        return json(200, { comment: commentView(again, user, post, numbers) });
+      }
       const t = now();
       const limited = await useQuota(store, user, 'board_comment', LIMITS.boardComment.user, 'board_comment_limit', t);
       if (limited) return limited;
       const { row, created } = await store.insertBoardComment({ ...v.value, authorId: user.id, now: t });
       if (!created) await refund(store, user, 'board_comment', t);
+      if (!created && (!row || Number(row.post_id) !== Number(post.id))) return requestReused();
       const numbers = authorNumbers(post, await store.listBoardComments(post.id, user.id));
       return json(created ? 201 : 200, { comment: commentView(row, user, post, numbers) });
     }
@@ -158,8 +170,9 @@ export function createBoardHandlers({ getStore, now = () => new Date() }) {
       return json(200, { comment: commentView(row, user, post, numbers) });
     }
 
-    // DELETE
+    // DELETE (not while hidden: the reports must stay for moderator review)
     if (!canManage(user, c)) return forbidden();
+    if (!canDelete(user, c)) return underReview();
     await store.deleteBoardComment(c.id);
     return json(200, { ok: true });
   }

@@ -14,7 +14,7 @@ const postCols = (u) => `p.id, p.author_id, p.title, p.body, p.category, p.creat
   (SELECT count(*)::int FROM board_reports r WHERE r.post_id = p.id AND r.comment_id IS NULL) AS report_count,
   EXISTS (SELECT 1 FROM board_reports r WHERE r.post_id = p.id AND r.comment_id IS NULL AND r.user_id = ${u}) AS reported_by_me`;
 
-const commentCols = (u) => `c.id, c.post_id, c.author_id, c.body, c.created_at, c.edited_at, c.hidden_at, c.hidden_by,
+const commentCols = (u) => `c.id, c.post_id, c.author_id, c.author_no, c.body, c.created_at, c.edited_at, c.hidden_at, c.hidden_by,
   (SELECT count(*)::int FROM board_reports r WHERE r.comment_id = c.id) AS report_count,
   EXISTS (SELECT 1 FROM board_reports r WHERE r.comment_id = c.id AND r.user_id = ${u}) AS reported_by_me`;
 
@@ -89,15 +89,43 @@ export function boardPgMethods(sql) {
     async getBoardComment(id, userId = null) {
       return one(await query(`SELECT ${commentCols('$2')} FROM board_comments c WHERE c.id = $1`, [id, userId ?? null]));
     },
-    async insertBoardComment({ postId, authorId, requestId, body, now }) {
-      const ins = await query(
-        `INSERT INTO board_comments (post_id, author_id, request_id, body, created_at)
-         VALUES ($1, $2, $3, $4, $5::timestamptz)
-         ON CONFLICT (author_id, request_id) DO NOTHING RETURNING id`,
-        [postId, authorId, requestId, body, iso(now)]);
-      if (ins.length) return { row: await this.getBoardComment(ins[0].id, authorId), created: true };
+    /** The comment this author saved with this requestId (on any post), or null. */
+    async findBoardCommentByRequest(authorId, requestId, userId = authorId) {
       const ex = one(await query('SELECT id FROM board_comments WHERE author_id = $1 AND request_id = $2', [authorId, requestId]));
-      return { row: ex ? await this.getBoardComment(ex.id, authorId) : null, created: false };
+      return ex ? this.getBoardComment(ex.id, userId) : null;
+    },
+    /**
+     * The author's anonymous label on a post: 0 for the post author, otherwise the number they got
+     * with their first comment there (board_post_aliases), or the next free one. Kept after their
+     * comments are deleted or they withdraw, so nobody else's label shifts.
+     */
+    async boardAuthorNo(postId, userId) {
+      const p = one(await query('SELECT author_id FROM board_posts WHERE id = $1', [postId]));
+      if (p && p.author_id != null && String(p.author_id) === String(userId)) return 0;
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const ex = one(await query('SELECT alias_no FROM board_post_aliases WHERE post_id = $1 AND user_id = $2', [postId, userId]));
+        if (ex) return Number(ex.alias_no);
+        // Two first-time commenters at once: one wins the number (UNIQUE post_id, alias_no), the other retries.
+        const ins = await query(
+          `INSERT INTO board_post_aliases (post_id, user_id, alias_no)
+           SELECT $1, $2, COALESCE(max(alias_no), 0) + 1 FROM board_post_aliases WHERE post_id = $1
+           ON CONFLICT DO NOTHING RETURNING alias_no`, [postId, userId]);
+        if (ins.length) return Number(ins[0].alias_no);
+      }
+      throw new Error('could not assign a board alias');
+    },
+    /** Returns { row, created }. The same (author, requestId) returns the first comment again (maybe on another post). */
+    async insertBoardComment({ postId, authorId, requestId, body, now }) {
+      const ex = await this.findBoardCommentByRequest(authorId, requestId);
+      if (ex) return { row: ex, created: false };
+      const authorNo = await this.boardAuthorNo(postId, authorId);
+      const ins = await query(
+        `INSERT INTO board_comments (post_id, author_id, author_no, request_id, body, created_at)
+         VALUES ($1, $2, $3, $4, $5, $6::timestamptz)
+         ON CONFLICT (author_id, request_id) DO NOTHING RETURNING id`,
+        [postId, authorId, authorNo, requestId, body, iso(now)]);
+      if (ins.length) return { row: await this.getBoardComment(ins[0].id, authorId), created: true };
+      return { row: await this.findBoardCommentByRequest(authorId, requestId), created: false };
     },
     async updateBoardComment(id, body, now, userId) {
       await query('UPDATE board_comments SET body = $2, edited_at = $3::timestamptz WHERE id = $1', [id, body, iso(now)]);

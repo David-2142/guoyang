@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import {
-  BOARD_CATEGORIES, BOARD_LIMITS, authorNumbers, canManage, canModerate, canReport, canSee, commentView,
+  BOARD_CATEGORIES, BOARD_LIMITS, authorNumbers, canDelete, canManage, canModerate, canReport, canSee, commentView,
   parseBoardListQuery, postView, validateComment, validateCommentPatch, validatePost, validatePostPatch,
   validateReport,
 } from '../lib/board-rules.js';
@@ -141,4 +141,24 @@ test('authorNumbers + commentView: 글쓴이, 유학생1, 유학생2 in order of
   assert.equal(view(comments[2], helper).hidden, true);
   assert.equal(view(comments[2], helper).reportCount, 0);
   assert.equal('reportCount' in view(comments[2], student), false);
+});
+
+test('commentView: the stored author_no wins over computed numbers and survives withdrawal', () => {
+  const post = { id: 1, author_id: null };
+  const view = (c) => commentView({ id: 1, body: 'b', created_at: '2026-12-08T00:00:00Z', ...c }, null, post, new Map([[20, 9]])).author;
+  assert.deepEqual(view({ author_id: 20, author_no: 2 }), { kind: 'student', no: 2 });
+  assert.deepEqual(view({ author_id: null, author_no: 3 }), { kind: 'student', no: 3 });
+  assert.deepEqual(view({ author_id: null, author_no: 0 }), { kind: 'op' });
+  assert.deepEqual(view({ author_id: 20, author_no: '4' }), { kind: 'student', no: 4 }, 'pg may return text');
+  assert.deepEqual(view({ author_id: 20, author_no: null }), { kind: 'student', no: 9 }, 'older rows: computed');
+  assert.deepEqual(view({ author_id: null }), { kind: 'gone' });
+});
+
+test('canDelete: author only, and not while hidden', () => {
+  const me = { id: 5, role: 'student' };
+  assert.equal(canDelete(me, { author_id: 5, hidden_at: null }), true);
+  assert.equal(canDelete(me, { author_id: 5, hidden_at: new Date() }), false);
+  assert.equal(canDelete(me, { author_id: 6, hidden_at: null }), false);
+  assert.equal(canDelete(helper, { author_id: 6, hidden_at: null }), false);
+  assert.equal(canDelete(null, { author_id: 5 }), false);
 });

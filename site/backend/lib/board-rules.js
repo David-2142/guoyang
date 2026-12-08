@@ -3,7 +3,7 @@
 // Rows use the store's column names:
 //   post    { id, author_id, title, body, category, created_at, edited_at, hidden_at, hidden_by,
 //             comment_count, like_count, liked_by_me, report_count, reported_by_me }
-//   comment { id, post_id, author_id, body, created_at, edited_at, hidden_at, hidden_by,
+//   comment { id, post_id, author_id, author_no, body, created_at, edited_at, hidden_at, hidden_by,
 //             report_count, reported_by_me }
 // user = { id, role } or null. Author ids and anything about the email never leave the server.
 
@@ -146,6 +146,14 @@ export function canManage(user, row) {
   return !!row && isAuthor(user, row);
 }
 
+/**
+ * Delete: the author, and only while it is not hidden — hidden writing (by reports or staff) waits
+ * for moderator review, and deleting it would also erase its reports.
+ */
+export function canDelete(user, row) {
+  return canManage(user, row) && !row.hidden_at;
+}
+
 export function canModerate(user) {
   return isModerator(user);
 }
@@ -193,10 +201,9 @@ export function postView(p, user, { withBody = false } = {}) {
 }
 
 /**
- * Per-post anonymous names for a comment thread: the post author is 'op' (글쓴이), every other
- * commenter gets a number in order of their first comment (유학생1, 유학생2 …). Hidden comments
- * still take their number so names do not shift when something is hidden. Withdrawn accounts
- * (author_id null) get no number.
+ * Fallback only, for comments saved before author_no existed: the post author is 'op' (글쓴이),
+ * every other commenter gets a number in order of their first *remaining* comment. New comments
+ * carry a stored author_no (see commentView), which does not shift on delete or withdrawal.
  */
 export function authorNumbers(post, comments) {
   const numbers = new Map();
@@ -208,9 +215,19 @@ export function authorNumbers(post, comments) {
   return numbers;
 }
 
+/** Stored per-post label: 0 = the post author (글쓴이), n ≥ 1 = 유학생n. */
+export const OP_AUTHOR_NO = 0;
+
+/**
+ * comment.author_no is assigned when someone first comments on a post and kept (store:
+ * board_post_aliases), so labels stay the same after deletions and withdrawals. Rows without it
+ * (older data) fall back to the computed numbers.
+ */
 export function commentView(c, user, post, numbers) {
   let author;
-  if (c.author_id == null) author = { kind: 'gone' };
+  if (c.author_no != null) {
+    author = Number(c.author_no) === OP_AUTHOR_NO ? { kind: 'op' } : { kind: 'student', no: Number(c.author_no) };
+  } else if (c.author_id == null) author = { kind: 'gone' };
   else if (post && c.author_id === post.author_id) author = { kind: 'op' };
   else author = { kind: 'student', no: numbers?.get(c.author_id) ?? null };
   const v = {

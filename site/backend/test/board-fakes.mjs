@@ -13,6 +13,7 @@ export function boardMemoryMethods(db, nextId) {
   db.boardComments = [];
   db.boardLikes = [];
   db.boardReports = [];
+  db.boardAliases = []; // board_post_aliases { post_id, user_id, alias_no }
 
   const postReports = (pid) => db.boardReports.filter((r) => r.post_id === pid && r.comment_id == null);
   const pRow = (p, userId) => (p ? {
@@ -81,17 +82,31 @@ export function boardMemoryMethods(db, nextId) {
       db.boardPosts = db.boardPosts.filter((p) => p.id !== pid);
       db.boardLikes = db.boardLikes.filter((l) => l.post_id !== pid);
       db.boardReports = db.boardReports.filter((r) => r.post_id !== pid);
+      db.boardAliases = db.boardAliases.filter((a) => a.post_id !== pid);
     },
 
     async listBoardComments(pid, userId = null) {
       return db.boardComments.filter((c) => c.post_id === pid).sort((a, b) => a.id - b.id).map((c) => cRow(c, userId));
     },
     async getBoardComment(cid, userId = null) { return cRow(db.boardComments.find((c) => c.id === cid), userId); },
+    async findBoardCommentByRequest(authorId, requestId, userId = authorId) {
+      return cRow(db.boardComments.find((c) => c.author_id === authorId && c.request_id === requestId), userId);
+    },
+    async boardAuthorNo(postId, userId) {
+      const p = db.boardPosts.find((x) => x.id === postId);
+      if (p && p.author_id != null && p.author_id === userId) return 0;
+      const ex = db.boardAliases.find((a) => a.post_id === postId && a.user_id === userId);
+      if (ex) return ex.alias_no;
+      const alias_no = Math.max(0, ...db.boardAliases.filter((a) => a.post_id === postId).map((a) => a.alias_no)) + 1;
+      db.boardAliases.push({ post_id: postId, user_id: userId, alias_no });
+      return alias_no;
+    },
     async insertBoardComment({ postId, authorId, requestId, body, now }) {
       const ex = db.boardComments.find((c) => c.author_id === authorId && c.request_id === requestId);
       if (ex) return { row: cRow(ex, authorId), created: false };
       if (!db.boardPosts.some((p) => p.id === postId)) throw new Error('foreign key: post');
-      const c = { id: nextId(), post_id: postId, author_id: authorId, request_id: requestId, body, created_at: new Date(now), edited_at: null, hidden_at: null, hidden_by: null };
+      const author_no = await this.boardAuthorNo(postId, authorId);
+      const c = { id: nextId(), post_id: postId, author_id: authorId, author_no, request_id: requestId, body, created_at: new Date(now), edited_at: null, hidden_at: null, hidden_by: null };
       db.boardComments.push(c);
       return { row: cRow(c, authorId), created: true };
     },
@@ -132,7 +147,8 @@ export function boardMemoryMethods(db, nextId) {
     /** Withdrawal: like the foreign keys — writing stays (author unknown), likes and reports go. */
     boardForgetUser(userId) {
       for (const p of db.boardPosts) if (p.author_id === userId) p.author_id = null;
-      for (const c of db.boardComments) if (c.author_id === userId) c.author_id = null;
+      for (const c of db.boardComments) if (c.author_id === userId) c.author_id = null; // author_no stays
+      for (const a of db.boardAliases) if (a.user_id === userId) a.user_id = null; // number stays taken
       db.boardLikes = db.boardLikes.filter((l) => l.user_id !== userId);
       db.boardReports = db.boardReports.filter((r) => r.user_id !== userId);
     },

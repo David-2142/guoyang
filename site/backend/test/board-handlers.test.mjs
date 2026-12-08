@@ -207,14 +207,125 @@ test('comments: any logged-in user, anonymous numbering, edit/delete own, commen
   assert.equal((await call(ctx.board, 'DELETE', '/api/board?action=comment&id=' + cid, { cookie: c.cookie })).body.error.code, 'comment_not_found');
 
   // daily comment limit
-  for (let i = 0; i < 49; i++) assert.equal((await comment(b, 'c' + i)).status, 201); // b already wrote 1 (the retry was not counted)
+  for (let i = 0; i < 48; i++) assert.equal((await comment(b, 'c' + i)).status, 201); // b already wrote 1 (the retry was not counted)
+  const lastRid = randomUUID();
+  const last = await comment(b, 'the 50th', lastRid);
+  assert.equal(last.status, 201);
   const over = await comment(b, 'one more');
   assert.equal(over.status, 429);
   assert.equal(over.body.error.code, 'board_comment_limit');
+  // retrying the comment saved right at the limit returns it, not 429
+  const retry = await comment(b, 'the 50th', lastRid);
+  assert.equal(retry.status, 200, retry.text);
+  assert.equal(retry.body.comment.id, last.body.comment.id);
+  assert.deepEqual(retry.body.comment.author, { kind: 'student', no: 2 });
 
   // deleting the post removes its comments
   await call(ctx.board, 'DELETE', '/api/board?id=' + p.id, { cookie: op.cookie });
   assert.equal(ctx.store.db.boardComments.length, 0);
+});
+
+test('comment labels stay the same after a comment is deleted or its author withdraws', async () => {
+  const ctx = setup();
+  const op = await login(ctx, 'op@kangnam.ac.kr');
+  const s2 = await login(ctx, 's2@kangnam.ac.kr');
+  const s3 = await login(ctx, 's3@kangnam.ac.kr');
+  const s4 = await login(ctx, 's4@kangnam.ac.kr');
+  const s5 = await login(ctx, 's5@kangnam.ac.kr');
+  const p = await writePost(ctx, op);
+  const comment = async (u, body) => (await call(ctx.board, 'POST', '/api/board?action=comment', { cookie: u.cookie, body: { requestId: randomUUID(), postId: p.id, body } })).body.comment;
+  const labels = async () => (await call(ctx.board, 'GET', '/api/board?id=' + p.id)).body.comments.map((c) => [c.body, c.author]);
+  const first = await comment(s2, 's2 first');
+  await comment(s3, 's3');
+  await comment(op, 'op');
+  await comment(s2, 's2 again');
+  await comment(s4, 's4');
+
+  assert.equal((await call(ctx.board, 'DELETE', '/api/board?action=comment&id=' + first.id, { cookie: s2.cookie })).status, 200);
+  assert.deepEqual(await labels(), [
+    ['s3', { kind: 'student', no: 2 }], ['op', { kind: 'op' }], ['s2 again', { kind: 'student', no: 1 }], ['s4', { kind: 'student', no: 3 }],
+  ]);
+
+  // every comment of s2 gone: their number stays taken, a new commenter gets the next one
+  const again = (await call(ctx.board, 'GET', '/api/board?id=' + p.id)).body.comments.find((c) => c.body === 's2 again');
+  assert.equal((await call(ctx.board, 'DELETE', '/api/board?action=comment&id=' + again.id, { cookie: s2.cookie })).status, 200);
+  assert.deepEqual((await comment(s5, 's5')).author, { kind: 'student', no: 4 });
+  assert.deepEqual((await comment(s2, 's2 back')).author, { kind: 'student', no: 1 }, 'same person, same number on this post');
+
+  // withdrawal: the withdrawn commenter and the post author keep their labels, nobody shifts
+  assert.equal((await call(ctx.account.me, 'DELETE', '/api/me', { cookie: s3.cookie, body: { confirm: true } })).status, 200);
+  assert.equal((await call(ctx.account.me, 'DELETE', '/api/me', { cookie: op.cookie, body: { confirm: true } })).status, 200);
+  assert.deepEqual(await labels(), [
+    ['s3', { kind: 'student', no: 2 }], ['op', { kind: 'op' }], ['s4', { kind: 'student', no: 3 }],
+    ['s5', { kind: 'student', no: 4 }], ['s2 back', { kind: 'student', no: 1 }],
+  ]);
+  const s6 = await login(ctx, 's6@kangnam.ac.kr');
+  assert.deepEqual((await comment(s6, 's6')).author, { kind: 'student', no: 5 }, 'withdrawn numbers are not reused');
+
+  // the same person gets a separate number on another post
+  const p2 = await writePost(ctx, s4);
+  const c = await call(ctx.board, 'POST', '/api/board?action=comment', { cookie: s2.cookie, body: { requestId: randomUUID(), postId: p2.id, body: 'x' } });
+  assert.deepEqual(c.body.comment.author, { kind: 'student', no: 1 });
+});
+
+test('a comment requestId reused on another post is refused, not answered with the other comment', async () => {
+  const ctx = setup();
+  const a = await login(ctx, 'a@kangnam.ac.kr');
+  const b = await login(ctx, 'b@kangnam.ac.kr');
+  const p1 = await writePost(ctx, a);
+  const p2 = await writePost(ctx, a);
+  const rid = randomUUID();
+  const send = (postId, body) => call(ctx.board, 'POST', '/api/board?action=comment', { cookie: b.cookie, body: { requestId: rid, postId, body } });
+  assert.equal((await send(p1.id, 'on P1')).status, 201);
+  const reused = await send(p2.id, 'on P2');
+  assert.equal(reused.status, 409, reused.text);
+  assert.equal(reused.body.error.code, 'request_reused');
+  assert.ok(!reused.text.includes('on P1'));
+  assert.equal((await call(ctx.board, 'GET', '/api/board?id=' + p2.id)).body.comments.length, 0);
+  const same = await send(p1.id, 'on P1');
+  assert.equal(same.status, 200);
+  assert.equal(same.body.comment.body, 'on P1');
+  assert.equal(ctx.store.db.boardComments.length, 1);
+  // another user may use the same id
+  assert.equal((await call(ctx.board, 'POST', '/api/board?action=comment', { cookie: a.cookie, body: { requestId: rid, postId: p2.id, body: 'mine' } })).status, 201);
+});
+
+test('hidden posts and comments cannot be deleted by their author until a moderator reviews them', async () => {
+  const ctx = setup();
+  const a = await login(ctx, 'a@kangnam.ac.kr');
+  const b = await login(ctx, 'b@kangnam.ac.kr');
+  const rs = [];
+  for (const n of ['r1', 'r2', 'r3']) rs.push(await login(ctx, n + '@kangnam.ac.kr'));
+  const staff = await login(ctx, 'staff@kangnam.ac.kr', 'staff');
+  const p = await writePost(ctx, a);
+  const cm = (await call(ctx.board, 'POST', '/api/board?action=comment', { cookie: b.cookie, body: { requestId: randomUUID(), postId: p.id, body: '욕설' } })).body.comment;
+
+  // comment hidden by reports
+  for (const r of rs) await call(ctx.board, 'POST', '/api/board?action=report', { cookie: r.cookie, body: { commentId: cm.id, reason: 'abuse' } });
+  const delC = await call(ctx.board, 'DELETE', '/api/board?action=comment&id=' + cm.id, { cookie: b.cookie });
+  assert.equal(delC.status, 409, delC.text);
+  assert.equal(delC.body.error.code, 'board_under_review');
+  assert.equal((await call(ctx.board, 'GET', '/api/board?id=' + p.id, { cookie: staff.cookie })).body.comments[0].reportCount, 3, 'reports kept');
+
+  // post hidden by reports
+  for (const r of rs) await call(ctx.board, 'POST', '/api/board?action=report', { cookie: r.cookie, body: { postId: p.id, reason: 'spam' } });
+  const delP = await call(ctx.board, 'DELETE', '/api/board?id=' + p.id, { cookie: a.cookie });
+  assert.equal(delP.status, 409, delP.text);
+  assert.equal(delP.body.error.code, 'board_under_review');
+  const q = await call(ctx.board, 'GET', '/api/board?scope=moderation', { cookie: staff.cookie });
+  assert.ok(q.body.items.some((x) => x.id === p.id && x.reportCount === 3), 'still in the moderation queue');
+  assert.equal((await call(ctx.board, 'DELETE', '/api/board?id=' + p.id, { cookie: b.cookie })).status, 404, 'others still cannot see it');
+
+  // staff hide by hand: same rule
+  await call(ctx.board, 'PATCH', '/api/board?id=' + p.id, { cookie: staff.cookie, body: { hidden: false } });
+  await call(ctx.board, 'PATCH', '/api/board?id=' + p.id, { cookie: staff.cookie, body: { hidden: true } });
+  assert.equal((await call(ctx.board, 'DELETE', '/api/board?id=' + p.id, { cookie: a.cookie })).body.error.code, 'board_under_review');
+
+  // after review (unhidden) the author may delete again
+  await call(ctx.board, 'PATCH', '/api/board?id=' + p.id, { cookie: staff.cookie, body: { hidden: false } });
+  await call(ctx.board, 'PATCH', '/api/board?action=comment&id=' + cm.id, { cookie: staff.cookie, body: { hidden: false } });
+  assert.equal((await call(ctx.board, 'DELETE', '/api/board?action=comment&id=' + cm.id, { cookie: b.cookie })).status, 200);
+  assert.equal((await call(ctx.board, 'DELETE', '/api/board?id=' + p.id, { cookie: a.cookie })).status, 200);
 });
 
 test('likes: one per user, toggles, needs login', async () => {
@@ -340,5 +451,5 @@ test('withdrawal keeps posts anonymous (no author), drops likes', async () => {
   const d = await call(ctx.board, 'GET', '/api/board?id=' + p.id);
   assert.equal(d.status, 200, 'post stays');
   assert.equal(d.body.post.mine, false);
-  assert.deepEqual(d.body.comments[0].author, { kind: 'gone' });
+  assert.deepEqual(d.body.comments[0].author, { kind: 'op' }, 'a withdrawn author keeps the label');
 });

@@ -182,17 +182,35 @@
    "category": "입국",
    "title_ko": "한 달 생활비 예산",
    "title_en": "Monthly living budget",
-   "action_ko": "Study in Korea의 전국 월 생활비 안내는 약 750,000~1,000,000원입니다. 강남대 기숙사비와 식사 포함 여부는 해당 학기 공지에서 확인하고, 자취라면 보증금·월세·관리비를 각각 적으세요.",
-   "action_en": "Study in Korea says monthly living costs in Korea are about 750,000–1,000,000 won. Check this semester's notice for Kangnam University dormitory fees and whether meals are included. If you live off campus, write down the deposit, monthly rent and maintenance fee separately.",
+   "action_ko": "Study in Korea의 전국 월 생활비 참고치는 약 750,000~1,000,000원이에요. 페이지의 항목별 예산은 주거 500,000~700,000원, 식비 200,000~300,000원, 교통 50,000~100,000원, 기타 100,000~200,000원입니다. 지역·기숙사 식사 포함 여부에 따라 달라지므로 강남대 기숙사 공지와 실제 지출을 따로 확인하세요.",
+   "action_en": "Study in Korea’s nationwide monthly living-cost estimate is about 750,000–1,000,000 won. Its listed categories are housing 500,000–700,000, food 200,000–300,000, transport 50,000–100,000 and other costs 100,000–200,000 won. Costs vary by region and whether dorm meals are included, so check Kangnam University dorm notices and your actual expenses separately.",
    "show_phrase_ko": "기숙사비에 식비와 보증금이 포함되어 있나요?",
    "show_phrase_en": "Does the dormitory fee include meals and a deposit?",
    "source_ids": [
-    "cost",
-    "dorm"
+      "cost",
+      "dorm"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
-  },
+   "reviewed_on": "2026-12-08",
+   "prep_ko": [
+      "기숙사비 또는 월세·관리비와 식사 포함 여부를 준비하세요.",
+      "교통·통신·보험·학비 납부일과 장학금 등 정기 수입·지출을 적어 두세요."
+   ],
+   "prep_en": [
+      "Note your dorm fee or rent and maintenance fee, and whether meals are included.",
+      "List recurring expenses and income such as transport, phone, insurance, tuition due dates and scholarships."
+   ],
+   "steps_ko": [
+      "Study in Korea 전국 참고치: 월 합계 750,000~1,000,000원. 항목별 참고 범위는 주거 500,000~700,000원, 식비 200,000~300,000원, 교통 50,000~100,000원, 기타 100,000~200,000원이에요. 각 항목이 별도 추정치라 합계와 정확히 맞지 않을 수 있어요.",
+      "기숙사 거주자는 해당 학기 기숙사비와 식사 포함 여부를 공지에서 확인하세요. 자취하면 보증금, 월세, 관리비, 공과금을 나눠 적으세요.",
+      "표는 전국 참고치이며 강남대 인근의 2026년 실측값이 아니에요. 실제 계약·고지서·영수증으로 한 달 지출을 다시 계산하세요."
+   ],
+   "steps_en": [
+      "Study in Korea national reference: total 750,000–1,000,000 won/month. Listed ranges are housing 500,000–700,000, food 200,000–300, transport 50,000–100,000 and other costs 100,000–200,000 won. These are separate estimates, so the ranges may not add up exactly to the total.",
+      "If you live in a dorm, check the semester notice for fees and included meals. Off campus, list the deposit, rent, maintenance fee and utilities separately.",
+      "This is a nationwide reference, not a measured 2026 budget near Kangnam University. Recalculate with your actual contract, bills and receipts."
+   ]
+},
   {
    "id": "stay.registration",
    "category": "체류",

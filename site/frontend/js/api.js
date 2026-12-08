@@ -50,6 +50,11 @@ export function errorText(err){
     case 'login_required': return T('로그인이 필요해요.', 'Please log in first.');
     case 'forbidden': return T('이 작업을 할 수 없어요.', 'You cannot do this.');
     case 'not_found': return T('볼 수 없는 질문이에요.', 'This question is not available.');
+    case 'post_not_found': return T('볼 수 없는 글이에요. 삭제됐거나 숨겨진 글일 수 있어요.', 'This post is not available. It may have been deleted or hidden.');
+    case 'comment_not_found': return T('볼 수 없는 댓글이에요.', 'This comment is not available.');
+    case 'board_post_limit': return T('글은 하루 10개까지 올릴 수 있어요. 내일 다시 올려 주세요.', 'You can write up to 10 posts a day. Please try again tomorrow.');
+    case 'board_comment_limit': return T('댓글은 하루 50개까지 쓸 수 있어요. 내일 다시 써 주세요.', 'You can write up to 50 comments a day. Please try again tomorrow.');
+    case 'own_content': return T('내가 쓴 글은 신고할 수 없어요.', 'You cannot report your own writing.');
     case 'question_limit': return T('질문은 하루 10개까지 올릴 수 있어요. 내일 다시 올려 주세요.', 'You can post up to 10 questions a day. Please try again tomorrow.');
     case 'too_large': return T('내용이 너무 길어요.', 'The text is too long.');
     case 'bad_request': return T('입력 내용을 확인해 주세요.', 'Please check what you entered.');

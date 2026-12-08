@@ -4,6 +4,7 @@
 // Times are passed in as ISO strings so tests and SQL agree on "now".
 
 import { decrementUsage, incrementUsage } from './access.js';
+import { boardPgMethods } from './board-store.js';
 
 const iso = (d) => new Date(d).toISOString();
 const one = (rows) => rows[0] ?? null;
@@ -15,6 +16,9 @@ export function createPgStore(sql) {
   const query = (text, params = []) => sql.query(text, params);
 
   return {
+    // 자유게시판 (specs/005-free-board): lib/board-store.js
+    ...boardPgMethods(sql),
+
     // ----- usage counters (shared table with price check) -----
     incrementUsage: (args) => incrementUsage(sql, args),
     decrementUsage: (args) => decrementUsage(sql, args),

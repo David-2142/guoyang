@@ -19,6 +19,12 @@ export const S = {
   qList:{ items:[], next:null, loading:false, error:null },
   currentQ:null, qDetail:null, editAnswer:null,
   ansDraft:{}, ansReq:{},      // 질문별 쓰던 답변과 그 requestId (다시 보내도 한 번만 저장)
+  // 자유게시판 (서버 데이터, specs/005)
+  commTab:'qa',                // 커뮤니티 탭에서 마지막으로 본 쪽: qa | board
+  bScope:'all', bCat:'', bQuery:'',
+  bList:{ items:[], next:null, loading:false, error:null },
+  currentB:null, bDetail:null, bEditing:null, bEditComment:null, bReport:null,
+  bcDraft:{}, bcReq:{},        // 글별 쓰던 댓글과 그 requestId
   helper:'pending',            // 관리자 화면 도우미 신청 목업
   notifs: MOCK_NOTIFS
 };

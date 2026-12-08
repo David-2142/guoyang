@@ -189,6 +189,10 @@
       <button type="button" class="btn sm pill" data-act="ask" style="min-height:48px;padding:0 16px" data-en="Ask">질문하기</button>
     </header>
     <div class="scroll">
+      <nav class="segtabs" aria-label="커뮤니티 메뉴">
+        <button type="button" data-go="qlist" aria-current="page" data-en="Q&amp;A">질문 Q&amp;A</button>
+        <button type="button" data-go="blist" data-en="Free board">자유게시판</button>
+      </nav>
       <div class="search" style="height:48px">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#586070" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         <input id="qSearch" type="search" aria-label="질문 검색" placeholder="질문 제목·내용 검색" data-en-ph="Search questions" autocomplete="off" maxlength="50">
@@ -215,6 +219,73 @@
       <h1 data-en="Question">질문 상세</h1>
     </header>
     <div class="scroll" id="qdetail"></div>
+  </section>
+
+  <!-- FREE BOARD LIST (specs/005-free-board) -->
+  <section class="screen" data-screen="blist" aria-label="자유게시판">
+    <header class="appbar">
+      <h1><span data-en="Community">커뮤니티</span> <span class="muted" style="font-size:13px;font-weight:500" data-en="· Free board">· 자유게시판</span></h1>
+      <button type="button" class="btn sm pill" data-act="bwrite" style="min-height:48px;padding:0 16px" data-en="Write">글쓰기</button>
+    </header>
+    <div class="scroll">
+      <nav class="segtabs" aria-label="커뮤니티 메뉴">
+        <button type="button" data-go="qlist" data-en="Q&amp;A">질문 Q&amp;A</button>
+        <button type="button" data-go="blist" aria-current="page" data-en="Free board">자유게시판</button>
+      </nav>
+      <p class="muted small" style="margin:0;line-height:1.6" data-en="Talk freely with other international students: tips, buy &amp; sell, meetups. Anyone can read; log in with your school email to write.">유학생끼리 자유롭게 이야기해요. 정보·중고거래·모임 모두 좋아요. 글은 누구나 읽을 수 있고, 쓰려면 학교 이메일로 로그인해요.</p>
+      <div class="search" style="height:48px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#586070" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="bSearch" type="search" aria-label="글 검색" placeholder="글 제목·내용 검색" data-en-ph="Search posts" autocomplete="off" maxlength="50">
+      </div>
+      <div class="catchips" id="bCats" role="group" aria-label="카테고리"></div>
+      <div class="tabs" role="group" aria-label="글 보기">
+        <button type="button" data-act="bscope" data-scope="all" aria-pressed="true" data-en="All posts">전체 글</button>
+        <button type="button" data-act="bscope" data-scope="mine" aria-pressed="false" data-en="My posts">내 글</button>
+        <button type="button" data-act="bscope" data-scope="moderation" aria-pressed="false" class="hidden" id="bModTab" data-en="Reported">신고·숨김</button>
+      </div>
+      <ul class="qlist" id="blist" aria-live="polite"></ul>
+      <button type="button" class="btn ghost hidden" id="bMore" data-act="bmore" data-en="Load more">더 보기</button>
+    </div>
+  </section>
+
+  <!-- FREE BOARD POST -->
+  <section class="screen" data-screen="bdetail" aria-label="게시글">
+    <header class="appbar back">
+      <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 data-en="Free board">자유게시판</h1>
+    </header>
+    <div class="scroll" id="bdetail"></div>
+  </section>
+
+  <!-- FREE BOARD WRITE / EDIT -->
+  <section class="screen" data-screen="bwrite" aria-label="글쓰기">
+    <header class="appbar back">
+      <button type="button" class="iconbtn" data-act="back" aria-label="뒤로 가기"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 id="bWriteTitle">글쓰기</h1>
+    </header>
+    <form class="scroll" id="bWriteForm" novalidate>
+      <div class="notice">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.5"/></svg>
+        <p data-en="Do not write personal details such as your alien registration number, passport number or phone number.">외국인등록번호·여권번호·전화번호 같은 개인정보는 쓰지 마세요.</p>
+      </div>
+      <div class="field">
+        <label for="bCat" data-en="Category">카테고리</label>
+        <select id="bCat" class="input"></select>
+      </div>
+      <div class="field">
+        <label for="bTitle" data-en="Title">제목</label>
+        <input id="bTitle" class="input" type="text" placeholder="제목을 적어 주세요" data-en-ph="Title" maxlength="100" aria-describedby="bTitleCount">
+        <span class="count" id="bTitleCount" aria-live="polite"></span>
+      </div>
+      <div class="field">
+        <label for="bBody" data-en="Details">내용</label>
+        <textarea id="bBody" class="input" rows="8" placeholder="내용을 적어 주세요. 어떤 언어로 써도 괜찮아요." data-en-ph="Write your post. Any language is fine." maxlength="3000" aria-describedby="bBodyCount"></textarea>
+        <span class="count" id="bBodyCount" aria-live="polite"></span>
+      </div>
+      <p class="muted small" style="margin:0;line-height:1.6" data-en="Anyone can read it, even without logging in. You are shown only as &quot;Student&quot;. Posts are shown in the language you wrote them in.">로그인하지 않은 사람도 볼 수 있어요. 작성자는 '유학생'으로만 표시되고, 글은 쓴 언어 그대로 보여요.</p>
+      <p class="error hidden" id="bWriteError" role="alert"></p>
+      <button type="submit" class="btn" style="min-height:52px" id="bWriteBtn">글 등록</button>
+    </form>
   </section>
 
   <!-- ASK -->
@@ -347,7 +418,7 @@
     <button type="button" data-go="guides"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span data-en="Guides">가이드</span></button>
     <button type="button" data-go="campus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-en="Campus">캠퍼스</span></button>
     <button type="button" data-go="home"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span data-en="Home">홈</span></button>
-    <button type="button" data-go="qlist"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-en="Community">커뮤니티</span></button>
+    <button type="button" data-go="community"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-en="Community">커뮤니티</span></button>
     <button type="button" data-go="my"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>My</span></button>
   </nav>
 
@@ -365,7 +436,7 @@
         <button type="button" data-go="guides"><b style="font-weight:500" data-en="Guides">가이드</b></button>
         <button type="button" data-act="open" data-screen-to="pricecheck"><b style="font-weight:500" data-en="Photo price check">사진으로 가격 확인</b></button>
         <button type="button" data-go="campus"><b style="font-weight:500" data-en="Campus · Map">캠퍼스 · 지도</b></button>
-        <button type="button" data-go="qlist"><b style="font-weight:500" data-en="Community">커뮤니티</b></button>
+        <button type="button" data-go="community"><b style="font-weight:500" data-en="Community">커뮤니티</b></button>
         <button type="button" data-go="my"><b style="font-weight:500">My</b></button>
         <button type="button" data-act="open" data-screen-to="notif"><b style="font-weight:500" data-en="Notifications">알림</b></button>
         <button type="button" data-act="open" data-screen-to="settings"><b style="font-weight:500" data-en="Settings">설정</b></button>

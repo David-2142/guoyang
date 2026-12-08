@@ -19,6 +19,7 @@ import { updatePhrasePreview } from './phrase.js';
 import { adminActions } from './screens/admin.js';
 import { authActions, initAuth, loadMe } from './screens/auth.js';
 import { M, mapActions, searchPlaces } from './screens/campus-map.js';
+import { boardActions, initBoard } from './screens/board.js';
 import { communityActions, initCommunity } from './screens/community.js';
 import { guideActions, onFillInput } from './screens/guides.js';
 import { homeActions, renderHome } from './screens/home.js';
@@ -28,7 +29,7 @@ import { S } from './state.js';
 
 const actions = Object.assign({},
   navActions, langActions, drawerActions, homeActions, guideActions, cardActions,
-  mapActions, communityActions, authActions, myActions, adminActions, priceActions,
+  mapActions, communityActions, boardActions, authActions, myActions, adminActions, priceActions,
   { mock: function(el, e){ if (e) e.preventDefault(); toast(T(el.dataset.msg, el.dataset.enMsg || el.dataset.msg)); } }
 );
 
@@ -97,6 +98,7 @@ async function start(){
   S.cards = loadCards();
   await loadMe();  // 로그인 쿠키가 있으면 역할을 불러온다 (실패해도 로그아웃 상태로 계속)
   initCommunity();
+  initBoard();
   initAuth();
   bindEvents();
   go('home');

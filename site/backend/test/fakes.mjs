@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { brandRowsFromSeed, itemRowsFromSeed, sourceRowsFromSeed } from '../lib/items.js';
 import { appContentFromSeed } from '../lib/app-content.js';
+import { boardMemoryMethods } from './board-fakes.mjs';
 
 const readSeed = (name) => JSON.parse(readFileSync(new URL(`../db/${name}`, import.meta.url), 'utf8'));
 export const seed = readSeed('items.json');
@@ -155,8 +156,11 @@ export function createMemoryStore({ categories = content.guide_categories.map((c
     return re.test(text);
   };
 
+  const board = boardMemoryMethods(db, id); // 자유게시판 (specs/005)
+
   return {
     db,
+    ...board,
     async incrementUsage({ day, scope, kind, limit }) {
       const key = `${day}|${scope}|${kind}`;
       const cur = db.usage.get(key) || 0;
@@ -210,6 +214,7 @@ export function createMemoryStore({ categories = content.guide_categories.map((c
       db.sessions = db.sessions.filter((s) => s.user_id !== userId);
       for (const q of db.questions) if (q.author_id === userId) q.author_id = null;
       for (const a of db.answers) if (a.author_id === userId) a.author_id = null;
+      board.boardForgetUser(userId);
       db.users = db.users.filter((u) => u.id !== userId);
     },
 

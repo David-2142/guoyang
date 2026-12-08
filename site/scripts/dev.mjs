@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { createHandlers } from '../backend/lib/handlers.js';
 import { getSql } from '../backend/lib/db.js';
 import { loadDotEnv } from '../backend/lib/env.js';
+import { createBoardHandlers } from '../backend/lib/board-handlers.js';
 import { createCommunityHandlers } from '../backend/lib/community-handlers.js';
 import { createPgStore } from '../backend/lib/community-store.js';
 import { createConsoleMailer, createGmailMailer, gmailConfigured } from '../backend/lib/mailer.js';
@@ -25,6 +26,7 @@ const port = Number(process.env.PORT || 3000);
 
 let handlers;
 let community;
+let board; // 자유게시판 (specs/005): same store as Q&A
 const realMailer = () => (gmailConfigured(process.env)
   ? createGmailMailer({ user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD })
   : null);
@@ -47,6 +49,7 @@ if (fake) {
   };
   const store = createMemoryStore({ roleFor: (h) => roles.get(h) || 'student' });
   community = createCommunityHandlers({ getStore: () => store, getMailer: () => mailer, env, secureCookie: false });
+  board = createBoardHandlers({ getStore: () => store });
 } else if (memoryDb) {
   const { createFakeSql, createMemoryStore } = await import('../backend/test/fakes.mjs');
   const db = createFakeSql();
@@ -54,6 +57,7 @@ if (fake) {
   const store = createMemoryStore();
   const mailer = realMailer();
   community = createCommunityHandlers({ getStore: () => store, getMailer: () => mailer, env: process.env, secureCookie: false });
+  board = createBoardHandlers({ getStore: () => store });
 } else {
   handlers = createHandlers({ getSql: () => getSql(process.env), fetch: (...a) => fetch(...a), env: process.env });
   const mailer = realMailer();
@@ -63,6 +67,7 @@ if (fake) {
     env: process.env,
     secureCookie: false,
   });
+  board = createBoardHandlers({ getStore: () => { const sql = getSql(process.env); return sql ? createPgStore(sql) : null; } });
 }
 
 const routes = {
@@ -85,6 +90,11 @@ const routes = {
   'PATCH /api/answers': (r) => community.answers(r),
   'PUT /api/helpful': (r) => community.helpful(r),
   'DELETE /api/helpful': (r) => community.helpful(r),
+  'GET /api/board': (r) => board.board(r),
+  'POST /api/board': (r) => board.board(r),
+  'PATCH /api/board': (r) => board.board(r),
+  'PUT /api/board': (r) => board.board(r),
+  'DELETE /api/board': (r) => board.board(r),
 };
 const types = {
   '.html': 'text/html; charset=utf-8',

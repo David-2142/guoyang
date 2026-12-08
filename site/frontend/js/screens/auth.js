@@ -121,6 +121,7 @@ export async function logout(){
   if (!r.ok && r.status !== 0) { toast(errorText(r.error)); return; }
   setUser(null);
   if (S.tab !== 'all') S.tab = 'all';
+  if (S.bScope !== 'all') S.bScope = 'all';
   toast(T('로그아웃했어요', 'Logged out'));
   render();
 }

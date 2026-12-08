@@ -170,7 +170,8 @@ ALTER TABLE slang_words
 -- 인증 코드와 세션 토큰도 해시로만 저장한다.
 
 ALTER TABLE usage DROP CONSTRAINT IF EXISTS usage_kind_check;
-ALTER TABLE usage ADD CONSTRAINT usage_kind_check CHECK (kind IN ('recognize', 'report', 'question', 'mail'));
+-- board_post / board_comment: 자유게시판 하루 글·댓글 수 (specs/005). 값을 더할 때는 이 줄을 고친다 (두 번째 DROP/ADD 를 덧붙이면 재실행이 깨진다)
+ALTER TABLE usage ADD CONSTRAINT usage_kind_check CHECK (kind IN ('recognize', 'report', 'question', 'mail', 'board_post', 'board_comment'));
 
 CREATE TABLE IF NOT EXISTS users (
   id            bigserial PRIMARY KEY,
@@ -241,6 +242,60 @@ CREATE TABLE IF NOT EXISTS helpful (
   created_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (answer_id, user_id)
 );
+
+-- ===== 자유게시판 (specs/005-free-board/plan.md) =====
+-- 로그인한 학생끼리 글·댓글·좋아요·신고. 작성자는 화면에 '유학생'으로만 보인다.
+-- hidden_at 이 있으면 작성자와 운영자(helper/staff)만 본다. hidden_by: reports(신고 누적 자동) | staff
+-- 기존 테이블은 건드리지 않는다 (재실행 안전: IF NOT EXISTS)
+
+CREATE TABLE IF NOT EXISTS board_posts (
+  id         bigserial PRIMARY KEY,
+  author_id  bigint REFERENCES users (id) ON DELETE SET NULL,
+  request_id uuid NOT NULL,
+  category   text NOT NULL CHECK (category IN ('info', 'market', 'meetup', 'life', 'etc')),
+  title      text NOT NULL CHECK (char_length(title) BETWEEN 1 AND 100),
+  body       text NOT NULL CHECK (char_length(body) BETWEEN 1 AND 3000),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  edited_at  timestamptz,
+  hidden_at  timestamptz,
+  hidden_by  text CHECK (hidden_by IN ('reports', 'staff')),
+  UNIQUE (author_id, request_id)
+);
+CREATE INDEX IF NOT EXISTS board_posts_author ON board_posts (author_id);
+CREATE INDEX IF NOT EXISTS board_posts_cat ON board_posts (category, id DESC);
+
+CREATE TABLE IF NOT EXISTS board_comments (
+  id         bigserial PRIMARY KEY,
+  post_id    bigint NOT NULL REFERENCES board_posts (id) ON DELETE CASCADE,
+  author_id  bigint REFERENCES users (id) ON DELETE SET NULL,
+  request_id uuid NOT NULL,
+  body       text NOT NULL CHECK (char_length(body) BETWEEN 1 AND 1000),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  edited_at  timestamptz,
+  hidden_at  timestamptz,
+  hidden_by  text CHECK (hidden_by IN ('reports', 'staff')),
+  UNIQUE (author_id, request_id)
+);
+CREATE INDEX IF NOT EXISTS board_comments_post ON board_comments (post_id, id);
+
+CREATE TABLE IF NOT EXISTS board_likes (
+  post_id    bigint NOT NULL REFERENCES board_posts (id) ON DELETE CASCADE,
+  user_id    bigint NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (post_id, user_id)
+);
+
+-- comment_id 가 NULL 이면 글 자체에 대한 신고. 같은 사람은 한 대상에 한 번만
+CREATE TABLE IF NOT EXISTS board_reports (
+  id         bigserial PRIMARY KEY,
+  post_id    bigint NOT NULL REFERENCES board_posts (id) ON DELETE CASCADE,
+  comment_id bigint REFERENCES board_comments (id) ON DELETE CASCADE,
+  user_id    bigint NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  reason     text NOT NULL CHECK (reason IN ('spam', 'abuse', 'personal', 'illegal', 'other')),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS board_reports_post_once ON board_reports (post_id, user_id) WHERE comment_id IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS board_reports_comment_once ON board_reports (comment_id, user_id) WHERE comment_id IS NOT NULL;
 
 -- 문서 단위 값 (schema_version, researched_on, publication_rules_ko, review_submission_schema 등)
 CREATE TABLE IF NOT EXISTS app_meta (

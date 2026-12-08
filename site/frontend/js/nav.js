@@ -9,12 +9,17 @@ import { closeLangMenu } from './i18n.js';
 import { render } from './render.js';
 import { S } from './state.js';
 
-const TABS = ['guides', 'campus', 'home', 'qlist', 'my'];
+const TABS = ['guides', 'campus', 'home', 'qlist', 'blist', 'my'];
+// 커뮤니티 탭 = 질문(qlist) / 자유게시판(blist). 하단 탭 'community' 는 마지막으로 본 쪽으로 간다
+const tabKey = (s) => (s === 'qlist' || s === 'blist' ? 'community' : s);
 
 /** 화면에 들어갈 때 할 일 (서버에서 목록 불러오기 등). 화면 모듈이 등록한다: onEnter.qlist = fn */
 export const onEnter = {};
 
 export function go(screen, isBack){
+  if (screen === 'community') screen = S.commTab === 'board' ? 'blist' : 'qlist';
+  if (screen === 'qlist') S.commTab = 'qa';
+  if (screen === 'blist') S.commTab = 'board';
   closeDrawer(false);
   closeLangMenu(false);
   if (S.screen !== screen) S.showOriginal = false;  // "한국어 원문 보기"는 그 화면에서만
@@ -24,8 +29,9 @@ export function go(screen, isBack){
   $$('.screen').forEach(function(el){ el.classList.toggle('active', el.dataset.screen === screen); });
   $('#tabbar').classList.toggle('hidden', screen === 'login');
   $$('#tabbar button').forEach(function(b){
-    if (b.dataset.go === S.navTab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+    if (b.dataset.go === tabKey(S.navTab)) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
   });
+  $$('.segtabs button').forEach(function(b){ if (b.dataset.go === screen) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   render();
   var sc = document.querySelector('.screen.active .scroll'); if (sc) sc.scrollTop = 0;
   if (onEnter[screen]) onEnter[screen]();

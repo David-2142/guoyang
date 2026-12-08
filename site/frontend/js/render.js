@@ -7,6 +7,7 @@ import { renderAdmin } from './screens/admin.js';
 import { renderAuth } from './screens/auth.js';
 import { renderCampus } from './screens/campus.js';
 import { renderQDetail, renderQList, renderNotifs } from './screens/community.js';
+import { renderBDetail, renderBList, renderBWrite } from './screens/board.js';
 import { renderContacts } from './screens/contacts.js';
 import { renderGList, renderGuide } from './screens/guides.js';
 import { renderHome } from './screens/home.js';
@@ -18,5 +19,5 @@ export function render(){
   applyStatic();
   renderAuth(); renderHome(); renderGList(); renderGuide(); renderShow(); renderContacts(); renderMyCard();
   renderCampus(); renderMy(); renderWord();
-  renderQList(); renderQDetail(); renderNotifs(); renderAdmin(); renderPrice();
+  renderQList(); renderQDetail(); renderBList(); renderBDetail(); renderBWrite(); renderNotifs(); renderAdmin(); renderPrice();
 }

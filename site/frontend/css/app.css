@@ -240,3 +240,19 @@ dl.showlist dd{margin:0;font-size:24px;font-weight:700;line-height:1.4;word-brea
 .tabs button[aria-pressed="true"]{background:var(--surface);color:var(--text)}
 #qMore{align-self:center;min-height:48px}
 .textlink:disabled{color:var(--muted);cursor:default}
+
+/* ===== 커뮤니티: 질문 / 자유게시판 전환, 자유게시판 (specs/005) ===== */
+.segtabs{display:flex;gap:0;border-bottom:1px solid var(--line)}
+.segtabs button{flex:1;min-height:48px;border:none;border-bottom:3px solid transparent;background:none;font-size:15px;font-weight:700;color:var(--muted)}
+.segtabs button[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+.catchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.catchip{flex-shrink:0;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-size:13px;font-weight:700;color:var(--soft);white-space:nowrap}
+.catchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.bcat{font-weight:700}
+.bcat-info{background:var(--accent-soft);color:var(--accent)}
+.bcat-market{background:var(--warn-bg);color:var(--warn-strong)}
+.bcat-meetup{background:var(--ok-bg);color:var(--ok-fg)}
+.reportbox{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px dashed var(--line-strong);border-radius:12px}
+.bcomment{gap:8px;padding:12px 14px}
+.bcomment.is-hidden,.qbody .notice+h2{opacity:.85}
+.bcomment .qtools .btn{min-height:40px}

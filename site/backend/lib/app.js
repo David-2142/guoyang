@@ -2,6 +2,7 @@
 
 import { getSql } from './db.js';
 import { createHandlers } from './handlers.js';
+import { createBoardHandlers } from './board-handlers.js';
 import { createCommunityHandlers } from './community-handlers.js';
 import { createPgStore } from './community-store.js';
 import { createGmailMailer, gmailConfigured } from './mailer.js';
@@ -38,4 +39,12 @@ const community = createCommunityHandlers({
   },
 });
 
-export const handlers = { ...base, ...community };
+// 자유게시판 (specs/005): same store object (board methods are part of createPgStore)
+const board = createBoardHandlers({
+  getStore: () => {
+    const sql = getSql(process.env);
+    return sql ? createPgStore(sql) : null;
+  },
+});
+
+export const handlers = { ...base, ...community, ...board };

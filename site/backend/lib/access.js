@@ -7,6 +7,8 @@ export const LIMITS = {
   report: { code: 30 },
   question: { user: 10 }, // Q&A: questions per account per Korean day (FR-008)
   mail: { all: 300 },     // login-code mails per day for the whole service (Gmail allows ~500)
+  boardPost: { user: 10 },    // 자유게시판: posts per account per Korean day (specs/005)
+  boardComment: { user: 50 }, // 자유게시판: comments per account per Korean day
 };
 
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;

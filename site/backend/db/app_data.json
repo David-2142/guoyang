@@ -1044,16 +1044,18 @@
    "category": "주거",
    "title_ko": "기숙사 고장·룸메이트 갈등",
    "title_en": "Dormitory repairs and roommate conflicts",
-   "action_ko": "수리 메뉴에 동·호실, 발생 시간, 고장 위치를 적으세요. 출입카드·소음·방 변경·야간 문제는 생활관에 연락해 처리 경로를 확인하세요.",
-   "action_en": "In the repair menu, write your building and room number, when the problem started and where it is. For access card, noise, room change or night-time problems, contact the dormitory office and ask how it will be handled.",
+   "action_ko": "수리 메뉴에 동·호실, 발생 시간, 고장 위치를 적으세요. 심전1관 문의는 031-280-3905, 3907, 3911, 심전2관은 031-899-7120, 7122, 7123, 7127이에요. 생활관 홈페이지의 “고장수리 신고” 메뉴를 이용하세요.",
+   "action_en": "In the repair menu, enter your building and room number, when the problem started and where it is. For Shimjeon Hall 1, call 031-280-3905, 3907 or 3911; for Hall 2, call 031-899-7120, 7122, 7123 or 7127. You can also use “Facility Repair Report” on the dormitory website.",
    "show_phrase_ko": "[동·호실]에서 온수가 나오지 않습니다. 수리를 요청하고 싶어요.",
    "show_phrase_en": "There is no hot water in [building/room]. I would like to request a repair.",
    "source_ids": [
-    "dorm"
+      "knu_phonebook",
+      "dorm_rules",
+      "dorm"
    ],
    "scope": "kangnam_yongin",
-   "reviewed_on": "2026-11-23"
-  },
+   "reviewed_on": "2026-12-08"
+},
   {
    "id": "housing.find",
    "category": "주거",
@@ -1633,18 +1635,19 @@
    "category": "안전",
    "title_ko": "차별·괴롭힘·성희롱 상담",
    "title_en": "Help with discrimination, harassment and sexual harassment",
-   "action_ko": "강남대 인권센터는 차별·부당대우·성희롱 등 상담을 안내합니다. 신청 전 통역, 동행 가능 여부, 상담 정보가 공유되는 범위와 안전한 연락 방식을 문의하세요.",
-   "action_en": "Kangnam University's Human Rights Center offers counseling for discrimination, unfair treatment, sexual harassment and more. Before you apply, ask about interpretation, whether someone can come with you, who your counseling information is shared with, and a safe way to contact you.",
+   "action_ko": "강남대 인권센터는 차별·부당대우·성희롱 등 상담을 안내합니다. 문의 전화는 031-280-3113이에요. 신청 전 통역, 동행 가능 여부, 상담 정보 공유 범위와 안전한 연락 방식을 문의하세요. 즉각적인 위험은 112 또는 119에 연락하세요.",
+   "action_en": "Kangnam University’s Human Rights Center handles inquiries about discrimination, unfair treatment, sexual harassment and more. Call 031-280-3113. Before applying, ask about interpretation, bringing a companion, information sharing and a safe way to contact you. For immediate danger, call 112 or 119.",
    "show_phrase_ko": "인권침해에 대해 상담받고 싶습니다. [언어] 통역이나 동행이 가능한가요?",
    "show_phrase_en": "I would like counseling about a human rights violation. Is an interpreter for [language] or a companion available?",
    "source_ids": [
-    "rights",
-    "oia",
-    "emergency"
+      "knu_phonebook",
+      "rights",
+      "oia",
+      "emergency"
    ],
    "scope": "south_korea",
-   "reviewed_on": "2026-11-23"
-  },
+   "reviewed_on": "2026-12-08"
+},
   {
    "id": "safety.weather",
    "category": "안전",

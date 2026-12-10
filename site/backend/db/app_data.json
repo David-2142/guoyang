@@ -215,7 +215,6 @@
     "외국인등록: 입국일부터 90일 안에 수원출입국·외국인청에 신청해요. 하이코리아 방문 예약이 필요해요 → '외국인등록 처음 신청' 가이드.",
     "건강보험: 유학(D-2)은 외국인등록을 하면 자동으로 가입되고, 보험료는 매월 25일까지 다음 달 치를 내요 → '보험 가입·진료비' 가이드.",
     "휴대폰·은행: SK텔레콤 신규가입과 KB스타뱅킹 앱 계좌 개설은 외국인등록증을 기준으로 안내돼 있어요. 등록증이 없으면 여권만으로 되는지 매장·은행에 먼저 물어보세요.",
-    "아르바이트: 일을 시작하기 전에 시간제취업 허가가 필요해요 → '알바·인턴 시작 전 허가 확인' 가이드.",
     "수강신청: 개강 첫 주가 수강신청 변경 기간이에요. 학사일정을 확인하세요 → '수강신청·정정' 가이드."
    ],
    "steps_en": [
@@ -223,7 +222,6 @@
     "Residence Card: apply at the Suwon Immigration Office within 90 days of arrival. You need to book a visit on HiKorea → see the 'Applying for your Residence Card' guide.",
     "Health insurance: D-2 students are enrolled automatically after registering, and pay next month's contribution by the 25th of each month → see the 'Health insurance' guide.",
     "Phone and bank: SK Telecom sign-up and KB Star Banking app accounts are described as needing a Residence Card. If you don't have one yet, ask the store or bank first whether a passport alone is OK.",
-    "Part-time job: you need part-time work permission before you start → see the 'Check permission before a part-time job' guide.",
     "Course registration: the first week of classes is the change period. Check the academic calendar → see the 'Course registration' guide."
    ],
    "show_phrase_ko": "외국인 유학생 체크인 일정과 등록증 단체 접수 일정을 알려주세요.",
@@ -573,59 +571,6 @@
     "knu_lib_faq",
     "knu_kb_card",
     "imm"
-   ],
-   "scope": "south_korea",
-   "reviewed_on": "2026-12-08"
-  },
-  {
-   "id": "stay.work",
-   "category": "체류",
-   "title_ko": "알바·인턴 시작 전 허가 확인",
-   "title_en": "Check permission before starting a part-time job or internship",
-   "action_ko": "아르바이트는 시작하기 전에 꼭 시간제취업 허가를 받아야 해요. 근로계약서를 쓰고, 대외교류센터 유학생 담당자에게 확인서를 받은 다음 하이코리아나 출입국에 신청해요.",
-   "action_en": "You must get part-time work permission before you start a part-time job. Sign a work contract, get a confirmation form from the international student staff at the Office of International Affairs, then apply on HiKorea or at the immigration office.",
-   "prep_ko": [
-    "여권, 외국인등록증, 신청서",
-    "외국인 유학생 시간제취업 확인서 — 대외교류센터 유학생 담당자가 작성해요",
-    "성적 또는 출석 증명서",
-    "한국어 능력 증빙서류(TOPIK 등) — 해당자만",
-    "사업자등록증 사본과 표준근로계약서 — 일할 곳에서 받아요",
-    "시간제취업 요건 준수 확인서 — 해당자만"
-   ],
-   "prep_en": [
-    "Passport, Residence Card and application form",
-    "Part-time work confirmation for international students — the international student staff at the Office of International Affairs fills it in",
-    "Transcript or attendance certificate",
-    "Proof of Korean ability (TOPIK, etc.) — only if it applies to you",
-    "Copy of the business registration and a standard work contract — get them from your workplace",
-    "Confirmation of compliance with part-time work requirements — only if it applies to you"
-   ],
-   "steps_ko": [
-    "일 종류 확인하기: 배달대행 라이더, 택배기사, 대리기사, 보험설계사, 학습지교사, 방문판매원 같은 일과 파견·도급·알선으로 하는 일, 먼 곳에서 하는 일은 허가가 제한돼요.",
-    "성적 확인하기: 직전 학기 평균 성적이 C(2.0) 미만이면 허가가 제한될 수 있어요.",
-    "내 허용 시간 확인하기: 일할 수 있는 시간은 과정·학년과 한국어 능력(TOPIK 등)에 따라 달라요. 학교 안내표에는 한국어 능력 기준이 안 되면 학사는 주 10시간(석·박사 15시간)까지로 나와 있어요. 기준이 바뀔 수 있으니 내 시간을 대외교류센터에 꼭 확인하세요.",
-    "근로계약서 쓰기: 일할 곳과 표준근로계약서를 쓰고 사업자등록증 사본을 받아요.",
-    "학교 확인서 받기: 대외교류센터(본관 116호, 평일 09:00~17:30, global@kangnam.ac.kr)에서 시간제취업 확인서를 받아요. 중국 유학생 담당 031-280-3426, 031-280-3428.",
-    "신청하고 기다리기: 하이코리아 온라인이나 출입국 방문으로 신청해요. 허가 스티커나 온라인 허가서를 받은 뒤에 일을 시작하세요. 허가 없이 일하거나 신청한 장소·시간과 다르게 일하면 불이익을 받을 수 있어요.",
-    "월급 문제가 생기면: 고용노동부 1350에 상담하세요."
-   ],
-   "steps_en": [
-    "Check the type of work: jobs like delivery agency rider, parcel courier, designated driver, insurance agent, home-study tutor and door-to-door sales, work through dispatch, subcontracting or agencies, and work far away are restricted.",
-    "Check your grades: if your average grade last semester was below C (2.0), permission may be limited.",
-    "Check your allowed hours: your hours depend on your program, year and Korean ability (TOPIK, etc.). The school's table says that without the Korean requirement, undergraduates can work up to 10 hours a week (graduate students 15). Rules can change, so always confirm your hours with the Office of International Affairs.",
-    "Sign a contract: sign a standard work contract with the workplace and get a copy of its business registration.",
-    "Get the school confirmation: get the part-time work confirmation at the Office of International Affairs (Main Building Room 116, weekdays 09:00–17:30, global@kangnam.ac.kr). Staff for Chinese students: 031-280-3426, 031-280-3428.",
-    "Apply and wait: apply online on HiKorea or at the immigration office. Start working only after you get the permission sticker or online permit. Working without permission, or at a different place or time than you applied for, can get you penalized.",
-    "If you have wage problems: call the Ministry of Employment and Labor at 1350."
-   ],
-   "show_phrase_ko": "제 체류자격으로 [업무]를 할 수 있나요? 시작 전에 어떤 허가가 필요한가요?",
-   "show_phrase_en": "Can I do [job] with my visa status? What permission do I need before I start?",
-   "source_ids": [
-    "oia_work",
-    "oia",
-    "oiac",
-    "hi",
-    "labor"
    ],
    "scope": "south_korea",
    "reviewed_on": "2026-12-08"
@@ -2539,88 +2484,6 @@
     "oiac",
     "imm",
     "oia_buddy"
-   ],
-   "scope": "south_korea",
-   "reviewed_on": "2026-12-08"
-  },
-  {
-   "id": "career.jobs",
-   "category": "진로",
-   "title_ko": "유학생 채용·교내 근로 알아보기",
-   "title_en": "Looking for jobs for international students and on-campus work",
-   "action_ko": "Study in Korea 채용정보에는 KoMate(사람인), 잡코리아, 원티드, 인크루트, K-Work 등의 채용 정보와 E-7 비자 지원 메뉴가 있어요. 학교 대학일자리플러스센터와 함께 확인하고, 지원 전에 유학생 지원 가능 여부와 체류자격별 허가를 확인하세요.",
-   "action_en": "Study in Korea’s job page links listings from KoMate (Saramin), JobKorea, Wanted, Incruit and K-Work, and includes an E-7 visa support section. Check it alongside the university Job Plus Center; before applying, verify whether international students can apply and what work authorization your visa requires.",
-   "show_phrase_ko": "유학생도 지원할 수 있나요? 근무시간과 업무 내용을 알려주세요.",
-   "show_phrase_en": "Can international students apply too? Please tell me the working hours and what the job involves.",
-   "source_ids": [
-    "jobs",
-    "campus",
-    "work"
-   ],
-   "scope": "south_korea",
-   "reviewed_on": "2026-12-08",
-   "prep_ko": [
-    "이력서와 전공·희망 직무·가능한 근무 시간을 정리하세요.",
-    "체류자격과 허용되는 근무 조건을 확인하세요. D-2 시간제 취업은 첫 근무 전에 허가 여부를 확인해야 해요."
-   ],
-   "prep_en": [
-    "Prepare a resume and note your major, preferred role and available working hours.",
-    "Check your stay status and permitted work conditions. D-2 part-time work requires checking authorization before starting."
-   ],
-   "steps_ko": [
-    "Study in Korea 채용정보에서 직무와 지역을 검색하세요. 페이지에는 KoMate(사람인), 잡코리아, 원티드, 인크루트, K-Work 채용정보와 E-7 비자 지원 메뉴가 연결돼 있어요.",
-    "공고의 업무·근무시간·급여·언어 요건을 읽고, 고용주에게 유학생 지원 가능 여부를 물어보세요.",
-    "D-2 시간제 취업은 대외교류센터와 출입국 안내에서 신청 자격·서류를 확인하고, 허가 전에 일을 시작하지 마세요.",
-    "교내 대학일자리플러스센터에 이력서 검토와 면접 준비를 문의하세요."
-   ],
-   "steps_en": [
-    "Search by role and location on Study in Korea’s job information page. It links to KoMate (Saramin), JobKorea, Wanted, Incruit and K-Work, and has an E-7 visa support section.",
-    "Read duties, hours, pay and language requirements, and ask the employer whether international students are eligible.",
-    "For D-2 part-time work, check eligibility and documents with the OIA and immigration guidance; do not start before authorization.",
-    "Ask the university Job Plus Center about resume review and interview preparation."
-   ]
-  },
-  {
-   "id": "career.contract",
-   "category": "진로",
-   "title_ko": "첫 근무·임금 미지급",
-   "title_en": "Your first job and unpaid wages",
-   "action_ko": "일을 시작하기 전에 표준근로계약서를 쓰고 시간제취업 허가를 받으세요. 2026년 최저임금은 시간당 10,320원이고, 2027년 1월 1일부터는 10,700원이에요. 임금을 못 받았다면 계약서·근무기록·대화·입금내역을 준비해 고용노동부 1350에 문의하세요.",
-   "action_en": "Before you start work, sign a standard employment contract and get part-time work permission. The 2026 minimum wage is 10,320 won an hour, and from January 1, 2027 it is 10,700 won. If you weren't paid, prepare your contract, work records, chats and deposit records and contact the Ministry of Employment and Labor at 1350.",
-   "prep_ko": [
-    "표준근로계약서 — 근무 장소, 근무시간·요일, 휴게시간, 시급, 지급일을 확인하세요",
-    "사업장의 사업자등록증 사본",
-    "시간제취업 신청서류 — 여권, 외국인등록증, 신청서, 시간제취업 확인서(대외교류센터 작성), 성적 또는 출석 증명서, 한국어 능력 증빙(해당자)",
-    "근무기록 — 출퇴근 시간 메모나 사진, 근무표",
-    "급여 기록 — 통장 입금내역, 급여명세서, 사장님과 나눈 메시지"
-   ],
-   "prep_en": [
-    "A standard employment contract — check the workplace, working hours and days, break time, hourly pay and payday",
-    "A copy of the employer's business registration certificate",
-    "Part-time work application documents — passport, Residence Card, application form, part-time work confirmation (written by the Office of International Affairs), transcript or attendance certificate, proof of Korean ability (if required)",
-    "Work records — notes or photos of your start and finish times, the work schedule",
-    "Pay records — bank deposit history, pay slips, messages with your employer"
-   ],
-   "steps_ko": [
-    "할 수 있는 일인지 보기: 배달대행 라이더·택배기사·대리기사 같은 특수형태근로, 파견·도급·알선을 통한 일, 원거리 근무는 허가가 안 돼요. 직전 학기 평균 성적이 C(2.0) 미만이면 제한될 수 있어요.",
-    "허가 받기: 사장님과 근로계약서를 쓰고, 대외교류센터에서 시간제취업 확인서를 받으세요. 그다음 하이코리아 온라인이나 출입국·외국인관서에서 신청하세요. 허가 전에는 일하지 마세요.",
-    "허용 시간 지키기: 학사과정은 한국어 능력 기준을 채우면 주중 주 25시간까지 일할 수 있어요. 기준을 못 채우면 주 10시간이에요. 내 기준은 대외교류센터에 확인하세요.",
-    "시급 확인하기: 2026년 최저임금은 시간당 10,320원이고, 2027년 1월 1일부터는 10,700원이에요. 계약서 시급이 이보다 낮지 않은지 보세요.",
-    "임금을 못 받았으면: 근무기록과 입금내역을 정리해 1350(유료)에 상담하세요. 평일 18시 이후와 주말·공휴일 당직실은 노동 상담이 제한돼요. 한국어가 어려우면 1345에 3자 통역을 부탁해 보세요."
-   ],
-   "steps_en": [
-    "Check the job is allowed: you can't get permission for 'special employment' jobs such as delivery-agency riders, parcel couriers or designated drivers, for work through dispatch, subcontracting or agencies, or for work far from school. If your average grade last semester was below C (2.0), you may be restricted.",
-    "Get permission: sign an employment contract with your employer and get a part-time work confirmation from the Office of International Affairs. Then apply online on HiKorea or at an immigration office. Don't start work before you have permission.",
-    "Keep to the allowed hours: bachelor's students who meet the Korean-ability standard can work up to 25 hours a week during the semester. If you don't meet it, the limit is 10 hours a week. Check your own standard with the Office of International Affairs.",
-    "Check your hourly pay: the 2026 minimum wage is 10,320 won an hour, and from January 1, 2027 it is 10,700 won. Make sure your contract's hourly pay is not lower.",
-    "If you weren't paid: organize your work records and deposit history and call 1350 (charged call). The night duty line (weekdays after 18:00, weekends and holidays) can't give labor counseling. If Korean is hard, ask 1345 for three-way interpretation."
-   ],
-   "show_phrase_ko": "[기간] 동안 일했는데 임금이 지급되지 않았습니다. 어떤 자료가 필요한가요?",
-   "show_phrase_en": "I worked for [period], but I was not paid. What documents do I need?",
-   "source_ids": [
-    "labor",
-    "oia_work",
-    "imm"
    ],
    "scope": "south_korea",
    "reviewed_on": "2026-12-08"

@@ -14,8 +14,9 @@ const VISIT = [
   {id: 'health.find', ko: '병원·약국', en: 'Clinic & pharmacy', subKo: '찾기·외국어 응대', subEn: 'Find one · language help'},
   {id: 'health.insurance', ko: '보험·진료비', en: 'Insurance & costs', subKo: '적용 여부·예상 비용', subEn: 'Coverage · expected cost'}
 ];
-// 홈 "처음이라면 여기부터": 설문에서 많이 막힌 순서 (체류 체크리스트·아르바이트 허가·수업 행정·식단)
-const POPULAR = ['arrival.checklist', 'stay.registration', 'stay.work', 'school.course', 'food.diet'];
+// 홈 "처음이라면 여기부터": 설문에서 많이 막힌 순서 (체류 체크리스트·수업 행정·식단)
+// 아르바이트·시간제취업 안내는 체류자격마다 조건이 달라 앱에서 다루지 않는다
+const POPULAR = ['arrival.checklist', 'stay.registration', 'school.course', 'food.diet'];
 
 // 가이드 목록 한 줄 (홈·가이드 목록·캠퍼스 탭이 같이 쓴다)
 export function guideItem(g, withCat){

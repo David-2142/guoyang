@@ -157,34 +157,59 @@ function reportPanel(type, id){
 
 function commentHtml(c, can){
   var editing = S.bEditComment === c.id;
-  var h = '<article class="card bcomment' + (c.hidden ? ' is-hidden' : '') + '"><div class="chips" style="align-items:center">' +
-    '<span class="chip ' + (c.author.kind === 'op' ? 'role-staff' : '') + '">' + esc(authorLabel(c.author)) + '</span>' +
-    (c.mine ? '<span class="chip outline">' + esc(T('나', 'Me')) + '</span>' : '') +
-    '<span class="muted small">' + esc(dateOf(c.createdAt)) + (c.edited ? ' · ' + esc(T('수정됨', 'Edited')) : '') +
-    (c.reportCount ? ' · ' + esc(T('신고 ', 'Reports ')) + c.reportCount : '') + '</span></div>';
-  h += hiddenNotice(c, 'comment');
-  if (editing) {
-    h += '<label class="sr-only" for="bcEdit">' + esc(T('댓글 수정', 'Edit comment')) + '</label>' +
-      '<textarea id="bcEdit" class="input" rows="3" maxlength="' + LIMIT.comment + '">' + esc(c.body) + '</textarea>' +
-      '<div class="qtools" style="justify-content:flex-end"><button type="button" class="btn sm neutral" data-act="bcedit" data-id="">' + esc(T('취소', 'Cancel')) + '</button>' +
-      '<button type="button" class="btn sm" data-act="bcsave" data-id="' + c.id + '">' + esc(T('저장', 'Save')) + '</button></div>';
+  var deletedPlaceholder = c.deleted && !can.moderate;
+  var h = '<article class="card bcomment' + (c.hidden ? ' is-hidden' : '') + (c.parentId != null ? ' bcomment-reply' : '') + (c.deleted ? ' is-deleted' : '') + '">';
+  if (deletedPlaceholder) {
+    h += '<p class="muted small">' + esc(T('삭제된 댓글입니다.', 'This comment was deleted.', '此评论已删除。')) + '</p>';
   } else {
-    h += '<p class="ubody" dir="auto">' + esc(c.body) + '</p>';
-    var tools = '';
-    if (c.mine) {
-      tools += '<button type="button" class="btn sm neutral" data-act="bcedit" data-id="' + c.id + '">' + esc(T('수정', 'Edit')) + '</button>' +
-        '<button type="button" class="btn sm neutral danger" data-act="bcdelete" data-id="' + c.id + '">' + esc(T('삭제', 'Delete')) + '</button>';
-    } else if (S.loggedIn) {
-      tools += '<button type="button" class="btn sm neutral" data-act="breport" data-type="comment" data-id="' + c.id + '"' + (c.reportedByMe ? ' disabled' : '') + '>' +
-        esc(c.reportedByMe ? T('신고함', 'Reported') : T('신고', 'Report')) + '</button>';
+    h += '<div class="chips" style="align-items:center">' +
+      '<span class="chip ' + (c.author.kind === 'op' ? 'role-staff' : '') + '">' + esc(authorLabel(c.author)) + '</span>' +
+      (c.mine ? '<span class="chip outline">' + esc(T('나', 'Me')) + '</span>' : '') +
+      (c.deleted ? '<span class="chip outline">' + esc(T('삭제됨', 'Deleted', '已删除')) + '</span>' : '') +
+      '<span class="muted small">' + esc(dateOf(c.createdAt)) + (c.edited ? ' · ' + esc(T('수정됨', 'Edited')) : '') +
+      (c.reportCount ? ' · ' + esc(T('신고 ', 'Reports ')) + c.reportCount : '') + '</span></div>' + hiddenNotice(c, 'comment');
+    if (editing && !c.deleted) {
+      h += '<label class="sr-only" for="bcEdit">' + esc(T('댓글 수정', 'Edit comment')) + '</label>' +
+        '<textarea id="bcEdit" class="input" rows="3" maxlength="' + LIMIT.comment + '">' + esc(c.body) + '</textarea>' +
+        '<div class="qtools" style="justify-content:flex-end"><button type="button" class="btn sm neutral" data-act="bcedit" data-id="">' + esc(T('취소', 'Cancel')) + '</button>' +
+        '<button type="button" class="btn sm" data-act="bcsave" data-id="' + c.id + '">' + esc(T('저장', 'Save')) + '</button></div>';
+    } else {
+      h += '<p class="ubody" dir="auto">' + esc(c.body) + '</p>';
+      var tools = '';
+      if (!c.deleted && c.mine) {
+        tools += '<button type="button" class="btn sm neutral" data-act="bcedit" data-id="' + c.id + '">' + esc(T('수정', 'Edit')) + '</button>' +
+          '<button type="button" class="btn sm neutral danger" data-act="bcdelete" data-id="' + c.id + '">' + esc(T('삭제', 'Delete')) + '</button>';
+      } else if (!c.deleted && S.loggedIn) {
+        tools += '<button type="button" class="btn sm neutral" data-act="breport" data-type="comment" data-id="' + c.id + '"' + (c.reportedByMe ? ' disabled' : '') + '>' +
+          esc(c.reportedByMe ? T('신고함', 'Reported') : T('신고', 'Report')) + '</button>';
+      }
+      if (!c.deleted && !c.hidden && c.parentId == null && can.comment) {
+        tools += '<button type="button" class="btn sm neutral" data-act="bcreply" data-id="' + c.id + '">' + esc(T('답글', 'Reply', '回复')) + '</button>';
+      }
+      if (!c.deleted && can.moderate) {
+        tools += '<button type="button" class="btn sm neutral" data-act="bchide" data-id="' + c.id + '">' + esc(c.hidden ? T('숨김 해제', 'Unhide') : T('숨기기', 'Hide')) + '</button>';
+      }
+      if (tools) h += '<div class="qtools">' + tools + '</div>';
+      if (!c.deleted) h += reportPanel('comment', c.id);
     }
-    if (can.moderate) {
-      tools += '<button type="button" class="btn sm neutral" data-act="bchide" data-id="' + c.id + '">' + esc(c.hidden ? T('숨김 해제', 'Unhide') : T('숨기기', 'Hide')) + '</button>';
+    if (S.bcReplyTo === c.id && !c.deleted && !c.hidden && c.parentId == null && can.comment) {
+      var fieldId = 'bcReplyBody-' + c.id;
+      h += '<div class="breply-form"><h3 class="small">' + esc(T('답글 · ', 'Reply to ', '回复：') + authorLabel(c.author)) + '</h3>' +
+        '<label class="sr-only" for="' + fieldId + '">' + esc(T('답글 내용', 'Reply', '回复内容')) + '</label>' +
+        '<textarea id="' + fieldId + '" class="input" rows="3" maxlength="' + LIMIT.comment + '" data-reply-body data-id="' + c.id + '" placeholder="' + esc(T('답글을 남겨 보세요. 어떤 언어로 써도 괜찮아요.', 'Write a reply. Any language is fine.', '写下回复。可以使用任何语言。')) + '">' + esc(S.bcReplyDraft[c.id] || '') + '</textarea>' +
+        '<p class="error hidden" id="bcReplyError-' + c.id + '" role="alert"></p>' +
+        '<div class="qtools" style="justify-content:flex-end"><button type="button" class="btn sm neutral" data-act="bcreplycancel">' + esc(T('취소', 'Cancel')) + '</button>' +
+        '<button type="button" class="btn sm" data-act="bcreplysend" data-id="' + c.id + '">' + esc(T('답글 등록', 'Post reply', '发布回复')) + '</button></div></div>';
     }
-    if (tools) h += '<div class="qtools">' + tools + '</div>';
-    h += reportPanel('comment', c.id);
   }
   return h + '</article>';
+}
+
+function commentThreadHtml(parent, comments, can){
+  var replies = comments.filter(function(c){ return Number(c.parentId) === Number(parent.id); });
+  return '<div class="bcomment-thread">' + commentHtml(parent, can) +
+    (replies.length ? '<div class="bcomment-replies">' + replies.map(function(c){ return commentHtml(c, can); }).join('') + '</div>' : '') +
+    '</div>';
 }
 
 export function renderBDetail(){
@@ -222,8 +247,9 @@ export function renderBDetail(){
   h += '</div>' + reportPanel('post', p.id) + '</article>';
 
   h += '<section style="display:flex;flex-direction:column;gap:10px" aria-labelledby="bcTitle"><h2 class="sec" id="bcTitle">' +
-    esc(T('댓글', 'Comments')) + ' ' + comments.filter(function(c){ return !c.hidden; }).length + '</h2>';
-  h += comments.length ? comments.map(function(c){ return commentHtml(c, can); }).join('')
+    esc(T('댓글', 'Comments')) + ' ' + comments.filter(function(c){ return !c.hidden && !c.deleted; }).length + '</h2>';
+  var roots = comments.filter(function(c){ return c.parentId == null; });
+  h += roots.length ? roots.map(function(c){ return commentThreadHtml(c, comments, can); }).join('')
     : '<p class="empty">' + esc(T('아직 댓글이 없어요.', 'No comments yet.')) + '</p>';
   h += '</section>';
 
@@ -351,7 +377,7 @@ export const boardActions = {
   bcat: function(el){ S.bCat = el.dataset.cat; loadBoard(false); },
   bretry: function(){ loadBoard(false); },
   bmore: function(){ loadBoard(true); },
-  openb: function(el){ S.currentB = +el.dataset.id; S.bEditComment = null; S.bReport = null; go('bdetail'); },
+  openb: function(el){ S.currentB = +el.dataset.id; S.bEditComment = null; S.bReport = null; S.bcReplyTo = null; go('bdetail'); },
   bdretry: function(){ loadBDetail(); },
   blike: async function(el){
     if (!requireLogin('bdetail', T('로그인하면 좋아요를 누를 수 있어요.', 'Log in to like posts.'))) return;
@@ -396,6 +422,34 @@ export const boardActions = {
     loadBDetail();
   },
   'bcomment-login': function(){ requireLogin('bdetail', T('로그인하면 댓글을 쓸 수 있어요.', 'Log in to write a comment.')); },
+  bcreply: function(el){
+    var id = +el.dataset.id;
+    if (!S.bcReplyDraft[id]) S.bcReplyDraft[id] = '';
+    if (!S.bcReplyReq[id]) S.bcReplyReq[id] = newRequestId();
+    S.bcReplyTo = S.bcReplyTo === id ? null : id;
+    renderBDetail();
+    var field = document.getElementById('bcReplyBody-' + id);
+    if (field) field.focus();
+  },
+  bcreplycancel: function(){ S.bcReplyTo = null; renderBDetail(); },
+  bcreplysend: async function(el){
+    var p = curPost(), parentId = +el.dataset.id;
+    if (!p) return;
+    var field = document.getElementById('bcReplyBody-' + parentId);
+    var er = document.getElementById('bcReplyError-' + parentId);
+    if (!field || !er) return;
+    var text = field.value.trim();
+    if (!text) { er.textContent = T('답글 내용을 적어 주세요.', 'Please write a reply.', '请输入回复内容。'); er.classList.remove('hidden'); return; }
+    S.bcReplyDraft[parentId] = field.value;
+    if (!S.bcReplyReq[parentId]) S.bcReplyReq[parentId] = newRequestId();
+    el.disabled = true;
+    var r = await api('POST', '/api/board?action=comment', { requestId: S.bcReplyReq[parentId], postId: p.id, parentCommentId: parentId, body: text });
+    el.disabled = false;
+    if (!r.ok) { er.textContent = errorText(r.error); er.classList.remove('hidden'); return; }
+    delete S.bcReplyDraft[parentId]; delete S.bcReplyReq[parentId]; S.bcReplyTo = null;
+    toast(T('답글을 달았어요', 'Reply posted', '已发布回复'));
+    loadBDetail();
+  },
   bcsend: async function(el){
     var p = curPost(); if (!p) return;
     var text = $('#bcBody').value.trim();
@@ -457,5 +511,8 @@ export function initBoard(){
   $('#bWriteForm').addEventListener('input', function(){ saveDraft(); updateCounts(); });
   $('#bWriteForm').addEventListener('change', function(){ saveDraft(); });
   $('#bWriteForm').addEventListener('submit', submitWrite);
-  document.addEventListener('input', function(e){ if (e.target.id === 'bcBody' && S.bDetail) S.bcDraft[S.bDetail.id] = e.target.value; });
+  document.addEventListener('input', function(e){
+    if (e.target.id === 'bcBody' && S.bDetail) S.bcDraft[S.bDetail.id] = e.target.value;
+    if (e.target.matches('[data-reply-body]')) S.bcReplyDraft[+e.target.dataset.id] = e.target.value;
+  });
 }

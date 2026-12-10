@@ -267,6 +267,7 @@ CREATE INDEX IF NOT EXISTS board_posts_cat ON board_posts (category, id DESC);
 CREATE TABLE IF NOT EXISTS board_comments (
   id         bigserial PRIMARY KEY,
   post_id    bigint NOT NULL REFERENCES board_posts (id) ON DELETE CASCADE,
+  parent_comment_id bigint,
   author_id  bigint REFERENCES users (id) ON DELETE SET NULL,
   request_id uuid NOT NULL,
   body       text NOT NULL CHECK (char_length(body) BETWEEN 1 AND 1000),
@@ -274,9 +275,20 @@ CREATE TABLE IF NOT EXISTS board_comments (
   edited_at  timestamptz,
   hidden_at  timestamptz,
   hidden_by  text CHECK (hidden_by IN ('reports', 'staff')),
+  deleted_at timestamptz,
   UNIQUE (author_id, request_id)
 );
 CREATE INDEX IF NOT EXISTS board_comments_post ON board_comments (post_id, id);
+ALTER TABLE board_comments ADD COLUMN IF NOT EXISTS deleted_at timestamptz;
+ALTER TABLE board_comments ADD COLUMN IF NOT EXISTS parent_comment_id bigint;
+CREATE UNIQUE INDEX IF NOT EXISTS board_comments_post_id_unique ON board_comments (post_id, id);
+ALTER TABLE board_comments DROP CONSTRAINT IF EXISTS board_comments_parent_fk;
+ALTER TABLE board_comments ADD CONSTRAINT board_comments_parent_fk
+  FOREIGN KEY (post_id, parent_comment_id) REFERENCES board_comments (post_id, id) ON DELETE CASCADE;
+ALTER TABLE board_comments DROP CONSTRAINT IF EXISTS board_comments_parent_not_self;
+ALTER TABLE board_comments ADD CONSTRAINT board_comments_parent_not_self
+  CHECK (parent_comment_id IS NULL OR parent_comment_id <> id);
+CREATE INDEX IF NOT EXISTS board_comments_parent ON board_comments (post_id, parent_comment_id, id) WHERE parent_comment_id IS NOT NULL;
 
 -- 댓글 작성자 익명 번호 (글마다 유학생1, 유학생2 …). 그 글에 처음 댓글을 달 때 정해져 계속 간다:
 -- 댓글을 지우거나 탈퇴해도 다른 사람 번호가 밀리지 않는다. 탈퇴하면 user_id 만 NULL (번호는 남아 재사용되지 않음)

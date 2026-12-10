@@ -75,6 +75,11 @@ export function validateComment(body) {
   const pid = parseId(body.postId);
   if (!pid) errors.push('postId');
   else out.postId = pid;
+  if (body.parentCommentId !== undefined && body.parentCommentId !== null) {
+    const parentId = parseId(body.parentCommentId);
+    if (!parentId) errors.push('parentCommentId');
+    else out.parentCommentId = parentId;
+  }
   textField(body, 'body', BOARD_LIMITS.comment, out, errors);
   return errors.length ? bad(errors[0]) : { ok: true, value: out };
 }
@@ -230,15 +235,19 @@ export function commentView(c, user, post, numbers) {
   } else if (c.author_id == null) author = { kind: 'gone' };
   else if (post && c.author_id === post.author_id) author = { kind: 'op' };
   else author = { kind: 'student', no: numbers?.get(c.author_id) ?? null };
+  const deleted = !!c.deleted_at;
+  const moderator = isModerator(user);
   const v = {
     id: Number(c.id),
-    body: c.body,
+    parentId: c.parent_comment_id == null ? null : Number(c.parent_comment_id),
+    body: deleted && !moderator ? '' : c.body,
     createdAt: iso(c.created_at),
     edited: c.edited_at != null,
-    author,
-    mine: isAuthor(user, c),
+    author: deleted && !moderator ? { kind: 'gone' } : author,
+    mine: !deleted && isAuthor(user, c),
     hidden: !!c.hidden_at,
-    reportedByMe: !!c.reported_by_me,
+    deleted,
+    reportedByMe: !deleted && !!c.reported_by_me,
   };
   if (isModerator(user)) {
     v.reportCount = Number(c.report_count) || 0;

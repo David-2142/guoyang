@@ -1,5 +1,5 @@
 // specs/004-qna-community/contracts/community-api.md
-// One function for the five account endpoints: the Vercel Hobby plan allows at most 12 functions per deployment.
+// One function for the account and admin endpoints: the Vercel Hobby plan allows at most 12 functions per deployment.
 // vercel.json rewrites /api/auth-code, /api/auth-verify, /api/login, /api/logout and /api/me here with ?action=<name>,
 // so the public URLs (and scripts/dev.mjs routes) stay the same.
 import { handlers } from '../backend/lib/app.js';
@@ -11,6 +11,9 @@ const ACTIONS = {
   login: { methods: ['POST'], run: (r) => handlers.login(r) },
   logout: { methods: ['POST'], run: (r) => handlers.logout(r) },
   me: { methods: ['GET', 'DELETE'], run: (r) => handlers.me(r) },
+  // 관리자 (specs/007-admin): /api/admin?op=… (staff), /api/helper-apply (도우미 신청)
+  admin: { methods: ['GET', 'POST'], run: (r) => handlers.admin(r) },
+  'helper-apply': { methods: ['GET', 'POST', 'DELETE'], run: (r) => handlers.helperApply(r) },
 };
 
 function dispatch(request) {

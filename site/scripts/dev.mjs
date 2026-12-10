@@ -12,11 +12,13 @@ import { fileURLToPath } from 'node:url';
 import { createHandlers } from '../backend/lib/handlers.js';
 import { getSql } from '../backend/lib/db.js';
 import { loadDotEnv } from '../backend/lib/env.js';
+import { createAdminHandlers } from '../backend/lib/admin-handlers.js';
 import { createBoardHandlers } from '../backend/lib/board-handlers.js';
 import { createCommunityHandlers } from '../backend/lib/community-handlers.js';
 import { createPgStore } from '../backend/lib/community-store.js';
 import { createConsoleMailer, createGmailMailer, gmailConfigured } from '../backend/lib/mailer.js';
 import { emailHash } from '../backend/lib/auth.js';
+import { createBusHandlers } from '../backend/lib/bus.js';
 
 const fake = process.argv.includes('--fake');
 const memoryDb = process.argv.includes('--memory-db');
@@ -26,6 +28,7 @@ const port = Number(process.env.PORT || 3000);
 
 let handlers;
 let community;
+let admin; // 관리자 (specs/007): same store as Q&A
 let board; // 자유게시판 (specs/005): same store as Q&A
 const realMailer = () => (gmailConfigured(process.env)
   ? createGmailMailer({ user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD })
@@ -50,6 +53,7 @@ if (fake) {
   const store = createMemoryStore({ roleFor: (h) => roles.get(h) || 'student' });
   community = createCommunityHandlers({ getStore: () => store, getMailer: () => mailer, env, secureCookie: false });
   board = createBoardHandlers({ getStore: () => store });
+  admin = createAdminHandlers({ getStore: () => store, env });
 } else if (memoryDb) {
   const { createFakeSql, createMemoryStore } = await import('../backend/test/fakes.mjs');
   const db = createFakeSql();
@@ -58,6 +62,7 @@ if (fake) {
   const mailer = realMailer();
   community = createCommunityHandlers({ getStore: () => store, getMailer: () => mailer, env: process.env, secureCookie: false });
   board = createBoardHandlers({ getStore: () => store });
+  admin = createAdminHandlers({ getStore: () => store, env: process.env });
 } else {
   handlers = createHandlers({ getSql: () => getSql(process.env), fetch: (...a) => fetch(...a), env: process.env });
   const mailer = realMailer();
@@ -68,9 +73,14 @@ if (fake) {
     secureCookie: false,
   });
   board = createBoardHandlers({ getStore: () => { const sql = getSql(process.env); return sql ? createPgStore(sql) : null; } });
+  admin = createAdminHandlers({ getStore: () => { const sql = getSql(process.env); return sql ? createPgStore(sql) : null; }, env: process.env });
 }
 
+// 버스 도착 정보: --fake 에서는 BUS_API_KEY 가 없어 "준비 중" 응답, 그 밖에는 .env 의 키로 실제 API 호출
+const bus = createBusHandlers({ fetch: (...a) => fetch(...a), env: fake ? {} : process.env });
+
 const routes = {
+  'GET /api/bus': (r) => bus.busArrivals(r),
   'GET /api/items': () => handlers.items(),
   'GET /api/content': () => handlers.content(),
   'GET /api/health': () => handlers.health(),
@@ -95,6 +105,11 @@ const routes = {
   'PATCH /api/board': (r) => board.board(r),
   'PUT /api/board': (r) => board.board(r),
   'DELETE /api/board': (r) => board.board(r),
+  'GET /api/admin': (r) => admin.admin(r),
+  'POST /api/admin': (r) => admin.admin(r),
+  'GET /api/helper-apply': (r) => admin.helperApply(r),
+  'POST /api/helper-apply': (r) => admin.helperApply(r),
+  'DELETE /api/helper-apply': (r) => admin.helperApply(r),
 };
 const types = {
   '.html': 'text/html; charset=utf-8',

@@ -5,6 +5,7 @@ import { renderWord } from './drawer.js';
 import { applyStatic } from './i18n.js';
 import { renderAdmin } from './screens/admin.js';
 import { renderAuth } from './screens/auth.js';
+import { renderBus } from './screens/bus.js';
 import { renderCampus } from './screens/campus.js';
 import { renderQDetail, renderQList, renderNotifs } from './screens/community.js';
 import { renderBDetail, renderBList, renderBWrite } from './screens/board.js';
@@ -18,6 +19,6 @@ import { renderShow } from './screens/show.js';
 export function render(){
   applyStatic();
   renderAuth(); renderHome(); renderGList(); renderGuide(); renderShow(); renderContacts(); renderMyCard();
-  renderCampus(); renderMy(); renderWord();
+  renderCampus(); renderBus(); renderMy(); renderWord();
   renderQList(); renderQDetail(); renderBList(); renderBDetail(); renderBWrite(); renderNotifs(); renderAdmin(); renderPrice();
 }

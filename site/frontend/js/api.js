@@ -58,6 +58,8 @@ export function errorText(err){
     case 'request_reused': return T('이미 다른 글이나 답글에 사용한 요청이에요. 다시 시도해 주세요.', 'This request was already used for another comment or reply. Please try again.');
     case 'own_content': return T('내가 쓴 글은 신고할 수 없어요.', 'You cannot report your own writing.');
     case 'question_limit': return T('질문은 하루 10개까지 올릴 수 있어요. 내일 다시 올려 주세요.', 'You can post up to 10 questions a day. Please try again tomorrow.');
+    case 'already_helper': return T('이미 답변할 수 있는 계정이에요.', 'Your account can already answer questions.');
+    case 'no_pending_application': return T('대기 중인 신청이 없어요.', 'There is no pending application.');
     case 'too_large': return T('내용이 너무 길어요.', 'The text is too long.');
     case 'bad_request': return T('입력 내용을 확인해 주세요.', 'Please check what you entered.');
     case 'server_misconfigured': return T('로그인 기능이 아직 준비되지 않았어요. 관리자에게 알려 주세요.', 'Login is not set up yet. Please tell the administrator.');

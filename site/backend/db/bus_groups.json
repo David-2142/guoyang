@@ -1,0 +1,25 @@
+{
+ "reviewed_on": "2026-12-10",
+ "source": {
+  "title": "경기도_정류소 조회 (정류소 경유노선 목록)",
+  "title_en": "Gyeonggi Bus Stop API: Routes via Stop",
+  "url": "https://www.data.go.kr/data/15080666/openapi.do"
+ },
+ "note_ko": "각 노선의 종점(경유노선 목록의 routeDestName)으로만 묶었다. 중간 경유지는 근거가 없어 묶지 않는다. 노선 이름은 도착정보의 routeName 과 똑같이 적는다.",
+ "stops": {
+  "ars29307": [
+   { "id": "seoul_station", "name_ko": "서울역", "name_en": "Seoul Station", "name_zh": "首尔站", "routes": ["5000", "5005", "5005(거점)"] },
+   { "id": "sinnonhyeon", "name_ko": "신논현역(서울 강남)", "name_en": "Sinnonhyeon Stn. (Gangnam, Seoul)", "name_zh": "新论岘站（首尔江南）", "routes": ["5001A", "5001B", "5003A", "5003B"] },
+   { "id": "gangbyeon", "name_ko": "강변역", "name_en": "Gangbyeon Station", "name_zh": "江边站", "routes": ["5600", "5600(급행)"] },
+   { "id": "suwon_station", "name_ko": "수원역", "name_en": "Suwon Station", "name_zh": "水原站", "routes": ["10", "66", "66-4"] },
+   { "id": "incheon_airport", "name_ko": "인천공항", "name_en": "Incheon Airport", "name_zh": "仁川机场", "routes": ["8852"], "guide_id": "arrival.airport" },
+   { "id": "gimpo_airport", "name_ko": "김포공항", "name_en": "Gimpo Airport", "name_zh": "金浦机场", "routes": ["8165"] },
+   { "id": "giheung", "name_ko": "기흥역", "name_en": "Giheung Station", "name_zh": "器兴站", "routes": ["33", "33-2"] }
+  ],
+  "ars29306": [
+   { "id": "myongji", "name_ko": "명지대", "name_en": "Myongji Univ.", "name_zh": "明知大学", "routes": ["5600", "5600(급행하행)", "5600(예약)"] },
+   { "id": "everland", "name_ko": "에버랜드", "name_en": "Everland", "name_zh": "爱宝乐园", "routes": ["66", "66-4", "8839", "8862"] },
+   { "id": "yongin_terminal", "name_ko": "용인터미널", "name_en": "Yongin Bus Terminal", "name_zh": "龙仁客运站", "routes": ["690", "8342", "8343", "8165", "8852"] }
+  ]
+ }
+}

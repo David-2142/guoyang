@@ -1,9 +1,10 @@
-// My 탭: 내 상황(이 기기에만 저장) + 내 카드 + 내 질문·연락처·알림·설정 바로가기
+// My 탭: 내 상황(이 기기에만 저장) + 학생 도우미 신청 + 내 카드 + 내 질문·연락처·알림·설정 바로가기
 
 import { CARD_INFO } from '../cards.js';
 import { api, errorText } from '../api.js';
 import { $, esc, toast } from '../dom.js';
 import { T } from '../i18n.js';
+import { onEnter } from '../nav.js';
 import { render } from '../render.js';
 import { S } from '../state.js';
 import { roleLabel, setUser } from './auth.js';
@@ -16,6 +17,55 @@ const PROFILE_KEY = 'knu_helper_profile_v1';
 
 export function loadProfile(){ try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null') || {status: '', housing: ''}; } catch (e) { return {status: '', housing: ''}; } }
 function saveProfile(){ try { localStorage.setItem(PROFILE_KEY, JSON.stringify(S.profile)); } catch (e) {} }
+
+// ----- 학생 도우미 신청 (/api/helper-apply, specs/007) -----
+// HA.user: 이 상태를 불러온 로그인 (로그인이 바뀌면 다시 불러온다). draft: 쓰던 내용 (다시 그려도 남게)
+const HA = { user: null, loading: false, data: null, error: false, busy: false, draft: { languages: '', intro: '' } };
+
+async function loadHelperApp(){
+  if (!S.user) return;
+  HA.user = S.user; HA.loading = true; HA.error = false;
+  var r = await api('GET', '/api/helper-apply');
+  if (HA.user !== S.user) return; // 그 사이 로그아웃·재로그인
+  HA.loading = false;
+  if (r.ok) { HA.data = r.data; if (S.user.role !== r.data.role) { S.user = { role: r.data.role }; HA.user = S.user; render(); return; } }
+  else HA.error = true;
+  renderMy();
+}
+
+function helperCard(){
+  if (!S.loggedIn) return '';
+  if (HA.user !== S.user && !HA.loading) { HA.data = null; loadHelperApp(); }
+  if (S.user.role !== 'student') return '';
+  var head = '<h2 class="sec">' + T('학생 도우미 신청', 'Apply to be a student helper') + '</h2>';
+  if (HA.error) return '<section class="card">' + head + '<p class="muted" style="margin:0">' + T('신청 상태를 불러오지 못했어요.', 'Could not load your application.') + '</p></section>';
+  if (!HA.data) return '<section class="card">' + head + '<p class="muted" style="margin:0">' + T('불러오는 중…', 'Loading…') + '</p></section>';
+  var app = HA.data.application;
+  if (app && app.status === 'pending') {
+    return '<section class="card">' + head +
+      '<p style="margin:0">' + esc(T('신청을 검토하고 있어요. 신청일: ', 'Your application is under review. Applied: ')) + esc((app.createdAt || '').slice(0, 10)) + '</p>' +
+      '<p class="muted small" style="margin:0">' + esc(app.languages) + '</p>' +
+      '<button type="button" class="btn sm neutral" style="align-self:flex-start" data-act="hacancel"' + (HA.busy ? ' disabled' : '') + '>' + T('신청 취소', 'Cancel application') + '</button></section>';
+  }
+  return '<section class="card">' + head +
+    '<p class="muted" style="margin:0;line-height:1.6">' + T('학생 도우미는 유학생 질문에 답변하고 게시판 신고를 확인해요. 직원이 신청을 보고 승인해요.', 'Student helpers answer international students\' questions and check board reports. Staff review each application.') + '</p>' +
+    (app && app.status === 'rejected' ? '<p class="notice" style="margin:0">' + T('지난 신청이 승인되지 않았어요. 내용을 고쳐 다시 신청할 수 있어요.', 'Your last application was not approved. You can edit it and apply again.') + '</p>' : '') +
+    '<div class="haform">' +
+      '<label class="legend" for="haLang">' + T('사용 가능 언어', 'Languages you can use') + '</label>' +
+      '<input class="input" id="haLang" maxlength="100" autocomplete="off" placeholder="' + esc(T('예: 한국어, English, 中文', 'e.g. 한국어, English, 中文')) + '" value="' + esc(HA.draft.languages) + '">' +
+      '<label class="legend" for="haIntro">' + T('자기소개 (학과·학년, 도울 수 있는 것)', 'About you (major, year, how you can help)') + '</label>' +
+      '<textarea class="input" id="haIntro" rows="4" maxlength="500">' + esc(HA.draft.intro) + '</textarea>' +
+      '<button type="button" class="btn" data-act="haapply"' + (HA.busy ? ' disabled' : '') + '>' + T('신청하기', 'Apply') + '</button>' +
+    '</div></section>';
+}
+
+export function initMy(){
+  onEnter.my = function(){ if (S.user && !HA.loading) loadHelperApp(); };
+  document.addEventListener('input', function(e){
+    if (e.target.id === 'haLang') HA.draft.languages = e.target.value;
+    if (e.target.id === 'haIntro') HA.draft.intro = e.target.value;
+  });
+}
 
 export function renderMy(){
   function seg(field){
@@ -30,6 +80,7 @@ export function renderMy(){
       '<button type="button" class="btn sm ' + (S.loggedIn ? 'neutral' : '') + '" data-act="authlink">' + (S.loggedIn ? T('로그아웃', 'Log out') : T('로그인', 'Log in')) + '</button></div>' +
       (S.loggedIn ? '<button type="button" class="textlink" style="align-self:flex-start;color:var(--muted)" data-act="withdraw">' + esc(T('탈퇴하기', 'Delete my account')) + '</button>' : '') +
     '</section>' +
+    helperCard() +
     '<section class="card"><h2 class="sec">' + T('내 상황', 'My situation') + '</h2>' +
       '<span class="legend">' + T('신분', 'Student type') + '</span>' + seg('status') +
       '<span class="legend">' + T('사는 곳', 'Housing') + '</span>' + seg('housing') +
@@ -45,6 +96,28 @@ export function renderMy(){
 }
 
 export const myActions = {
+  haapply: async function(){
+    var body = { languages: HA.draft.languages.trim(), intro: HA.draft.intro.trim() };
+    if (!body.languages || !body.intro) { toast(T('사용 가능 언어와 자기소개를 써 주세요.', 'Please fill in your languages and a short introduction.')); return; }
+    HA.busy = true; renderMy();
+    var r = await api('POST', '/api/helper-apply', body);
+    HA.busy = false;
+    if (!r.ok) { toast(errorText(r.error)); renderMy(); return; }
+    HA.data = { role: S.user.role, application: r.data.application };
+    HA.draft = { languages: '', intro: '' };
+    toast(T('신청했어요. 직원이 확인하면 역할이 바뀌어요.', 'Applied. Your role changes once staff approve it.'));
+    renderMy();
+  },
+  hacancel: async function(){
+    if (!window.confirm(T('도우미 신청을 취소할까요?', 'Cancel your helper application?'))) return;
+    HA.busy = true; renderMy();
+    var r = await api('DELETE', '/api/helper-apply');
+    HA.busy = false;
+    if (!r.ok) { toast(errorText(r.error)); loadHelperApp(); return; }
+    HA.data = { role: S.user.role, application: r.data.application };
+    toast(T('신청을 취소했어요', 'Application cancelled'));
+    renderMy();
+  },
   profile: function(el){
     var f = el.dataset.field, v = el.dataset.v;
     S.profile[f] = S.profile[f] === v ? '' : v;

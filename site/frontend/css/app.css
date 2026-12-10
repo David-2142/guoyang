@@ -43,6 +43,28 @@ button{cursor:pointer}
 .small{font-size:12px}
 h2.sec{margin:0;font-size:16px;font-weight:700}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+/* 강남대역 버스 (specs/006): 캠퍼스 요약 카드 + 전용 화면 */
+.bus-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bus-mini{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.bus-mini li{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bus-mini b{font-size:16px;min-width:3.5em}
+.bus-mini-to{flex:1;min-width:8em;color:var(--soft)}
+.bus-mini-t{font-weight:700;color:var(--accent)}
+#busBody{gap:12px}
+#busBody .seg{align-self:flex-start;flex-wrap:wrap;border-radius:16px}
+#busBody .seg button{min-height:44px}
+.bus-body{display:flex;flex-direction:column;gap:12px}
+.bus-sec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.bus-sec-title{margin:0;font-size:15px;font-weight:700}
+.bus-sec-title span{font-weight:500;color:var(--muted)}
+.bus-sec > .btn{align-self:flex-start}
+.bus-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;border:none;background:none;padding:0;font-size:15px;font-weight:700;color:var(--text);text-align:left}
+.bus-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.bus-row{display:flex;align-items:flex-start;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+.bus-row:first-child{border-top:none;padding-top:0}
+.bus-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bus-route b{font-size:16px}
+.bus-fav{flex-shrink:0;min-width:48px;min-height:48px;font-size:22px;color:var(--accent)}
 /* 가이드 준비물(체크 표시)·순서(번호 원) */
 .prep,.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.65}
 .prep li,.steps li{position:relative;padding-left:34px}
@@ -148,7 +170,7 @@ dl.info dt{color:var(--muted)} dl.info dd{margin:0}
 .admin-nav button{display:flex;align-items:center;min-height:44px;padding:0 12px;border:none;border-radius:10px;background:none;font-size:15px;text-align:left}
 .admin-nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
 .admin-main{flex:999 1 560px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:20px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 .stat{display:flex;flex-direction:column;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
 .stat span{font-size:13px;color:var(--muted)} .stat b{font-size:26px}
 .tablewrap{overflow-x:auto}
@@ -262,3 +284,18 @@ dl.showlist dd{margin:0;font-size:24px;font-weight:700;line-height:1.4;word-brea
 .bcomment.is-deleted{border-style:dashed}
 .breply-form{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px dashed var(--line-strong);border-radius:12px}
 @media(max-width:480px){.bcomment-replies{margin-left:10px;padding-left:8px}}
+/* ===== 관리자 화면 (specs/007-admin) ===== */
+.admin-nav button{justify-content:space-between;gap:8px}
+.admin-error{margin:0;padding:12px 16px;border-radius:10px;background:var(--danger-bg);color:var(--danger-fg);font-weight:700}
+.admin-sechead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.admin-list{display:flex;flex-direction:column;gap:8px}
+.aitem{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.aitem-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.aitem-btns{display:flex;flex-wrap:wrap;gap:6px}
+.aitem-text{margin:0;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-roleform{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.admin-roleform label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}
+.admin-roleform input,.admin-roleform select{min-height:40px;padding:0 10px;border:1px solid var(--line-strong);border-radius:8px;font-size:14px;background:var(--surface)}
+.admin-roleform input{min-width:240px}
+/* My 화면: 학생 도우미 신청 */
+.haform{display:flex;flex-direction:column;gap:8px}

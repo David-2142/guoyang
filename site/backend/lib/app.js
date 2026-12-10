@@ -2,7 +2,9 @@
 
 import { getSql } from './db.js';
 import { createHandlers } from './handlers.js';
+import { createAdminHandlers } from './admin-handlers.js';
 import { createBoardHandlers } from './board-handlers.js';
+import { createBusHandlers } from './bus.js';
 import { createCommunityHandlers } from './community-handlers.js';
 import { createPgStore } from './community-store.js';
 import { createGmailMailer, gmailConfigured } from './mailer.js';
@@ -47,4 +49,23 @@ const board = createBoardHandlers({
   },
 });
 
-export const handlers = { ...base, ...community, ...board };
+// 강남대역 버스 도착 정보 (경기도 API, BUS_API_KEY)
+const bus = createBusHandlers({
+  fetch: (...args) => fetch(...args),
+  get env() {
+    return process.env;
+  },
+});
+
+// 관리자 (specs/007): 도우미 신청·역할·신고 목록, 직원(staff)만
+const admin = createAdminHandlers({
+  getStore: () => {
+    const sql = getSql(process.env);
+    return sql ? createPgStore(sql) : null;
+  },
+  get env() {
+    return process.env;
+  },
+});
+
+export const handlers = { ...base, ...community, ...board, ...bus, ...admin };

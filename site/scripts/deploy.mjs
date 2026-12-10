@@ -14,6 +14,7 @@ import { ENV_PATH, loadDotEnv, missingEnv } from '../backend/lib/env.js';
 const SITE = fileURLToPath(new URL('..', import.meta.url));
 const PROJECT = process.env.VERCEL_PROJECT || 'student-helper-price';
 const SERVER_VARS = ['OPENAI_API_KEY', 'DATABASE_URL', 'ACCESS_CODES', 'GMAIL_USER', 'GMAIL_APP_PASSWORD', 'AUTH_SECRET'];
+const OPTIONAL_VARS = ['BUS_API_KEY'];
 
 if (!loadDotEnv()) {
   console.error(`No ${ENV_PATH}. Copy .env.example to .env and fill in the values.`);
@@ -53,6 +54,12 @@ if (!existsSync(new URL('../.vercel/project.json', import.meta.url))) {
 // --force overwrites an existing value (newer Vercel CLIs refuse `env rm` without a typed confirmation).
 for (const name of SERVER_VARS) {
   vercel(['env', 'add', name, '--environment', 'production', '--force', '--yes'], { input: process.env[name].trim() });
+}
+// Optional: bus arrival info works only when this is set.
+for (const name of OPTIONAL_VARS) {
+  if (process.env[name]?.trim()) {
+    vercel(['env', 'add', name, '--environment', 'production', '--force', '--yes'], { input: process.env[name].trim() });
+  }
 }
 
 vercel(['deploy', '--prod', '--yes']);

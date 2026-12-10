@@ -336,6 +336,22 @@ CREATE TABLE IF NOT EXISTS board_reports (
 CREATE UNIQUE INDEX IF NOT EXISTS board_reports_post_once ON board_reports (post_id, user_id) WHERE comment_id IS NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS board_reports_comment_once ON board_reports (comment_id, user_id) WHERE comment_id IS NOT NULL;
 
+-- ===== 관리자: 학생 도우미 신청 (specs/007-admin) =====
+-- 학생이 My 화면에서 신청하고, 직원(staff)이 관리자 화면에서 승인(→ users.role = helper) 또는 거절한다.
+-- 이메일은 여기에도 저장하지 않는다. 한 사람은 대기 중 신청을 하나만 가질 수 있다. 신청 취소 = 대기 행 삭제
+CREATE TABLE IF NOT EXISTS helper_applications (
+  id         bigserial PRIMARY KEY,
+  user_id    bigint NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  languages  text NOT NULL CHECK (char_length(languages) BETWEEN 1 AND 100),
+  intro      text NOT NULL CHECK (char_length(intro) BETWEEN 1 AND 500),
+  status     text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  decided_at timestamptz,
+  decided_by bigint REFERENCES users (id) ON DELETE SET NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS helper_applications_one_pending ON helper_applications (user_id) WHERE status = 'pending';
+CREATE INDEX IF NOT EXISTS helper_applications_status ON helper_applications (status, id DESC);
+
 -- 문서 단위 값 (schema_version, researched_on, publication_rules_ko, review_submission_schema 등)
 CREATE TABLE IF NOT EXISTS app_meta (
   key   text PRIMARY KEY,

@@ -10,7 +10,9 @@
     { "source": "/api/auth-verify", "destination": "/api/account?action=auth-verify" },
     { "source": "/api/login", "destination": "/api/account?action=login" },
     { "source": "/api/logout", "destination": "/api/account?action=logout" },
-    { "source": "/api/me", "destination": "/api/account?action=me" }
+    { "source": "/api/me", "destination": "/api/account?action=me" },
+    { "source": "/api/admin", "destination": "/api/account?action=admin" },
+    { "source": "/api/helper-apply", "destination": "/api/account?action=helper-apply" }
   ],
   "headers": [
     {

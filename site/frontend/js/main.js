@@ -16,20 +16,21 @@ import { $, toast } from './dom.js';
 import { T, applyStatic, closeLangMenu, langActions } from './i18n.js';
 import { go, navActions } from './nav.js';
 import { updatePhrasePreview } from './phrase.js';
-import { adminActions } from './screens/admin.js';
+import { adminActions, initAdmin } from './screens/admin.js';
 import { authActions, initAuth, loadMe } from './screens/auth.js';
+import { busActions, initBus, onBusQuery } from './screens/bus.js';
 import { M, mapActions, searchPlaces } from './screens/campus-map.js';
 import { boardActions, initBoard } from './screens/board.js';
 import { communityActions, initCommunity } from './screens/community.js';
 import { guideActions, onFillInput } from './screens/guides.js';
 import { homeActions, renderHome } from './screens/home.js';
-import { myActions, loadProfile } from './screens/my.js';
+import { initMy, myActions, loadProfile } from './screens/my.js';
 import { PL, plLookup, plRenderSearchList, priceActions } from './screens/pricecheck.js';
 import { S } from './state.js';
 
 const actions = Object.assign({},
   navActions, langActions, drawerActions, homeActions, guideActions, cardActions,
-  mapActions, communityActions, boardActions, authActions, myActions, adminActions, priceActions,
+  mapActions, busActions, communityActions, boardActions, authActions, myActions, adminActions, priceActions,
   { mock: function(el, e){ if (e) e.preventDefault(); toast(T(el.dataset.msg, el.dataset.enMsg || el.dataset.msg)); } }
 );
 
@@ -80,6 +81,7 @@ function bindEvents(){
     var t = e.target;
     if (t.id === 'placeQ') { M.query = t.value; return; }
     if (t.id === 'plQ') { PL.query = t.value; plRenderSearchList(); return; }
+    if (t.id === 'busQ') { onBusQuery(t.value); return; }
     if (t.dataset.fill) { onFillInput(t.dataset.fill, t.value); updatePhrasePreview(); }
     else if (t.dataset.card) onCardInput(t.dataset.card, t.value);
   });
@@ -99,9 +101,15 @@ async function start(){
   await loadMe();  // 로그인 쿠키가 있으면 역할을 불러온다 (실패해도 로그아웃 상태로 계속)
   initCommunity();
   initBoard();
+  initBus();
   initAuth();
+  initAdmin();
+  initMy();
   bindEvents();
   go('home');
+  // 바로 열기 링크 (데모·공유용): ?screen=bus → 캠퍼스 탭 위에 버스 화면 (뒤로 가면 캠퍼스)
+  var to = new URLSearchParams(location.search).get('screen');
+  if (to === 'bus') { go('campus'); go('bus'); }
 }
 
 start();

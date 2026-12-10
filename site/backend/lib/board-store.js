@@ -8,13 +8,16 @@ const one = (rows) => rows[0] ?? null;
 
 // $U = viewer user id (or null). Counts: comments the public sees, likes, reports.
 const postCols = (u) => `p.id, p.author_id, p.title, p.body, p.category, p.created_at, p.edited_at, p.hidden_at, p.hidden_by,
-  (SELECT count(*)::int FROM board_comments c WHERE c.post_id = p.id AND c.hidden_at IS NULL) AS comment_count,
+  (SELECT count(*)::int FROM board_comments c
+    LEFT JOIN board_comments parent ON parent.id = c.parent_comment_id
+    WHERE c.post_id = p.id AND c.hidden_at IS NULL AND c.deleted_at IS NULL
+      AND (c.parent_comment_id IS NULL OR parent.hidden_at IS NULL)) AS comment_count,
   (SELECT count(*)::int FROM board_likes l WHERE l.post_id = p.id) AS like_count,
   EXISTS (SELECT 1 FROM board_likes l WHERE l.post_id = p.id AND l.user_id = ${u}) AS liked_by_me,
   (SELECT count(*)::int FROM board_reports r WHERE r.post_id = p.id AND r.comment_id IS NULL) AS report_count,
   EXISTS (SELECT 1 FROM board_reports r WHERE r.post_id = p.id AND r.comment_id IS NULL AND r.user_id = ${u}) AS reported_by_me`;
 
-const commentCols = (u) => `c.id, c.post_id, c.author_id, c.author_no, c.body, c.created_at, c.edited_at, c.hidden_at, c.hidden_by,
+const commentCols = (u) => `c.id, c.post_id, c.parent_comment_id, c.author_id, c.author_no, c.body, c.created_at, c.edited_at, c.hidden_at, c.hidden_by, c.deleted_at,
   (SELECT count(*)::int FROM board_reports r WHERE r.comment_id = c.id) AS report_count,
   EXISTS (SELECT 1 FROM board_reports r WHERE r.comment_id = c.id AND r.user_id = ${u}) AS reported_by_me`;
 
@@ -115,15 +118,15 @@ export function boardPgMethods(sql) {
       throw new Error('could not assign a board alias');
     },
     /** Returns { row, created }. The same (author, requestId) returns the first comment again (maybe on another post). */
-    async insertBoardComment({ postId, authorId, requestId, body, now }) {
+    async insertBoardComment({ postId, parentCommentId = null, authorId, requestId, body, now }) {
       const ex = await this.findBoardCommentByRequest(authorId, requestId);
       if (ex) return { row: ex, created: false };
       const authorNo = await this.boardAuthorNo(postId, authorId);
       const ins = await query(
-        `INSERT INTO board_comments (post_id, author_id, author_no, request_id, body, created_at)
-         VALUES ($1, $2, $3, $4, $5, $6::timestamptz)
+        `INSERT INTO board_comments (post_id, parent_comment_id, author_id, author_no, request_id, body, created_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7::timestamptz)
          ON CONFLICT (author_id, request_id) DO NOTHING RETURNING id`,
-        [postId, authorId, authorNo, requestId, body, iso(now)]);
+        [postId, parentCommentId, authorId, authorNo, requestId, body, iso(now)]);
       if (ins.length) return { row: await this.getBoardComment(ins[0].id, authorId), created: true };
       return { row: await this.findBoardCommentByRequest(authorId, requestId), created: false };
     },
@@ -141,7 +144,12 @@ export function boardPgMethods(sql) {
       return this.getBoardComment(id, userId);
     },
     async deleteBoardComment(id) {
-      await query('DELETE FROM board_comments WHERE id = $1', [id]);
+      const replies = await query('SELECT 1 FROM board_comments WHERE parent_comment_id = $1 LIMIT 1', [id]);
+      if (replies.length) {
+        await query('UPDATE board_comments SET deleted_at = COALESCE(deleted_at, now()) WHERE id = $1', [id]);
+      } else {
+        await query('DELETE FROM board_comments WHERE id = $1', [id]);
+      }
     },
 
     // ----- likes and reports -----

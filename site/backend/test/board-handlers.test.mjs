@@ -225,6 +225,69 @@ test('comments: any logged-in user, anonymous numbering, edit/delete own, commen
   assert.equal(ctx.store.db.boardComments.length, 0);
 });
 
+test('replies are one level, idempotent, anonymous, and retain safe context', async () => {
+  const ctx = setup();
+  const op = await login(ctx, 'op@kangnam.ac.kr');
+  const replier = await login(ctx, 'reply@kangnam.ac.kr');
+  const other = await login(ctx, 'other@kangnam.ac.kr');
+  const quotaUser = await login(ctx, 'quota@kangnam.ac.kr');
+  const staff = await login(ctx, 'staff@kangnam.ac.kr', 'staff');
+  const p = await writePost(ctx, op);
+  const p2 = await writePost(ctx, op, { title: '다른 글' });
+  const send = (user, postId, body, parentCommentId, requestId = randomUUID()) => call(ctx.board, 'POST', '/api/board?action=comment', { cookie: user.cookie, body: { requestId, postId, body, ...(parentCommentId == null ? {} : { parentCommentId }) } });
+  const root = (await send(op, p.id, '첫 댓글')).body.comment;
+  const root2 = (await send(op, p.id, '두 번째 댓글')).body.comment;
+  const rid = randomUUID();
+  const reply = await send(replier, p.id, '첫 댓글에 답글', root.id, rid);
+  assert.equal(reply.status, 201, reply.text);
+  assert.equal(reply.body.comment.parentId, root.id);
+  assert.deepEqual(reply.body.comment.author, { kind: 'student', no: 1 });
+  const retry = await send(replier, p.id, '첫 댓글에 답글', root.id, rid);
+  assert.equal(retry.status, 200, 'retry returns the same reply without using quota twice');
+  assert.equal(retry.body.comment.id, reply.body.comment.id);
+  const reused = await send(replier, p.id, '잘못 연결된 재시도', root2.id, rid);
+  assert.equal(reused.status, 409);
+  assert.equal(reused.body.error.code, 'request_reused');
+  assert.ok(!reused.text.includes('첫 댓글에 답글'));
+  assert.equal((await send(replier, p.id, '답글에 답글', reply.body.comment.id)).status, 400, 'only one reply level');
+  assert.equal((await send(replier, p2.id, '다른 글의 댓글에 답글', root.id)).status, 404, 'cross-post parent refused');
+  assert.equal((await send(replier, p.id, '없는 댓글에 답글', 99999)).status, 404);
+  const d = await call(ctx.board, 'GET', '/api/board?id=' + p.id);
+  assert.deepEqual(d.body.comments.map((c) => [c.id, c.parentId]), [[root.id, null], [root2.id, null], [reply.body.comment.id, root.id]]);
+  assert.equal(d.body.post.commentCount, 3);
+  assert.ok(!d.text.includes('reply@kangnam') && !d.text.includes('author_id'));
+  for (let i = 0; i < 50; i++) assert.equal((await send(quotaUser, p2.id, '추가 댓글 ' + i)).status, 201);
+  const over = await send(quotaUser, p.id, '한도 초과 답글', root2.id);
+  assert.equal(over.status, 429, 'replies share the daily comment limit');
+  assert.equal(over.body.error.code, 'board_comment_limit');
+
+  // A hidden parent hides its whole thread from the public, but moderators retain context.
+  const reply2 = await send(other, p.id, '숨길 댓글의 답글', root2.id);
+  assert.equal(reply2.status, 201);
+  await call(ctx.board, 'POST', '/api/board?action=report', { cookie: other.cookie, body: { commentId: root.id, reason: 'other' } });
+  assert.equal((await call(ctx.board, 'PATCH', '/api/board?action=comment&id=' + root2.id, { cookie: staff.cookie, body: { hidden: true } })).status, 200);
+  assert.equal((await send(replier, p.id, '숨겨진 곳에 답글', root2.id)).body.error.code, 'comment_not_found');
+  const publicView = await call(ctx.board, 'GET', '/api/board?id=' + p.id);
+  assert.ok(!publicView.body.comments.some((c) => c.id === root2.id || c.id === reply2.body.comment.id));
+  assert.ok(publicView.body.comments.some((c) => c.id === root.id));
+  const modView = await call(ctx.board, 'GET', '/api/board?id=' + p.id, { cookie: staff.cookie });
+  assert.ok(modView.body.comments.some((c) => c.id === root2.id && c.hidden));
+  assert.ok(modView.body.comments.some((c) => c.id === reply2.body.comment.id));
+
+  // Deleting a parent with replies leaves a tombstone and preserves reports/replies.
+  assert.equal((await call(ctx.board, 'DELETE', '/api/board?action=comment&id=' + root.id, { cookie: op.cookie })).status, 200);
+  assert.equal(ctx.store.db.boardComments.find((c) => c.id === root.id).deleted_at instanceof Date, true);
+  assert.ok(ctx.store.db.boardReports.some((r) => r.comment_id === root.id));
+  const afterDelete = await call(ctx.board, 'GET', '/api/board?id=' + p.id);
+  const tombstone = afterDelete.body.comments.find((c) => c.id === root.id);
+  assert.equal(tombstone.deleted, true);
+  assert.equal(tombstone.body, '');
+  assert.deepEqual(tombstone.author, { kind: 'gone' });
+  assert.ok(afterDelete.body.comments.some((c) => c.id === reply.body.comment.id), 'reply survives parent deletion');
+  assert.equal(afterDelete.body.post.commentCount, 1, 'deleted parent is not counted');
+  assert.equal((await call(ctx.board, 'PATCH', '/api/board?action=comment&id=' + root.id, { cookie: op.cookie, body: { body: 'resurrect' } })).status, 404);
+});
+
 test('comment labels stay the same after a comment is deleted or its author withdraws', async () => {
   const ctx = setup();
   const op = await login(ctx, 'op@kangnam.ac.kr');

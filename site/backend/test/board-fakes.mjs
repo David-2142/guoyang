@@ -18,7 +18,12 @@ export function boardMemoryMethods(db, nextId) {
   const postReports = (pid) => db.boardReports.filter((r) => r.post_id === pid && r.comment_id == null);
   const pRow = (p, userId) => (p ? {
     ...p,
-    comment_count: db.boardComments.filter((c) => c.post_id === p.id && !c.hidden_at).length,
+    comment_count: db.boardComments.filter((c) => {
+      if (c.post_id !== p.id || c.hidden_at || c.deleted_at) return false;
+      if (c.parent_comment_id == null) return true;
+      const parent = db.boardComments.find((x) => x.id === c.parent_comment_id);
+      return !!parent && !parent.hidden_at;
+    }).length,
     like_count: db.boardLikes.filter((l) => l.post_id === p.id).length,
     liked_by_me: userId != null && db.boardLikes.some((l) => l.post_id === p.id && l.user_id === userId),
     report_count: postReports(p.id).length,
@@ -101,12 +106,13 @@ export function boardMemoryMethods(db, nextId) {
       db.boardAliases.push({ post_id: postId, user_id: userId, alias_no });
       return alias_no;
     },
-    async insertBoardComment({ postId, authorId, requestId, body, now }) {
+    async insertBoardComment({ postId, parentCommentId = null, authorId, requestId, body, now }) {
       const ex = db.boardComments.find((c) => c.author_id === authorId && c.request_id === requestId);
       if (ex) return { row: cRow(ex, authorId), created: false };
       if (!db.boardPosts.some((p) => p.id === postId)) throw new Error('foreign key: post');
+      if (parentCommentId != null && !db.boardComments.some((c) => c.id === parentCommentId && c.post_id === postId)) throw new Error('foreign key: parent comment');
       const author_no = await this.boardAuthorNo(postId, authorId);
-      const c = { id: nextId(), post_id: postId, author_id: authorId, author_no, request_id: requestId, body, created_at: new Date(now), edited_at: null, hidden_at: null, hidden_by: null };
+      const c = { id: nextId(), post_id: postId, parent_comment_id: parentCommentId, author_id: authorId, author_no, request_id: requestId, body, created_at: new Date(now), edited_at: null, hidden_at: null, hidden_by: null };
       db.boardComments.push(c);
       return { row: cRow(c, authorId), created: true };
     },
@@ -125,7 +131,12 @@ export function boardMemoryMethods(db, nextId) {
       }
       return cRow(c, userId);
     },
-    async deleteBoardComment(cid) { removeComments(new Set([cid])); },
+    async deleteBoardComment(cid) {
+      const parent = db.boardComments.find((c) => c.id === cid);
+      const hasReplies = db.boardComments.some((c) => c.parent_comment_id === cid);
+      if (hasReplies) parent.deleted_at = parent.deleted_at || new Date();
+      else removeComments(new Set([cid]));
+    },
 
     async setBoardLike(postId, userId, on) {
       const has = db.boardLikes.some((l) => l.post_id === postId && l.user_id === userId);

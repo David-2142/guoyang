@@ -47,7 +47,10 @@ test('validatePostPatch: author edit or moderator hide, never both or empty', ()
 
 test('validateComment / validateCommentPatch / validateReport', () => {
   const c = validateComment({ requestId: randomUUID(), postId: '12', body: ' 저도요 ' });
-  assert.deepEqual({ postId: c.value.postId, body: c.value.body }, { postId: 12, body: '저도요' });
+  assert.deepEqual({ postId: c.value.postId, parentCommentId: c.value.parentCommentId, body: c.value.body }, { postId: 12, parentCommentId: undefined, body: '저도요' });
+  const reply = validateComment({ requestId: randomUUID(), postId: '12', parentCommentId: '7', body: ' 저도요 ' });
+  assert.deepEqual({ postId: reply.value.postId, parentCommentId: reply.value.parentCommentId }, { postId: 12, parentCommentId: 7 });
+  assert.equal(validateComment({ requestId: randomUUID(), postId: 12, parentCommentId: '0', body: 'x' }).field, 'parentCommentId');
   assert.equal(validateComment({ requestId: randomUUID(), postId: 0, body: 'x' }).field, 'postId');
   assert.equal(validateComment({ requestId: randomUUID(), postId: 1, body: 'a'.repeat(1001) }).field, 'body');
   assert.deepEqual(validateCommentPatch({ body: 'y' }).value, { kind: 'edit', body: 'y' });

@@ -256,3 +256,9 @@ dl.showlist dd{margin:0;font-size:24px;font-weight:700;line-height:1.4;word-brea
 .bcomment{gap:8px;padding:12px 14px}
 .bcomment.is-hidden,.qbody .notice+h2{opacity:.85}
 .bcomment .qtools .btn{min-height:40px}
+.bcomment-thread{display:flex;flex-direction:column;gap:8px}
+.bcomment-replies{display:flex;flex-direction:column;gap:8px;margin-left:20px;padding-left:12px;border-left:2px solid var(--line)}
+.bcomment-reply{background:var(--surface-soft,#f8fafc)}
+.bcomment.is-deleted{border-style:dashed}
+.breply-form{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px dashed var(--line-strong);border-radius:12px}
+@media(max-width:480px){.bcomment-replies{margin-left:10px;padding-left:8px}}

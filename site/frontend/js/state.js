@@ -25,6 +25,7 @@ export const S = {
   bList:{ items:[], next:null, loading:false, error:null },
   currentB:null, bDetail:null, bEditing:null, bEditComment:null, bReport:null,
   bcDraft:{}, bcReq:{},        // 글별 쓰던 댓글과 그 requestId
+  bcReplyTo:null, bcReplyDraft:{}, bcReplyReq:{}, // 댓글별 답글 작성 상태
   helper:'pending',            // 관리자 화면 도우미 신청 목업
   notifs: MOCK_NOTIFS
 };

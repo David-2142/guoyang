@@ -32,7 +32,7 @@ const commentNotFound = () => fail(404, 'comment_not_found', 'This comment is no
 const badRequest = (field) => fail(400, 'bad_request', 'Some input is not valid.', field ? { field } : {});
 const blockedOrigin = () => fail(403, 'bad_origin', 'Request from another site.');
 const underReview = () => fail(409, 'board_under_review', 'Hidden writing cannot be deleted until a moderator has reviewed it.');
-const requestReused = () => fail(409, 'request_reused', 'This request id was already used for another post.');
+const requestReused = () => fail(409, 'request_reused', 'This request id was already used for another comment.');
 
 export function createBoardHandlers({ getStore, now = () => new Date() }) {
   async function currentUser(store, request) {
@@ -54,9 +54,20 @@ export function createBoardHandlers({ getStore, now = () => new Date() }) {
     if (!canSee(user, p)) return notFound();
     const all = await store.listBoardComments(p.id, user?.id ?? null);
     const numbers = authorNumbers(p, all);
+    const byId = new Map(all.map((c) => [Number(c.id), c]));
+    const visibleIds = new Set(all.filter((c) => canSee(user, c)).map((c) => Number(c.id)));
+    const visible = all.filter((c) => {
+      if (!visibleIds.has(Number(c.id))) return false;
+      if (c.parent_comment_id != null) {
+        const parent = byId.get(Number(c.parent_comment_id));
+        return !!parent && visibleIds.has(Number(parent.id));
+      }
+      if (c.deleted_at) return all.some((reply) => Number(reply.parent_comment_id) === Number(c.id) && visibleIds.has(Number(reply.id)));
+      return true;
+    });
     return json(200, {
       post: postView(p, user, { withBody: true }),
-      comments: all.filter((c) => canSee(user, c)).map((c) => commentView(c, user, p, numbers)),
+      comments: visible.map((c) => commentView(c, user, p, numbers)),
       can: { comment: !!user, manage: canManage(user, p), moderate: canModerate(user), report: canReport(user, p) },
     });
   }
@@ -132,20 +143,25 @@ export function createBoardHandlers({ getStore, now = () => new Date() }) {
       if (!v.ok) return badRequest(v.field);
       const post = await store.getBoardPost(v.value.postId, user.id);
       if (!canSee(user, post)) return notFound();
-      // A retry (same requestId) returns the saved comment before the daily limit is checked;
-      // the same requestId on another post is refused, never answered with the other post's comment.
+      const parentCommentId = v.value.parentCommentId ?? null;
+      if (parentCommentId != null) {
+        const parent = await store.getBoardComment(parentCommentId, user.id);
+        if (!canSee(user, parent) || Number(parent.post_id) !== Number(post.id) || parent.hidden_at || parent.deleted_at) return commentNotFound();
+        if (parent.parent_comment_id != null) return badRequest('parentCommentId');
+      }
+      // A retry is idempotent only for the same post and parent thread, and is checked before quota.
       const again = await store.findBoardCommentByRequest(user.id, v.value.requestId, user.id);
       if (again) {
-        if (Number(again.post_id) !== Number(post.id)) return requestReused();
+        if (Number(again.post_id) !== Number(post.id) || Number(again.parent_comment_id ?? 0) !== Number(parentCommentId ?? 0)) return requestReused();
         const numbers = authorNumbers(post, await store.listBoardComments(post.id, user.id));
         return json(200, { comment: commentView(again, user, post, numbers) });
       }
       const t = now();
       const limited = await useQuota(store, user, 'board_comment', LIMITS.boardComment.user, 'board_comment_limit', t);
       if (limited) return limited;
-      const { row, created } = await store.insertBoardComment({ ...v.value, authorId: user.id, now: t });
+      const { row, created } = await store.insertBoardComment({ ...v.value, parentCommentId, authorId: user.id, now: t });
       if (!created) await refund(store, user, 'board_comment', t);
-      if (!created && (!row || Number(row.post_id) !== Number(post.id))) return requestReused();
+      if (!created && (!row || Number(row.post_id) !== Number(post.id) || Number(row.parent_comment_id ?? 0) !== Number(parentCommentId ?? 0))) return requestReused();
       const numbers = authorNumbers(post, await store.listBoardComments(post.id, user.id));
       return json(created ? 201 : 200, { comment: commentView(row, user, post, numbers) });
     }
@@ -153,7 +169,7 @@ export function createBoardHandlers({ getStore, now = () => new Date() }) {
     const id = parseId(p.get('id'));
     const c = id ? await store.getBoardComment(id, user.id) : null;
     const post = c ? await store.getBoardPost(c.post_id, user.id) : null;
-    if (!canSee(user, c) || !canSee(user, post)) return commentNotFound();
+    if (!canSee(user, c) || !canSee(user, post) || c.deleted_at) return commentNotFound();
 
     if (request.method === 'PATCH') {
       const v = validateCommentPatch(await readJson(request, MAX_BODY));
@@ -197,7 +213,7 @@ export function createBoardHandlers({ getStore, now = () => new Date() }) {
     if (v.value.commentId) {
       target = await store.getBoardComment(v.value.commentId, user.id);
       const post = target ? await store.getBoardPost(target.post_id, user.id) : null;
-      if (!canSee(user, target) || !canSee(user, post)) return commentNotFound();
+      if (!canSee(user, target) || !canSee(user, post) || target.deleted_at) return commentNotFound();
       postId = post.id;
     } else {
       target = await store.getBoardPost(v.value.postId, user.id);

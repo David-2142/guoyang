@@ -71,14 +71,29 @@ test('board store on local PostgreSQL: posts, search, comments, likes, reports, 
     assert.equal(ed.body.post.category, 'market');
     assert.equal((await call(board, 'PATCH', '/api/board?id=' + id, { cookie: b.cookie, body: { title: 'x' } })).status, 403);
 
-    const cm = (u, body, requestId = randomUUID()) => call(board, 'POST', '/api/board?action=comment', { cookie: u.cookie, body: { requestId, postId: id, body } });
+    const cm = (u, body, requestId = randomUUID(), parentCommentId = null, postId = id) => call(board, 'POST', '/api/board?action=comment', { cookie: u.cookie, body: { requestId, postId, body, ...(parentCommentId == null ? {} : { parentCommentId }) } });
     const c1 = await cm(b, '얼마예요?');
     assert.equal(c1.status, 201, c1.text);
     await cm(a, '3만원이요');
     const c3 = await cm(r[0], '저도 관심 있어요');
+    const replyRoot = await cm(a, '답글이 달릴 댓글');
+    const reply = await cm(r[0], '실제 PostgreSQL 답글', randomUUID(), replyRoot.body.comment.id);
+    assert.equal(reply.status, 201, reply.text);
+    assert.equal(reply.body.comment.parentId, replyRoot.body.comment.id);
+    assert.equal((await cm(r[1], '다른 글의 댓글에 답글', randomUUID(), replyRoot.body.comment.id, p2.body.post.id)).status, 404);
+    await assert.rejects(
+      sql.query('INSERT INTO board_comments (post_id, parent_comment_id, author_id, request_id, body) VALUES ($1, $2, $3, $4, $5)',
+        [p2.body.post.id, replyRoot.body.comment.id, userIds[1], randomUUID(), 'cross-post FK check']),
+      (e) => e.code === '23503',
+      'composite foreign key rejects a parent from another post',
+    );
+    assert.equal((await call(board, 'DELETE', '/api/board?action=comment&id=' + replyRoot.body.comment.id, { cookie: a.cookie })).status, 200);
+    const replyDetail = await call(board, 'GET', '/api/board?id=' + id);
+    assert.equal(replyDetail.body.comments.find((c) => c.id === replyRoot.body.comment.id).deleted, true);
+    assert.ok(replyDetail.body.comments.some((c) => c.id === reply.body.comment.id), 'reply survives deleting its parent');
     const d = await call(board, 'GET', '/api/board?id=' + id);
-    assert.deepEqual(d.body.comments.map((c) => c.author), [{ kind: 'student', no: 1 }, { kind: 'op' }, { kind: 'student', no: 2 }]);
-    assert.equal(d.body.post.commentCount, 3);
+    assert.deepEqual(d.body.comments.map((c) => c.author), [{ kind: 'student', no: 1 }, { kind: 'op' }, { kind: 'student', no: 2 }, { kind: 'gone' }, { kind: 'student', no: 2 }]);
+    assert.equal(d.body.post.commentCount, 4);
     assert.equal((await call(board, 'PATCH', '/api/board?action=comment&id=' + c1.body.comment.id, { cookie: b.cookie, body: { body: '얼마인가요?' } })).body.comment.edited, true);
 
     // stored labels: deleting b's comment does not renumber r[0]; b comes back as 유학생1
@@ -88,7 +103,7 @@ test('board store on local PostgreSQL: posts, search, comments, likes, reports, 
     assert.equal((await call(board, 'DELETE', '/api/board?action=comment&id=' + c1.body.comment.id, { cookie: b.cookie })).status, 200);
     assert.equal((await call(board, 'DELETE', '/api/board?action=comment&id=' + bTmp.body.comment.id, { cookie: b.cookie })).status, 200);
     assert.equal((await call(board, 'DELETE', '/api/board?action=comment&id=' + tmp.body.comment.id, { cookie: r[1].cookie })).status, 200);
-    assert.deepEqual((await call(board, 'GET', '/api/board?id=' + id)).body.comments.map((c) => c.author), [{ kind: 'op' }, { kind: 'student', no: 2 }]);
+    assert.deepEqual((await call(board, 'GET', '/api/board?id=' + id)).body.comments.map((c) => c.author), [{ kind: 'op' }, { kind: 'student', no: 2 }, { kind: 'gone' }, { kind: 'student', no: 2 }]);
     assert.deepEqual((await cm(b, '다시 왔어요')).body.comment.author, { kind: 'student', no: 1 });
 
     // requestId reused on another post → 409; retry on the same post → the saved comment
@@ -107,8 +122,8 @@ test('board store on local PostgreSQL: posts, search, comments, likes, reports, 
     const cid = c3.body.comment.id;
     for (const u of [a, b, r[1]]) assert.equal((await call(board, 'POST', '/api/board?action=report', { cookie: u.cookie, body: { commentId: cid, reason: 'spam' } })).status, 201);
     assert.equal((await call(board, 'POST', '/api/board?action=report', { cookie: r[1].cookie, body: { commentId: cid } })).status, 404, 'hidden now');
-    assert.equal((await call(board, 'GET', '/api/board?id=' + id)).body.comments.length, 3);
-    assert.equal((await call(board, 'GET', '/api/board?id=' + id)).body.post.commentCount, 3);
+    assert.equal((await call(board, 'GET', '/api/board?id=' + id)).body.comments.length, 5);
+    assert.equal((await call(board, 'GET', '/api/board?id=' + id)).body.post.commentCount, 4);
     const st = await call(board, 'GET', '/api/board?id=' + id, { cookie: staff.cookie });
     assert.equal(st.body.comments.find((c) => c.id === cid).reportCount, 3);
     assert.equal((await call(board, 'DELETE', '/api/board?action=comment&id=' + cid, { cookie: r[0].cookie })).body.error.code, 'board_under_review');
@@ -134,7 +149,7 @@ test('board store on local PostgreSQL: posts, search, comments, likes, reports, 
     assert.equal((await call(account.me, 'DELETE', '/api/me', { cookie: a.cookie, body: { confirm: true } })).status, 200);
     const after = await call(board, 'GET', '/api/board?id=' + id);
     assert.equal(after.status, 200);
-    assert.deepEqual(after.body.comments.map((c) => c.author), [{ kind: 'op' }, { kind: 'student', no: 2 }, { kind: 'student', no: 1 }, { kind: 'student', no: 1 }], 'withdrawn author keeps 글쓴이');
+    assert.deepEqual(after.body.comments.map((c) => c.author), [{ kind: 'op' }, { kind: 'student', no: 2 }, { kind: 'gone' }, { kind: 'student', no: 2 }, { kind: 'student', no: 1 }, { kind: 'student', no: 1 }], 'withdrawn author keeps their saved label');
 
     assert.equal((await call(board, 'DELETE', '/api/board?id=' + p2.body.post.id, { cookie: b.cookie })).status, 403, 'nobody owns it now');
   } finally {

@@ -33,7 +33,11 @@ test('guides keep optional prep/steps lists in details; a mismatched pair is rej
   assert.ok(bank.details.steps_ko.length > 0);
   assert.equal(bank.details.steps_ko.length, bank.details.steps_en.length);
   assert.equal(bank.details.prep_ko.length, bank.details.prep_en.length);
-  assert.deepEqual(guides.find((g) => g.id !== 'daily.bank').details, {});
+  // A guide without the optional lists gets empty details (every real guide now has them, so strip one).
+  const bare = structuredClone(app);
+  const other = bare.guides.find((x) => x.id !== 'daily.bank');
+  for (const k of ['prep_ko', 'prep_en', 'steps_ko', 'steps_en']) delete other[k];
+  assert.deepEqual(appContentFromSeed(bare, slang).guides.find((x) => x.id === other.id).details, {});
 
   const broken = structuredClone(app);
   const g = broken.guides.find((x) => x.id === 'daily.bank');

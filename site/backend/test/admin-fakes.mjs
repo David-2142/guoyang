@@ -3,6 +3,7 @@
 
 export function adminMemoryMethods(db, nextId) {
   db.helperApps = [];
+  const RANK = { admin: 0, staff: 1, helper: 2 };
   const t = (d) => new Date(d).getTime();
   const answers = (uid) => db.answers.filter((a) => a.author_id === uid).length;
   const pub = (a) => (a ? { id: a.id, user_id: a.user_id, languages: a.languages, intro: a.intro, status: a.status, created_at: a.created_at, decided_at: a.decided_at } : null);
@@ -47,8 +48,8 @@ export function adminMemoryMethods(db, nextId) {
 
     async listMembers() {
       return db.users
-        .filter((u) => u.role === 'helper' || u.role === 'staff')
-        .sort((a, b) => (a.role === b.role ? a.id - b.id : a.role === 'staff' ? -1 : 1))
+        .filter((u) => u.role === 'helper' || u.role === 'staff' || u.role === 'admin')
+        .sort((a, b) => RANK[a.role] - RANK[b.role] || a.id - b.id)
         .map((u) => ({ id: u.id, role: u.role, created_at: u.created_at, last_login_at: u.last_login_at, answer_count: answers(u.id) }));
     },
     async userById(id) {
@@ -67,6 +68,7 @@ export function adminMemoryMethods(db, nextId) {
         pendingApplications: db.helperApps.filter((a) => a.status === 'pending').length,
         helpers: db.users.filter((u) => u.role === 'helper').length,
         staff: db.users.filter((u) => u.role === 'staff').length,
+        admins: db.users.filter((u) => u.role === 'admin').length,
         flaggedPosts: db.boardPosts.filter((p) => p.hidden_at || postReports(p.id).length).length,
         flaggedComments: db.boardComments.filter((c) => !c.deleted_at && (c.hidden_at || commentReports(c.id).length)).length,
         waitingQuestions: db.questions.filter((q) => !q.solved && !db.answers.some((a) => a.question_id === q.id)).length,

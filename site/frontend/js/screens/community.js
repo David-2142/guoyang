@@ -8,7 +8,7 @@ import { $, $$, esc, toast } from '../dom.js';
 import { T, catLabel, fmtDate } from '../i18n.js';
 import { go, onEnter, openGuide } from '../nav.js';
 import { S } from '../state.js';
-import { isAnswerer, requireLogin } from './auth.js';
+import { isAnswerer, requireLogin, roleLabel } from './auth.js';
 
 const LIMIT = { title: 100, body: 2000, answer: 3000 };
 const DRAFT_KEY = 'knu_helper_ask_draft_v1';
@@ -118,7 +118,7 @@ export async function loadDetail(){
 function answerHtml(a){
   var editing = S.editAnswer === a.id;
   var h = '<article class="card answer"><div class="chips" style="align-items:center">' +
-    '<span class="chip role-' + esc(a.authorRole) + '">' + esc(a.authorRole === 'staff' ? T('직원', 'Staff') : T('학생 도우미', 'Student helper')) + '</span>' +
+    '<span class="chip role-' + esc(a.authorRole) + '">' + esc(roleLabel(a.authorRole)) + '</span>' +
     '<span class="muted small">' + esc(dateOf(a.createdAt)) + (a.edited ? ' · ' + esc(T('수정됨', 'Edited')) : '') + '</span></div>';
   if (editing) {
     h += '<label class="sr-only" for="ansEdit">' + esc(T('답변 수정', 'Edit answer')) + '</label>' +

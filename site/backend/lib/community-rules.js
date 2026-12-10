@@ -116,7 +116,7 @@ export function questionStatus(q) {
   return Number(q.answer_count) > 0 ? 'answered' : 'waiting';
 }
 
-export const isAnswerer = (user) => !!user && (user.role === 'helper' || user.role === 'staff');
+export const isAnswerer = (user) => !!user && (user.role === 'helper' || user.role === 'staff' || user.role === 'admin');
 const isAuthor = (user, row) => !!user && row.author_id != null && row.author_id === user.id;
 
 export function canView(user, q) {

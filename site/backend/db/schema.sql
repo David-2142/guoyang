@@ -176,7 +176,7 @@ ALTER TABLE usage ADD CONSTRAINT usage_kind_check CHECK (kind IN ('recognize', '
 CREATE TABLE IF NOT EXISTS users (
   id            bigserial PRIMARY KEY,
   email_hash    text NOT NULL UNIQUE,
-  role          text NOT NULL DEFAULT 'student' CHECK (role IN ('student', 'helper', 'staff')),
+  role          text NOT NULL DEFAULT 'student' CHECK (role IN ('student', 'helper', 'staff', 'admin')),
   created_at    timestamptz NOT NULL DEFAULT now(),
   last_login_at timestamptz
 );
@@ -227,7 +227,7 @@ CREATE TABLE IF NOT EXISTS answers (
   id          bigserial PRIMARY KEY,
   question_id bigint NOT NULL REFERENCES questions (id) ON DELETE CASCADE,
   author_id   bigint REFERENCES users (id) ON DELETE SET NULL,
-  author_role text NOT NULL CHECK (author_role IN ('helper', 'staff')),
+  author_role text NOT NULL CHECK (author_role IN ('helper', 'staff', 'admin')),
   request_id  uuid NOT NULL,
   body        text NOT NULL CHECK (char_length(body) BETWEEN 1 AND 3000),
   created_at  timestamptz NOT NULL DEFAULT now(),
@@ -242,6 +242,12 @@ CREATE TABLE IF NOT EXISTS helpful (
   created_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (answer_id, user_id)
 );
+
+-- 관리자(admin) 역할 (specs/007): 직원(staff)의 모든 권한 + 직원·관리자 역할 지정. 이미 만든 DB 는 제약을 바꿔 끼운다
+ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
+ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('student', 'helper', 'staff', 'admin'));
+ALTER TABLE answers DROP CONSTRAINT IF EXISTS answers_author_role_check;
+ALTER TABLE answers ADD CONSTRAINT answers_author_role_check CHECK (author_role IN ('helper', 'staff', 'admin'));
 
 -- ===== 자유게시판 (specs/005-free-board/plan.md) =====
 -- 로그인한 학생끼리 글·댓글·좋아요·신고. 작성자는 화면에 '유학생'으로만 보인다.

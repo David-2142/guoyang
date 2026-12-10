@@ -62,13 +62,13 @@ export function adminPgMethods(sql) {
     },
 
     // ----- 역할 -----
-    /** Helpers and staff, staff first. No email: only the hash is stored. */
+    /** Admins, staff and helpers, in that order. No email: only the hash is stored. */
     async listMembers() {
       return query(
         `SELECT u.id, u.role, u.created_at, u.last_login_at,
            (SELECT count(*)::int FROM answers x WHERE x.author_id = u.id) AS answer_count
-         FROM users u WHERE u.role IN ('helper', 'staff')
-         ORDER BY CASE u.role WHEN 'staff' THEN 0 ELSE 1 END, u.id`);
+         FROM users u WHERE u.role IN ('helper', 'staff', 'admin')
+         ORDER BY CASE u.role WHEN 'admin' THEN 0 WHEN 'staff' THEN 1 ELSE 2 END, u.id`);
     },
     async userById(id) {
       return one(await query('SELECT id, role FROM users WHERE id = $1', [id]));
@@ -84,6 +84,7 @@ export function adminPgMethods(sql) {
            (SELECT count(*)::int FROM helper_applications WHERE status = 'pending') AS pending_applications,
            (SELECT count(*)::int FROM users WHERE role = 'helper') AS helpers,
            (SELECT count(*)::int FROM users WHERE role = 'staff') AS staff,
+           (SELECT count(*)::int FROM users WHERE role = 'admin') AS admins,
            (SELECT count(*)::int FROM board_posts p WHERE p.hidden_at IS NOT NULL
               OR EXISTS (SELECT 1 FROM board_reports r WHERE r.post_id = p.id AND r.comment_id IS NULL)) AS flagged_posts,
            (SELECT count(*)::int FROM board_comments c WHERE c.deleted_at IS NULL AND (c.hidden_at IS NOT NULL
@@ -91,7 +92,7 @@ export function adminPgMethods(sql) {
            (SELECT count(*)::int FROM questions q WHERE NOT q.solved
               AND NOT EXISTS (SELECT 1 FROM answers a WHERE a.question_id = q.id)) AS waiting_questions`));
       return {
-        pendingApplications: Number(r.pending_applications), helpers: Number(r.helpers), staff: Number(r.staff),
+        pendingApplications: Number(r.pending_applications), helpers: Number(r.helpers), staff: Number(r.staff), admins: Number(r.admins),
         flaggedPosts: Number(r.flagged_posts), flaggedComments: Number(r.flagged_comments),
         waitingQuestions: Number(r.waiting_questions),
       };

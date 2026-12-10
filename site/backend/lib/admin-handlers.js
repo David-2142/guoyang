@@ -5,7 +5,8 @@
 //     POST    { languages, intro } → apply to be a student helper (students only, one pending at a time)
 //     DELETE  → cancel my pending application
 //
-//   /api/admin?op=…     (staff only)
+//   /api/admin?op=…     (staff and admin)
+//     Only an admin (관리자) may give or take away the staff and admin roles; staff manage student ↔ helper.
 //     GET  op=summary       → { counts }
 //     GET  op=applications  [&status=pending|decided] → { items }
 //     POST op=decide        { id, approve: true|false } → approve (student → helper) or reject
@@ -21,7 +22,11 @@ import { COOKIE_NAME, emailHash, normalizeSchoolEmail, parseCookies, tokenHash, 
 import { HttpError, badOrigin, fail, json, methodNotAllowed, readJson } from './http.js';
 
 const MAX_BODY = 8_000;
-export const ROLES = ['student', 'helper', 'staff'];
+export const ROLES = ['student', 'helper', 'staff', 'admin'];
+/** Roles that open the admin screen. */
+export const isManager = (user) => !!user && (user.role === 'staff' || user.role === 'admin');
+/** Roles only an admin may give or take away. */
+const HIGH = ['staff', 'admin'];
 export const APP_LIMITS = { languages: 100, intro: 500, list: 100, queue: 100 };
 export const MOD_ACTIONS = ['hide', 'restore', 'delete'];
 export const REPORT_REASONS = ['spam', 'abuse', 'personal', 'illegal', 'other'];
@@ -194,6 +199,9 @@ export function createAdminHandlers({ getStore, env, now = () => new Date() }) {
         if (!target) return fail(404, 'not_registered', 'There is no account for this email yet. Please sign up first.');
         // You cannot change your own role, so there is always at least one staff account.
         if (Number(target.id) === Number(user.id)) return fail(400, 'own_role', 'You cannot change your own role.');
+        if (user.role !== 'admin' && (HIGH.includes(target.role) || HIGH.includes(v.value.role))) {
+          return fail(403, 'admin_only', 'Only an admin can give or take away the staff and admin roles.');
+        }
         const row = await store.setRoleById(target.id, v.value.role);
         return json(200, { user: { id: Number(row.id), role: row.role } });
       },
@@ -233,7 +241,7 @@ export function createAdminHandlers({ getStore, env, now = () => new Date() }) {
     if (request.method !== op.method) return methodNotAllowed();
     return guarded(request, async (store, user) => {
       if (!user) return loginRequired();
-      if (user.role !== 'staff') return forbidden();
+      if (!isManager(user)) return forbidden();
       const body = request.method === 'POST' ? await readJson(request, MAX_BODY) : null;
       return op.run(store, user, p, body);
     });

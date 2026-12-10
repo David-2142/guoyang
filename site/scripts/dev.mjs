@@ -1,7 +1,7 @@
 // Local dev server: serves frontend/ and routes /api/* to the same backend handlers as Vercel.
 //   node scripts/dev.mjs           → DATABASE_URL (local DB or Neon) + real OpenAI (values from site/.env)
 //   node scripts/dev.mjs --fake    → in-memory DB + canned AI (no secrets, no cost), code DEV-CODE;
-//                                    Q&A sign-up/reset codes are printed here (staff*@/helper*@kangnam.ac.kr get those roles)
+//                                    Q&A sign-up/reset codes are printed here (admin*@/staff*@/helper*@kangnam.ac.kr get those roles)
 //   node scripts/dev.mjs --memory-db → in-memory DB + real OpenAI (OPENAI_API_KEY, ACCESS_CODES from .env)
 // PORT (default 3000).
 
@@ -45,7 +45,7 @@ if (fake) {
   const consoleMailer = createConsoleMailer();
   const mailer = {
     async sendCode(m) {
-      const role = /^staff/.test(m.to) ? 'staff' : /^helper/.test(m.to) ? 'helper' : null;
+      const role = /^admin/.test(m.to) ? 'admin' : /^staff/.test(m.to) ? 'staff' : /^helper/.test(m.to) ? 'helper' : null;
       if (role) roles.set(emailHash(env.AUTH_SECRET, m.to), role);
       return consoleMailer.sendCode(m);
     },

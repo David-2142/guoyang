@@ -1,4 +1,4 @@
-// 관리자 화면 (직원 staff 계정만, specs/007-admin)
+// 관리자 화면 (관리자 admin · 직원 staff 계정만, specs/007-admin). 직원·관리자 역할 지정은 관리자만
 //   가이드 현황: 가이드 데이터(GET /api/content)로 검토·번역 상태를 보여준다 (내용 수정은 데이터 파일 → 배포)
 //   학생 도우미 관리: 도우미 신청 승인·거절, 학교 이메일로 역할 지정·해제 (/api/admin)
 //   신고·숨김 관리: 자유게시판의 신고·숨김 글과 댓글을 숨기기·문제없음·삭제 (/api/admin)
@@ -13,7 +13,8 @@ import { S } from '../state.js';
 const REVIEW_DAYS = 180;   // 마지막 확인 뒤 이 기간이 지나면 "검토 필요"
 const TITLES = { guides: '가이드 현황', helpers: '학생 도우미 관리', reports: '신고·숨김 관리' };
 const REASON = { spam: '광고·도배', abuse: '욕설·비방', personal: '개인정보', illegal: '불법', other: '기타' };
-const ROLE = { student: '학생', helper: '학생 도우미', staff: '직원' };
+const ROLE = { student: '학생', helper: '학생 도우미', staff: '직원', admin: '관리자' };
+const HIGH = { staff: true, admin: true };   // 관리자만 주고 뺄 수 있는 역할
 const BOARD_CAT = { info: '정보', market: '중고거래', meetup: '모임', life: '생활', etc: '기타' };
 
 // 관리자 화면 상태 (이 모듈 안에서만)
@@ -22,7 +23,8 @@ const A = {
   counts: null, apps: null, members: null, queue: null
 };
 
-export function isStaff(){ return !!S.user && S.user.role === 'staff'; }
+export function isStaff(){ return !!S.user && (S.user.role === 'staff' || S.user.role === 'admin'); }
+function isAdmin(){ return !!S.user && S.user.role === 'admin'; }
 
 function needsReview(g){
   if (!g.reviewed_on) return true;
@@ -84,6 +86,7 @@ async function post(op, body){
 
 function adminError(e){
   switch (e && e.code) {
+    case 'admin_only': return '직원·관리자 역할은 관리자만 주거나 뺄 수 있어요.';
     case 'own_role': return '내 역할은 바꿀 수 없어요. 다른 직원에게 부탁해 주세요.';
     case 'not_registered': return '가입하지 않은 이메일이에요. 먼저 그 학교 이메일로 회원가입해야 해요.';
     case 'already_decided': return '이미 처리됐거나 신청자가 취소한 신청이에요.';
@@ -104,6 +107,9 @@ export function renderAdmin(){
     if (b.dataset.tab === A.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
   $('#adminTitle').textContent = TITLES[A.tab];
+  $('#adminWho').textContent = ROLE[S.user.role];
+  $$('#roleSel option[data-high]').forEach(function(o){ o.hidden = o.disabled = !isAdmin(); });
+  if (!isAdmin() && HIGH[$('#roleSel').value]) $('#roleSel').value = 'helper';
   ['guides', 'helpers', 'reports'].forEach(function(t){
     $('#a' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', A.tab !== t);
   });
@@ -128,7 +134,7 @@ function renderStats(){
     ['도우미 신청 대기', n(c && c.pendingApplications), c && c.pendingApplications > 0],
     ['신고·숨김 (글+댓글)', n(flagged), flagged > 0],
     ['답변 대기 질문', n(c && c.waitingQuestions), c && c.waitingQuestions > 0],
-    ['도우미 / 직원', c ? c.helpers + ' / ' + c.staff : '…', false]
+    ['도우미 / 직원 / 관리자', c ? c.helpers + ' / ' + c.staff + ' / ' + c.admins : '…', false]
   ];
   $('#stats').innerHTML = stats.map(function(s){
     return '<div class="stat"><span>' + esc(s[0]) + '</span><b' + (s[2] ? ' style="color:var(--warn-strong)"' : '') + '>' + esc(String(s[1])) + '</b></div>';
@@ -186,6 +192,7 @@ function renderMembers(){
   if (msg) { box.innerHTML = msg; return; }
   box.innerHTML = A.members.map(function(m){
     var btn = m.me ? '<span class="muted small">나</span>'
+      : HIGH[m.role] && !isAdmin() ? '<span class="muted small">관리자만 변경</span>'
       : '<button type="button" class="btn sm neutral" data-act="arole" data-id="' + m.id + '" data-role="student">권한 해제</button>';
     return '<div class="row"><span class="t"><b>계정 #' + m.id + ' <span class="chip role-' + esc(m.role) + '">' + esc(ROLE[m.role]) + '</span></b>' +
       '<span class="muted small">답변 ' + m.answerCount + '개 · 마지막 로그인 ' + esc(day(m.lastLoginAt)) + '</span></span>' + btn + '</div>';
@@ -217,10 +224,10 @@ function renderQueue(){
 // ----- 버튼 -----
 
 export const adminActions = {
-  // 상단 "보기": 학생 화면 / 관리자 화면 전환 (관리자 화면은 staff 만)
+  // 상단 "보기": 학생 화면 / 관리자 화면 전환 (관리자 화면은 admin·staff 만)
   view: function(el){
     var v = el.dataset.view;
-    if (v === 'admin' && !isStaff()) { toast('직원 계정으로 로그인해야 볼 수 있어요'); return; }
+    if (v === 'admin' && !isStaff()) { toast('관리자·직원 계정으로 로그인해야 볼 수 있어요'); return; }
     showView(v);
     if (v === 'admin') loadAdmin(); else renderAdmin();
   },

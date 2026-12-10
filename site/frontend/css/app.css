@@ -65,6 +65,11 @@ h2.sec{margin:0;font-size:16px;font-weight:700}
 .bus-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .bus-route b{font-size:16px}
 .bus-fav{flex-shrink:0;min-width:48px;min-height:48px;font-size:22px;color:var(--accent)}
+.bus-map-card{gap:10px}
+#busMap{height:240px;border-radius:12px;overflow:hidden;z-index:0;background:#e8ecf2}
+.bus-walk{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.bus-pin-label{font-weight:600;font-size:12px;opacity:.75}
+.bus-pin-label.on{opacity:1;color:#1F56D6}
 /* 가이드 준비물(체크 표시)·순서(번호 원) */
 .prep,.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.65}
 .prep li,.steps li{position:relative;padding-left:34px}
@@ -250,6 +255,7 @@ dl.showlist dd{margin:0;font-size:24px;font-weight:700;line-height:1.4;word-brea
 /* ===== Q&A 커뮤니티 (specs/004) ===== */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .role-staff{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.role-admin{background:var(--accent);color:#fff;font-weight:700}
 .role-helper{background:var(--ok-bg);color:var(--ok-fg);font-weight:700}
 .ubody{margin:0;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 .qbody h2{overflow-wrap:anywhere}

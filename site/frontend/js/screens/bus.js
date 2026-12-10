@@ -5,6 +5,8 @@
 // 구글 지도 길찾기(campus-map.js)와는 연결하지 않는다.
 
 import { busSections, groupOf, soonest, toggleFav } from '../bus-view.js';
+import { FAR_METERS, parseWalk, straightWalk, walkUrl } from '../bus-walk.js';
+import { mountMap, showWalk } from './bus-map.js';
 import { $, esc } from '../dom.js';
 import { T, pick } from '../i18n.js';
 import { onEnter } from '../nav.js';
@@ -186,8 +188,93 @@ function paintList(){
   el.innerHTML = busSections(d.arrivals, d.groups, B.favs, B.query).map(function(s){ return sectionHtml(s, d.groups); }).join('');
 }
 
+// ----- 지도 + 걷는 길 -----
+// 지도(Leaflet)는 innerHTML 로 다시 그리면 사라지므로 #busMapCard 는 한 번만 만들고 그대로 둔다.
+// 위치는 버튼을 눌렀을 때만 묻고, 걷는 길 계산에만 쓰며 저장하지 않는다 (헌법 VI).
+
+var W = { status: 'idle', me: null, walk: null, forKey: null, req: 0 };
+
+function mapStops(){
+  return ((B.data && B.data.stops) || []).filter(function(s){ return typeof s.lat === 'number' && typeof s.lng === 'number'; });
+}
+
+function ensureMap(){
+  var st = currentStop(), stops = mapStops();
+  if (!st || stops.length === 0 || !$('#busMap')) return;
+  mountMap($('#busMap'), stops.map(function(s){ return { key: s.key, lat: s.lat, lng: s.lng, label: stopLabel(s) + ' · ' + s.ars }; }), st.key, function(key){
+    if (key !== (currentStop() || {}).key) busActions.busstop({ dataset: { stop: key } });
+  }).then(function(created){
+    if (created && W.walk && W.forKey === st.key) showWalk(W.me, W.walk);
+  }).catch(function(){
+    var m = $('#busMap'); if (m) m.innerHTML = '<p class="muted small" style="margin:12px">' + T('지도를 불러오지 못했어요.', 'Could not load the map.') + '</p>';
+  });
+}
+
+function walkText(){
+  var st = currentStop();
+  switch (W.status) {
+    case 'locating': return T('내 위치를 확인하는 중…', 'Finding your location…');
+    case 'routing': return T('걷는 길을 찾는 중…', 'Finding a walking route…');
+    case 'denied': return T('위치 권한이 없어 걷는 길을 그릴 수 없어요. 지도에서 정류소 위치는 계속 볼 수 있어요.', 'Location permission is off, so no walking route. You can still see the stops on the map.');
+    case 'error': return T('지금은 내 위치를 알 수 없어요. 잠시 후 다시 시도하세요.', 'Could not get your location. Please try again shortly.');
+    case 'done': {
+      var w = W.walk; if (!w || !st) return '';
+      var s = T('도보 약 ' + w.minutes + '분 · ' + w.meters + 'm', 'About ' + w.minutes + ' min walk · ' + w.meters + ' m', '步行约' + w.minutes + '分钟 · ' + w.meters + '米') +
+        ' (' + (w.straight ? T('직선거리 기준', 'straight-line estimate') : T('오픈스트리트맵 도보 경로 기준', 'OpenStreetMap walking route')) + ')';
+      if (w.meters > FAR_METERS) s += ' · ' + T('걸어가기엔 멀어요. 다른 교통편을 알아보세요.', 'This is far to walk. Consider other transport.');
+      return s;
+    }
+    default: return '';
+  }
+}
+
+function paintWalk(){
+  var el = $('#busWalk'); if (!el) return;
+  var busy = W.status === 'locating' || W.status === 'routing';
+  var h = '<button type="button" class="btn sm" data-act="buswalk"' + (busy ? ' disabled' : '') + '>' +
+    (W.walk ? T('내 위치 다시 찾기', 'Update my location') : T('내 위치에서 걷는 길 보기', 'Walking route from my location')) + '</button>';
+  if (W.status === 'idle') {
+    h += '<p class="muted small" style="margin:0">' + T('누르면 위치 권한을 물어요. 위치는 걷는 길을 계산할 때만 오픈스트리트맵 경로 서버로 보내고 저장하지 않아요.', 'Tapping asks for location permission. Your location is sent only to the OpenStreetMap routing server to compute the route, and is never stored.') + '</p>';
+  }
+  h += '<p class="muted small" style="margin:0" aria-live="polite">' + walkText() + '</p>';
+  el.innerHTML = h;
+}
+
+async function routeWalk(){
+  var st = currentStop(); if (!st || !W.me || typeof st.lat !== 'number') return;
+  var id = ++W.req;
+  W.status = 'routing'; paintWalk();
+  var walk = null;
+  try {
+    var res = await fetch(walkUrl(W.me, st));
+    if (res.ok) walk = parseWalk(await res.json());
+  } catch (e) { /* 경로 서버 실패 → 직선거리 */ }
+  if (!walk) walk = straightWalk(W.me, st);
+  if (id !== W.req) return;  // 그사이 방향을 바꿨다
+  W.walk = walk; W.forKey = st.key; W.status = 'done';
+  showWalk(W.me, walk); paintWalk();
+}
+
+function locate(){
+  if (!navigator.geolocation) { W.status = 'error'; paintWalk(); return; }
+  W.status = 'locating'; paintWalk();
+  navigator.geolocation.getCurrentPosition(function(p){
+    W.me = { lat: p.coords.latitude, lng: p.coords.longitude };
+    routeWalk();
+  }, function(err){
+    W.status = err && err.code === 1 ? 'denied' : 'error';
+    paintWalk();
+  }, { enableHighAccuracy: true, timeout: 15_000, maximumAge: 60_000 });
+}
+
 function paintBody(){
   var el = $('#busBody'); if (!el || S.screen !== 'bus') return;
+  if (!$('#busTop')) {
+    el.innerHTML = '<div id="busTop" class="bus-body"></div>' +
+      '<section class="card bus-map-card" id="busMapCard" hidden><div id="busMap" role="region" aria-label="' + esc(T('정류소 지도', 'Bus stop map')) + '"></div>' +
+      '<div id="busWalk" class="bus-walk"></div><p class="srcnote" style="margin:0">' + T('지도: © 오픈스트리트맵 기여자', 'Map: © OpenStreetMap contributors') + '</p></section>' +
+      '<div id="busRest" class="bus-body"></div>';
+  }
   var d = B.data, stops = (d && d.stops) || [], st = currentStop();
   var h = '';
   if (stops.length > 1) {
@@ -196,7 +283,11 @@ function paintBody(){
     }).join('') + '</div>';
   }
   if (st) h += '<p class="muted small" style="margin:0"><span lang="ko">' + esc(st.name_ko) + '</span> · ' + T('정류소 번호 ', 'Stop no. ') + esc(st.ars) + '</p>';
-  h += '<input id="busQ" class="input" type="search" inputmode="text" autocomplete="off" value="' + esc(B.query) + '" placeholder="' +
+  $('#busTop').innerHTML = h;
+  var card = $('#busMapCard');
+  card.hidden = mapStops().length === 0;
+  if (!card.hidden) { ensureMap(); paintWalk(); }
+  h = '<input id="busQ" class="input" type="search" inputmode="text" autocomplete="off" value="' + esc(B.query) + '" placeholder="' +
     esc(T('노선 번호 검색 (예: 5001)', 'Search route number (e.g. 5001)')) + '" aria-label="' + esc(T('노선 번호 검색', 'Search route number')) + '">';
   // 상태 안내만 화면 낭독기에 알린다 (목록은 30초마다 바뀌므로 읽지 않게) — FR-024
   h += '<div aria-live="polite">';
@@ -217,7 +308,7 @@ function paintBody(){
   // 검색칸에 포커스가 있으면 그대로 두고 목록만 바꾼다
   var q = document.activeElement && document.activeElement.id === 'busQ';
   if (q && $('#busList')) { paintList(); return; }
-  el.innerHTML = h;
+  $('#busRest').innerHTML = h;
   paintList();
 }
 
@@ -236,7 +327,9 @@ export const busActions = {
     B.stop = el.dataset.stop; writeStore('busStop', B.stop);
     B.data = B.data && {stops: B.data.stops}; B.othersOpen = false;
     loadBus();
+    if (W.me) routeWalk();  // 걷는 길도 새 정류소로
   },
+  buswalk: function(){ touch(); locate(); },
   busrefresh: function(){ touch(); loadBus(); },
   busfav: function(el){
     touch();

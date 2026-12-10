@@ -21,10 +21,10 @@ export function setUser(user){
   S.loggedIn = !!S.user;
 }
 
-export function isAnswerer(){ return !!S.user && (S.user.role === 'staff' || S.user.role === 'helper'); }
+export function isAnswerer(){ return !!S.user && (S.user.role === 'admin' || S.user.role === 'staff' || S.user.role === 'helper'); }
 
 export function roleLabel(role){
-  return role === 'staff' ? T('직원', 'Staff') : role === 'helper' ? T('학생 도우미', 'Student helper') : T('학생', 'Student');
+  return role === 'admin' ? T('관리자', 'Admin') : role === 'staff' ? T('직원', 'Staff') : role === 'helper' ? T('학생 도우미', 'Student helper') : T('학생', 'Student');
 }
 
 /** 앱 시작 시: 쿠키가 있으면 로그인 상태를 불러온다 (실패해도 로그아웃 상태로 계속) */

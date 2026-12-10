@@ -55,7 +55,7 @@ test('validation', () => {
   assert.equal(validateApplication(null).field, 'languages');
   assert.deepEqual(validateRoleChange({ email: ' A.B@KANGNAM.AC.KR ', role: 'helper' }), { ok: true, value: { email: 'a.b@kangnam.ac.kr', role: 'helper' } });
   assert.equal(validateRoleChange({ email: 'a@gmail.com', role: 'helper' }).field, 'email');
-  assert.equal(validateRoleChange({ email: 'a@kangnam.ac.kr', role: 'admin' }).field, 'role');
+  assert.equal(validateRoleChange({ email: 'a@kangnam.ac.kr', role: 'root' }).field, 'role');
   assert.deepEqual(validateRoleChange({ userId: '7', role: 'student' }), { ok: true, value: { userId: 7, role: 'student' } });
   assert.equal(validateRoleChange({ userId: 0, role: 'student' }).field, 'userId');
   assert.equal(validateModeration({ kind: 'post', id: 1, action: 'nuke' }).field, 'action');
@@ -77,7 +77,7 @@ test('admin is staff only: login required, students and helpers are refused, wri
   }
   const s = await call(ctx.admin, 'GET', '/api/admin?op=summary', { cookie: staff.cookie });
   assert.equal(s.status, 200);
-  assert.deepEqual(s.body.counts, { pendingApplications: 0, helpers: 1, staff: 1, flaggedPosts: 0, flaggedComments: 0, waitingQuestions: 0 });
+  assert.deepEqual(s.body.counts, { pendingApplications: 0, helpers: 1, staff: 1, admins: 0, flaggedPosts: 0, flaggedComments: 0, waitingQuestions: 0 });
   assert.equal((await call(ctx.admin, 'GET', '/api/admin?op=nope', { cookie: staff.cookie })).status, 404);
   assert.equal((await call(ctx.admin, 'POST', '/api/admin?op=summary', { cookie: staff.cookie, body: {} })).status, 405);
   assert.equal((await call(ctx.admin, 'POST', '/api/admin?op=role', { cookie: staff.cookie, origin: 'https://evil.test', body: { userId: student.id, role: 'staff' } })).status, 403);
@@ -219,4 +219,34 @@ test('withdrawal removes the applicant\'s applications', async () => {
   assert.equal((await call(ctx.helperApply, 'POST', '/api/helper-apply', { cookie: a.cookie, body: apply })).status, 201);
   assert.equal((await call(ctx.account.me, 'DELETE', '/api/me', { cookie: a.cookie, body: { confirm: true } })).status, 200);
   assert.deepEqual((await call(ctx.admin, 'GET', '/api/admin?op=applications', { cookie: staff.cookie })).body.items, []);
+});
+
+test('admin role: opens the admin screen, answers questions; only an admin gives or takes staff and admin', async () => {
+  const ctx = setup();
+  const boss = await login(ctx, 'boss@kangnam.ac.kr', 'admin');
+  const staff = await login(ctx, 'staff@kangnam.ac.kr', 'staff');
+  const a = await login(ctx, 'a@kangnam.ac.kr');
+
+  assert.equal((await call(ctx.admin, 'GET', '/api/admin?op=summary', { cookie: boss.cookie })).body.counts.admins, 1);
+  // staff: student ↔ helper only
+  assert.equal((await call(ctx.admin, 'POST', '/api/admin?op=role', { cookie: staff.cookie, body: { userId: a.id, role: 'helper' } })).status, 200);
+  for (const role of ['staff', 'admin']) {
+    const r = await call(ctx.admin, 'POST', '/api/admin?op=role', { cookie: staff.cookie, body: { userId: a.id, role } });
+    assert.equal(r.status, 403, role);
+    assert.equal(r.body.error.code, 'admin_only');
+  }
+  assert.equal((await call(ctx.admin, 'POST', '/api/admin?op=role', { cookie: staff.cookie, body: { userId: boss.id, role: 'student' } })).body.error.code, 'admin_only', 'staff cannot demote an admin');
+  // admin: any role but their own
+  assert.deepEqual((await call(ctx.admin, 'POST', '/api/admin?op=role', { cookie: boss.cookie, body: { email: 'a@kangnam.ac.kr', role: 'staff' } })).body.user, { id: a.id, role: 'staff' });
+  assert.deepEqual((await call(ctx.admin, 'POST', '/api/admin?op=role', { cookie: boss.cookie, body: { userId: staff.id, role: 'admin' } })).body.user, { id: staff.id, role: 'admin' });
+  assert.equal((await call(ctx.admin, 'POST', '/api/admin?op=role', { cookie: boss.cookie, body: { userId: boss.id, role: 'staff' } })).body.error.code, 'own_role');
+  const members = await call(ctx.admin, 'GET', '/api/admin?op=members', { cookie: boss.cookie });
+  assert.deepEqual(members.body.items.map((m) => [m.id, m.role]), [[boss.id, 'admin'], [staff.id, 'admin'], [a.id, 'staff']]);
+
+  // an admin answers Q&A (moderator + answerer)
+  const q = await call(ctx.account.questions, 'POST', '/api/questions', { cookie: (await login(ctx, 's@kangnam.ac.kr')).cookie, body: { requestId: randomUUID(), title: '수강신청', body: '언제 해요?', category: (await ctx.store.categories())[0], isPublic: true } });
+  assert.equal(q.status, 201, q.text);
+  const ans = await call(ctx.account.answers, 'POST', '/api/answers', { cookie: boss.cookie, body: { requestId: randomUUID(), questionId: q.body.question.id, body: '학사일정을 보세요' } });
+  assert.equal(ans.status, 201, ans.text);
+  assert.equal(ans.body.answer.authorRole, 'admin');
 });

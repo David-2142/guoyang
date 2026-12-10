@@ -16,7 +16,7 @@
     <button type="button" data-act="view" data-view="student" aria-pressed="true">학생 화면</button>
     <button type="button" data-act="view" data-view="admin" aria-pressed="false">관리자 화면</button>
   </div>
-  <span class="label">가이드·연락처·커뮤니티·로그인·가격 확인 = 실제 서버(API·DB) · 알림 = 목업 · 관리자 화면은 직원 계정만</span>
+  <span class="label">가이드·연락처·커뮤니티·로그인·가격 확인 = 실제 서버(API·DB) · 알림 = 목업 · 관리자 화면은 관리자·직원 계정만</span>
 </div>
 
 <!-- ===================== STUDENT ===================== -->
@@ -460,7 +460,7 @@
 <!-- ===================== ADMIN ===================== -->
 <div class="hidden" id="admin" style="padding:0 16px">
 <div class="admin">
-  <div class="admin-banner" role="note">직원(staff) 계정만 들어올 수 있어요. 학생 이메일은 서버에 저장하지 않아서 계정은 번호로만 보여요. 가이드 내용은 저장소의 데이터 파일에서 고치고 배포해요.</div>
+  <div class="admin-banner" role="note">관리자·직원 계정만 들어올 수 있어요. 직원·관리자 역할은 관리자만 지정할 수 있어요. 학생 이메일은 서버에 저장하지 않아서 계정은 번호로만 보여요. 가이드 내용은 저장소의 데이터 파일에서 고치고 배포해요.</div>
   <header class="admin-head"><b style="font-size:18px">유학생 도우미 · 관리자</b><span class="muted" id="adminWho">직원</span></header>
   <div class="admin-body">
     <nav class="admin-nav" aria-label="관리 메뉴">
@@ -500,13 +500,13 @@
           <div id="aApps" class="admin-list"></div>
         </section>
         <section class="card" aria-labelledby="mbTitle">
-          <h2 class="sec" id="mbTitle">도우미·직원 계정</h2>
+          <h2 class="sec" id="mbTitle">도우미·직원·관리자 계정</h2>
           <form id="roleForm" class="admin-roleform" novalidate>
             <label>학교 이메일<input type="email" id="roleEmail" autocomplete="off" placeholder="name@kangnam.ac.kr" required></label>
-            <label>역할<select id="roleSel"><option value="helper">학생 도우미</option><option value="staff">직원</option><option value="student">학생 (권한 해제)</option></select></label>
+            <label>역할<select id="roleSel"><option value="helper">학생 도우미</option><option value="staff" data-high>직원</option><option value="admin" data-high>관리자</option><option value="student">학생 (권한 해제)</option></select></label>
             <button type="submit" class="btn sm" id="roleBtn">역할 바꾸기</button>
           </form>
-          <p class="muted small" style="margin:0">가입한 계정만 바꿀 수 있어요. 바뀐 역할은 그 사람이 다음에 화면을 열 때부터 적용돼요. 내 역할은 바꿀 수 없어요.</p>
+          <p class="muted small" style="margin:0">가입한 계정만 바꿀 수 있어요. 직원은 학생 ↔ 학생 도우미만 바꿀 수 있어요. 바뀐 역할은 그 사람이 다음에 화면을 열 때부터 적용돼요. 내 역할은 바꿀 수 없어요.</p>
           <div id="aMembers" class="admin-list"></div>
         </section>
       </div>

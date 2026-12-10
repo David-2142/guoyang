@@ -51,7 +51,7 @@ test('admin store on local PostgreSQL: applications, roles, summary, reports que
   };
   const postIds = [];
   try {
-    const staff = await login('staff', 'staff');
+    const staff = await login('staff', 'admin'); // admin: may also give the staff role
     const a = await login('a');
     const b = await login('b');
     const before = (await call(admin, 'GET', '/api/admin?op=summary', { cookie: staff.cookie })).body.counts;
@@ -80,7 +80,7 @@ test('admin store on local PostgreSQL: applications, roles, summary, reports que
 
     // roles
     const members = (await call(admin, 'GET', '/api/admin?op=members', { cookie: staff.cookie })).body.items.filter((m) => userIds.includes(m.id));
-    assert.deepEqual(members.map((m) => [m.id, m.role, m.me]), [[staff.id, 'staff', true], [a.id, 'helper', false]]);
+    assert.deepEqual(members.map((m) => [m.id, m.role, m.me]), [[staff.id, 'admin', true], [a.id, 'helper', false]]);
     assert.deepEqual((await call(admin, 'POST', '/api/admin?op=role', { cookie: staff.cookie, body: { email: b.email, role: 'staff' } })).body.user, { id: b.id, role: 'staff' });
     assert.deepEqual((await call(admin, 'POST', '/api/admin?op=role', { cookie: staff.cookie, body: { userId: b.id, role: 'student' } })).body.user, { id: b.id, role: 'student' });
     assert.equal((await call(admin, 'POST', '/api/admin?op=role', { cookie: staff.cookie, body: { userId: staff.id, role: 'student' } })).body.error.code, 'own_role');

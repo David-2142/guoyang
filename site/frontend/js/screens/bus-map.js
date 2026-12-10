@@ -34,6 +34,7 @@ const COLOR_ON = '#1F56D6', COLOR_OFF = '#7A8394', COLOR_WALK = '#1F56D6';
 export async function mountMap(el, stops, selected, onPick){
   var L = await loadLeaflet();
   if (MAP && MAP.el !== el) { MAP.map.remove(); MAP = null; }
+  var created = !MAP;
   if (!MAP) {
     var map = L.map(el, { zoomControl: true, attributionControl: true, scrollWheelZoom: false });
     L.tileLayer(TILE_URL, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(map);
@@ -47,8 +48,10 @@ export async function mountMap(el, stops, selected, onPick){
     });
     map.fitBounds(L.latLngBounds(stops.map(function(s){ return [s.lat, s.lng]; })).pad(1.2), { maxZoom: 18 });
   }
+  else stops.forEach(function(s){ if (MAP.pins[s.key]) MAP.pins[s.key].setTooltipContent(s.label); });  // 언어 바꿈
   setSelected(selected);
   setTimeout(function(){ if (MAP) MAP.map.invalidateSize(); }, 0);
+  return created;
 }
 
 /** 고른 정류소 핀을 강조 */

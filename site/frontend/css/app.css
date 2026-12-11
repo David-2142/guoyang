@@ -305,3 +305,17 @@ dl.showlist dd{margin:0;font-size:24px;font-weight:700;line-height:1.4;word-brea
 .admin-roleform input{min-width:240px}
 /* My 화면: 학생 도우미 신청 */
 .haform{display:flex;flex-direction:column;gap:8px}
+/* 관리자: 가이드 관리 */
+.agtools{display:flex;flex-wrap:wrap;gap:8px}
+.agtools input{flex:1 1 240px;height:40px}
+.agtools select{flex:0 1 180px;height:40px}
+.agedit{gap:12px;border:2px solid var(--accent)}
+.agrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.agpair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.agpair>div,.agrow>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.agf{display:flex;flex-direction:column;gap:2px;font-size:13px}
+.agedit select.input{height:44px}
+.agedit select.agsrc{height:auto;min-height:170px;width:100%;padding:6px}
+#gtable tr.is-deleted td{color:var(--muted);text-decoration:line-through}
+#gtable tr.is-deleted td:last-child,#gtable tr.is-deleted td:nth-last-child(2){text-decoration:none}
+#gtable .aitem-btns{flex-wrap:nowrap}

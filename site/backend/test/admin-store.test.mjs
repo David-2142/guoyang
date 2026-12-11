@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { createAdminHandlers } from '../lib/admin-handlers.js';
+import { loadAppContent } from '../lib/app-content.js';
 import { createBoardHandlers } from '../lib/board-handlers.js';
 import { createCommunityHandlers } from '../lib/community-handlers.js';
 import { createPgStore } from '../lib/community-store.js';
@@ -50,6 +51,7 @@ test('admin store on local PostgreSQL: applications, roles, summary, reports que
     return { cookie: res.headers.get('set-cookie').split(';')[0], id: Number(id), email };
   };
   const postIds = [];
+  const guideIds = [];
   try {
     const staff = await login('staff', 'admin'); // admin: may also give the staff role
     const a = await login('a');
@@ -110,12 +112,36 @@ test('admin store on local PostgreSQL: applications, roles, summary, reports que
     assert.deepEqual(await mine(), []);
     postIds.length = 0;
 
+    // guides: edit a seed guide, add one, delete it; the content query merges them
+    const gl = (await call(admin, 'GET', '/api/admin?op=guides', { cookie: staff.cookie })).body;
+    const seedGuide = gl.items.find((g) => g.status === 'seed');
+    const nb = {
+      category: gl.categories[0], title_ko: `추가 ${tag}`, title_en: `Added ${tag}`, action_ko: '내용', action_en: 'Body',
+      scope: 'south_korea', reviewed_on: '2026-12-11', source_ids: [gl.sources[0].id], steps_ko: ['하나'], steps_en: ['one'],
+    };
+    const add = await call(admin, 'POST', '/api/admin?op=guide-save', { cookie: staff.cookie, body: { guide: nb } });
+    assert.equal(add.status, 200, add.text);
+    guideIds.push(add.body.id, seedGuide.id);
+    assert.equal((await call(admin, 'POST', '/api/admin?op=guide-save', { cookie: staff.cookie, body: { id: seedGuide.id, guide: { ...seedGuide, title_ko: `바뀜 ${tag}` } } })).status, 200);
+    let shown = (await loadAppContent(sql)).guides;
+    assert.equal(shown.find((g) => g.id === seedGuide.id).title_ko, `바뀜 ${tag}`);
+    assert.deepEqual(shown.find((g) => g.id === add.body.id).steps_ko, ['하나'], 'jsonb round trip');
+    assert.equal((await call(admin, 'POST', '/api/admin?op=guide-delete', { cookie: staff.cookie, body: { id: seedGuide.id } })).status, 200);
+    shown = (await loadAppContent(sql)).guides;
+    assert.equal(shown.some((g) => g.id === seedGuide.id), false);
+    assert.equal((await call(admin, 'POST', '/api/admin?op=guide-revert', { cookie: staff.cookie, body: { id: seedGuide.id } })).status, 200);
+    assert.equal((await call(admin, 'POST', '/api/admin?op=guide-delete', { cookie: staff.cookie, body: { id: add.body.id } })).status, 200);
+    shown = (await loadAppContent(sql)).guides;
+    assert.equal(shown.find((g) => g.id === seedGuide.id).title_ko, seedGuide.title_ko);
+    assert.equal(shown.some((g) => g.id === add.body.id), false);
+
     // withdrawal cascades to applications
     assert.equal((await call(account.me, 'DELETE', '/api/me', { cookie: b.cookie, body: { confirm: true } })).status, 200);
     const [{ n }] = await sql.query('SELECT count(*)::int AS n FROM helper_applications WHERE user_id = $1', [b.id]);
     assert.equal(n, 0);
   } finally {
     if (postIds.length) await sql.query('DELETE FROM board_posts WHERE id = ANY($1::bigint[])', [postIds]);
+    if (guideIds.length) await sql.query('DELETE FROM guide_edits WHERE id = ANY($1::text[])', [guideIds]);
     if (userIds.length) {
       await sql.query('DELETE FROM usage WHERE scope = ANY($1::text[])', [userIds.map((i) => 'user:' + i)]);
       await sql.query('DELETE FROM users WHERE id = ANY($1::bigint[])', [userIds]);

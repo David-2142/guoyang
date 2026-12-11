@@ -358,6 +358,19 @@ CREATE TABLE IF NOT EXISTS helper_applications (
 CREATE UNIQUE INDEX IF NOT EXISTS helper_applications_one_pending ON helper_applications (user_id) WHERE status = 'pending';
 CREATE INDEX IF NOT EXISTS helper_applications_status ON helper_applications (status, id DESC);
 
+-- ===== 관리자: 화면에서 고친 가이드 (specs/007-admin, lib/guide-edits.js) =====
+-- guides 테이블은 db:setup 이 app_data.json 과 똑같이 맞추므로, 화면 편집은 여기에 따로 둔다 (db:setup 은 손대지 않음).
+-- 원본 id: 바꾼 내용(guide) 또는 삭제 표시(deleted). custom.* id: 새로 추가한 가이드. 행을 지우면 원본으로 돌아간다
+CREATE TABLE IF NOT EXISTS guide_edits (
+  id         text PRIMARY KEY CHECK (char_length(id) BETWEEN 1 AND 100),
+  deleted    boolean NOT NULL DEFAULT false,
+  guide      jsonb,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  updated_by bigint REFERENCES users (id) ON DELETE SET NULL,
+  CHECK (deleted OR guide IS NOT NULL)
+);
+
 -- 문서 단위 값 (schema_version, researched_on, publication_rules_ko, review_submission_schema 등)
 CREATE TABLE IF NOT EXISTS app_meta (
   key   text PRIMARY KEY,

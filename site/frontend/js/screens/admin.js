@@ -1,5 +1,5 @@
 // 관리자 화면 (관리자 admin · 직원 staff 계정만, specs/007-admin). 직원·관리자 역할 지정은 관리자만
-//   가이드 현황: 가이드 데이터(GET /api/content)로 검토·번역 상태를 보여준다 (내용 수정은 데이터 파일 → 배포)
+//   가이드 관리: 추가·수정·삭제·원래대로 (/api/admin?op=guide-*). 원본은 db/app_data.json, 화면 편집은 guide_edits 테이블
 //   학생 도우미 관리: 도우미 신청 승인·거절, 학교 이메일로 역할 지정·해제 (/api/admin)
 //   신고·숨김 관리: 자유게시판의 신고·숨김 글과 댓글을 숨기기·문제없음·삭제 (/api/admin)
 // 서버가 모든 요청에서 staff 인지 다시 확인한다. 화면 전환 버튼은 staff 에게만 보인다.
@@ -11,7 +11,7 @@ import { scopeLabelKo } from '../i18n.js';
 import { S } from '../state.js';
 
 const REVIEW_DAYS = 180;   // 마지막 확인 뒤 이 기간이 지나면 "검토 필요"
-const TITLES = { guides: '가이드 현황', helpers: '학생 도우미 관리', reports: '신고·숨김 관리' };
+const TITLES = { guides: '가이드 관리', helpers: '학생 도우미 관리', reports: '신고·숨김 관리' };
 const REASON = { spam: '광고·도배', abuse: '욕설·비방', personal: '개인정보', illegal: '불법', other: '기타' };
 const ROLE = { student: '학생', helper: '학생 도우미', staff: '직원', admin: '관리자' };
 const HIGH = { staff: true, admin: true };   // 관리자만 주고 뺄 수 있는 역할
@@ -20,7 +20,8 @@ const BOARD_CAT = { info: '정보', market: '중고거래', meetup: '모임', li
 // 관리자 화면 상태 (이 모듈 안에서만)
 const A = {
   view: 'student', tab: 'guides', appView: 'pending', busy: false, error: null,
-  counts: null, apps: null, members: null, queue: null
+  counts: null, apps: null, members: null, queue: null,
+  guides: null, gmeta: null, gq: '', gcat: '', gedit: null, gseq: 0   // 가이드 관리 (gedit = 열린 편집 폼)
 };
 
 export function isStaff(){ return !!S.user && (S.user.role === 'staff' || S.user.role === 'admin'); }
@@ -64,6 +65,7 @@ async function loadAdmin(){
       jobs.push(get('members').then(function(d){ A.members = d.items; }));
     }
     if (A.tab === 'reports') jobs.push(get('reports').then(function(d){ A.queue = d.items; }));
+    if (A.tab === 'guides') jobs.push(get('guides').then(function(d){ A.guides = d.items; A.gmeta = { categories: d.categories, sources: d.sources, scopes: d.scopes }; }));
     await Promise.all(jobs);
   } catch (e) {
     A.error = errorText(e);
@@ -89,6 +91,8 @@ function adminError(e){
     case 'admin_only': return '직원·관리자 역할은 관리자만 주거나 뺄 수 있어요.';
     case 'own_role': return '내 역할은 바꿀 수 없어요. 다른 직원에게 부탁해 주세요.';
     case 'not_registered': return '가입하지 않은 이메일이에요. 먼저 그 학교 이메일로 회원가입해야 해요.';
+    case 'guide_not_found': return '없는 가이드예요. 새로고침해 주세요.';
+    case 'guide_unchanged': return '바꾼 내용이 없는 가이드예요.';
     case 'already_decided': return '이미 처리됐거나 신청자가 취소한 신청이에요.';
     default: return errorText(e);
   }
@@ -126,10 +130,11 @@ export function renderAdmin(){
 function renderStats(){
   var c = A.counts;
   var n = function(v){ return c ? v : '…'; };
-  var review = D.guides.filter(needsReview).length;
+  var live = guideRows().filter(function(g){ return g.status !== 'deleted'; });
+  var review = live.filter(needsReview).length;
   var flagged = c ? c.flaggedPosts + c.flaggedComments : 0;
   var stats = [
-    ['전체 가이드', D.guides.length, false],
+    ['전체 가이드', live.length, false],
     ['검토 필요 가이드', review, review > 0],
     ['도우미 신청 대기', n(c && c.pendingApplications), c && c.pendingApplications > 0],
     ['신고·숨김 (글+댓글)', n(flagged), flagged > 0],
@@ -149,16 +154,112 @@ function badge(sel, count){
   el.classList.toggle('hidden', !count);
 }
 
+const G_STATUS = { seed: ['원본', ''], edited: ['수정됨', 'st-solved'], added: ['추가됨', 'role-staff'], deleted: ['삭제됨', 'st-wait'] };
+const LIST_FIELDS = [['prep', '준비물'], ['steps', '순서']];
+
+/** 관리자 API 목록이 있으면 그것(삭제된 것 포함), 없으면 학생 화면 데이터 */
+function guideRows(){ return A.guides || D.guides.map(function(g){ return Object.assign({ status: 'seed' }, g); }); }
+
 function renderGuides(){
-  $('#gtable').innerHTML = D.guides.map(function(g){
-    var en = g.title_en && g.action_en;
-    var rv = needsReview(g);
-    return '<tr><td><b>' + esc(g.title_ko) + '</b><br><span class="muted small">' + esc(g.id) + '</span></td><td>' + esc(g.category) + '</td><td>' + esc(scopeLabelKo(g.scope)) + '</td>' +
-      '<td>' + (en ? '한국어 · 영어' : '<span style="color:var(--warn-strong);font-weight:700">영어 번역 필요</span>') + '</td>' +
+  var q = A.gq.trim().toLowerCase();
+  var rows = guideRows().filter(function(g){
+    if (A.gcat && g.category !== A.gcat) return false;
+    return !q || (g.title_ko + ' ' + (g.title_en || '') + ' ' + g.id).toLowerCase().indexOf(q) !== -1;
+  });
+  var cats = A.gmeta ? A.gmeta.categories : [];
+  var sel = $('#agCat');
+  if (sel.dataset.n !== String(cats.length)) {
+    sel.innerHTML = '<option value="">모든 카테고리</option>' + cats.map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
+    sel.dataset.n = String(cats.length);
+    sel.value = A.gcat;
+  }
+  $('#agCount').textContent = rows.length + '개';
+  $('#gtable').innerHTML = rows.length ? rows.map(function(g){
+    var st = G_STATUS[g.status] || G_STATUS.seed;
+    var rv = g.status !== 'deleted' && needsReview(g);
+    var id = ' data-id="' + esc(g.id) + '"';
+    var btns = g.status === 'deleted'
+      ? '<button type="button" class="btn sm neutral" data-act="agrevert"' + id + '>되돌리기</button>'
+      : '<button type="button" class="btn sm neutral" data-act="agedit"' + id + '>수정</button>' +
+        (g.status === 'edited' ? '<button type="button" class="btn sm neutral" data-act="agrevert"' + id + '>원래대로</button>' : '') +
+        '<button type="button" class="btn sm neutral danger" data-act="agdelete"' + id + '>삭제</button>';
+    return '<tr' + (g.status === 'deleted' ? ' class="is-deleted"' : '') + '><td><b>' + esc(g.title_ko) + '</b><br><span class="muted small">' + esc(g.title_en || '') + '</span></td>' +
+      '<td>' + esc(g.category) + '</td><td>' + esc(scopeLabelKo(g.scope)) + '</td>' +
       '<td>' + ((g.source_ids || []).length) + '개</td><td>' + esc(g.reviewed_on || '미확인') + '</td>' +
-      '<td><span class="chip ' + (rv ? 'st-wait">검토 필요' : 'st-solved">게시 중') + '</span></td></tr>';
-  }).join('');
+      '<td><span class="chip ' + st[1] + '">' + st[0] + '</span>' + (rv ? ' <span class="chip st-wait">검토 필요</span>' : '') + '</td>' +
+      '<td><span class="aitem-btns">' + btns + '</span></td></tr>';
+  }).join('') : '<tr><td colspan="7" class="muted">' + (A.guides === null && A.busy ? '불러오는 중…' : '조건에 맞는 가이드가 없어요.') + '</td></tr>';
+  renderGuideEditor();
 }
+
+// ----- 가이드 편집 폼 (열 때 한 번만 그린다: 다시 그리면 쓰던 내용이 지워지므로) -----
+
+function renderGuideEditor(){
+  var box = $('#agEditor');
+  var e = A.gedit;
+  var key = e ? (e.id || 'new') + ':' + e.n : '';
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  box.classList.toggle('hidden', !e);
+  if (!e) { box.innerHTML = ''; return; }
+  var g = e.guide;
+  var m = A.gmeta;
+  var opt = function(list, cur, label){ return list.map(function(v){ return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(label ? label(v) : v) + '</option>'; }).join(''); };
+  var field = function(id, label, html, hint){ return '<label class="agf" for="' + id + '"><b>' + label + '</b>' + (hint ? '<span class="muted small">' + hint + '</span>' : '') + '</label>' + html; };
+  // name: 저장 필드 이름 (prep·steps 는 줄마다 하나인 목록)
+  var pair = function(name, label, rows, hint, isList){
+    var one = function(lang){
+      var id = 'ag_' + name + '_' + lang;
+      var val = g[name + '_' + lang];
+      var v = esc(isList ? (val || []).join('\n') : (val || ''));
+      var el = rows ? '<textarea class="input" id="' + id + '" rows="' + rows + '">' + v + '</textarea>'
+        : '<input class="input" id="' + id + '" value="' + v + '">';
+      return '<div>' + field(id, label + (lang === 'ko' ? ' (한국어)' : ' (영어)'), el, lang === 'ko' ? hint : '') + '</div>';
+    };
+    return '<div class="agpair">' + one('ko') + one('en') + '</div>';
+  };
+  var src = g.source_ids || [];
+  box.innerHTML =
+    '<div class="admin-sechead"><h2 class="sec" style="margin:0">' + (e.id ? '가이드 수정' : '새 가이드 추가') + '</h2>' +
+      (e.id ? '<span class="muted small">' + esc(e.id) + '</span>' : '') + '</div>' +
+    '<p class="notice" style="margin:0">저장하면 학생 화면에 1분 안에 반영돼요. 수정한 가이드는 중국어 번역이 빠져서 中文 화면에서는 한국어 원문이 보여요. 원본 가이드는 "원래대로"로 언제든 되돌릴 수 있어요.</p>' +
+    '<div class="agrow">' +
+      '<div>' + field('ag_category', '카테고리', '<select class="input" id="ag_category">' + opt(m.categories, g.category) + '</select>') + '</div>' +
+      '<div>' + field('ag_scope', '적용 범위', '<select class="input" id="ag_scope">' + opt(m.scopes, g.scope, scopeLabelKo) + '</select>') + '</div>' +
+      '<div>' + field('ag_reviewed_on', '마지막 확인일', '<input class="input" type="date" id="ag_reviewed_on" value="' + esc(g.reviewed_on || '') + '">') + '</div>' +
+    '</div>' +
+    pair('title', '제목') +
+    pair('action', '할 일', 4) +
+    LIST_FIELDS.map(function(f){ return pair(f[0], f[1], 4, '한 줄에 하나. 한국어와 영어 줄 수를 맞춰 주세요. 비워도 돼요.', true); }).join('') +
+    pair('show_phrase', '보여주기 문장', 2, '직원에게 보여줄 문장. [빈칸] 은 학생이 채워요. 비워도 돼요.') +
+    '<div>' + field('ag_source_ids', '출처', '<select class="input agsrc" id="ag_source_ids" multiple size="6">' +
+      m.sources.map(function(s){ return '<option value="' + esc(s.id) + '"' + (src.indexOf(s.id) !== -1 ? ' selected' : '') + '>' + esc(s.title) + ' (' + esc(s.id) + ')</option>'; }).join('') +
+      '</select>', 'Ctrl(⌘)을 누른 채 클릭하면 여러 개를 고를 수 있어요.') + '</div>' +
+    '<p class="admin-error hidden" role="alert" id="agErr"></p>' +
+    '<div class="aitem-btns"><button type="button" class="btn" data-act="agsave">저장</button><button type="button" class="btn neutral" data-act="agcancel">취소</button></div>';
+  if (box.scrollIntoView) box.scrollIntoView({ block: 'start' });
+}
+
+const FIELD_LABEL = {
+  category: '카테고리', scope: '적용 범위', reviewed_on: '마지막 확인일', title_ko: '제목 (한국어)', title_en: '제목 (영어)',
+  action_ko: '할 일 (한국어)', action_en: '할 일 (영어)', show_phrase_ko: '보여주기 문장 (한국어)', show_phrase_en: '보여주기 문장 (영어)',
+  prep_ko: '준비물 (한국어)', prep_en: '준비물 (영어) — 한국어와 줄 수가 같아야 해요', steps_ko: '순서 (한국어)', steps_en: '순서 (영어) — 한국어와 줄 수가 같아야 해요',
+  source_ids: '출처'
+};
+
+function readGuideForm(){
+  var v = function(id){ return $('#ag_' + id).value; };
+  var lines = function(id){ return v(id).split('\n').map(function(s){ return s.trim(); }).filter(Boolean); };
+  return {
+    category: v('category'), scope: v('scope'), reviewed_on: v('reviewed_on'),
+    title_ko: v('title_ko'), title_en: v('title_en'), action_ko: v('action_ko'), action_en: v('action_en'),
+    show_phrase_ko: v('show_phrase_ko'), show_phrase_en: v('show_phrase_en'),
+    prep_ko: lines('prep_ko'), prep_en: lines('prep_en'), steps_ko: lines('steps_ko'), steps_en: lines('steps_en'),
+    source_ids: Array.prototype.map.call($('#ag_source_ids').selectedOptions, function(o){ return o.value; })
+  };
+}
+
+function today(){ return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
 
 function loadingOr(list, empty){
   if (list === null) return '<p class="muted small" style="margin:0">' + (A.busy ? '불러오는 중…' : '불러오지 못했어요.') + '</p>';
@@ -233,6 +334,57 @@ export const adminActions = {
   },
   atab: function(el){ A.tab = el.dataset.tab; A.error = null; renderAdmin(); loadAdmin(); },
   areload: function(){ loadAdmin(); },
+  agnew: function(){
+    if (!A.gmeta) { toast('가이드 목록을 불러오는 중이에요'); return; }
+    A.gedit = { id: null, n: ++A.gseq, guide: { category: A.gcat || A.gmeta.categories[0], scope: 'kangnam_yongin', reviewed_on: today(), source_ids: [] } };
+    renderGuides();
+  },
+  agedit: function(el){
+    var g = guideRows().find(function(x){ return x.id === el.dataset.id; });
+    if (!g || !A.gmeta) return;
+    A.gedit = { id: g.id, n: ++A.gseq, guide: g };
+    renderGuides();
+  },
+  agcancel: function(){ A.gedit = null; renderGuides(); },
+  agsave: async function(el){
+    var err = $('#agErr');
+    var body = { guide: readGuideForm() };
+    if (A.gedit.id) body.id = A.gedit.id;
+    el.disabled = true;
+    var r = await api('POST', '/api/admin?op=guide-save', body);
+    el.disabled = false;
+    if (!r.ok) {
+      var f = r.error && r.error.field;
+      err.textContent = f ? '확인해 주세요: ' + (FIELD_LABEL[f] || f) : adminError(r.error);
+      err.classList.remove('hidden');
+      var input = f && $('#ag_' + f);
+      if (input) input.focus();
+      return;
+    }
+    toast(A.gedit.id ? '가이드를 저장했어요. 학생 화면에는 1분 안에 반영돼요' : '새 가이드를 추가했어요. 학생 화면에는 1분 안에 반영돼요');
+    A.gedit = null;
+    loadAdmin();
+  },
+  agdelete: async function(el){
+    var g = guideRows().find(function(x){ return x.id === el.dataset.id; });
+    if (!g) return;
+    var ask = g.status === 'added' ? '「' + g.title_ko + '」 가이드를 삭제할까요? 직접 추가한 가이드라 되돌릴 수 없어요.'
+      : '「' + g.title_ko + '」 가이드를 학생 화면에서 뺄까요? 나중에 "되돌리기"로 다시 보이게 할 수 있어요.';
+    if (!window.confirm(ask)) return;
+    el.disabled = true;
+    if (await post('guide-delete', { id: g.id })) toast('가이드를 삭제했어요');
+    if (A.gedit && A.gedit.id === g.id) A.gedit = null;
+    loadAdmin();
+  },
+  agrevert: async function(el){
+    var g = guideRows().find(function(x){ return x.id === el.dataset.id; });
+    if (!g) return;
+    if (!window.confirm('「' + g.title_ko + '」 가이드를 원본(데이터 파일) 내용으로 되돌릴까요? 화면에서 고친 내용은 사라져요.')) return;
+    el.disabled = true;
+    if (await post('guide-revert', { id: g.id })) toast('원본으로 되돌렸어요');
+    if (A.gedit && A.gedit.id === g.id) A.gedit = null;
+    loadAdmin();
+  },
   aappview: function(el){ A.appView = el.dataset.v; A.apps = null; renderAdmin(); loadAdmin(); },
   adecide: async function(el){
     var approve = el.dataset.v === '1';
@@ -265,6 +417,8 @@ export const adminActions = {
 };
 
 export function initAdmin(){
+  $('#agQ').addEventListener('input', function(){ A.gq = this.value; renderGuides(); });
+  $('#agCat').addEventListener('change', function(){ A.gcat = this.value; renderGuides(); });
   $('#roleForm').addEventListener('submit', async function(e){
     e.preventDefault();
     var email = $('#roleEmail').value.trim().toLowerCase();

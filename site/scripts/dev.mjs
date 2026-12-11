@@ -35,7 +35,9 @@ const realMailer = () => (gmailConfigured(process.env)
   : null);
 if (fake) {
   const { createFakeSql, createFakeOpenAI, createMemoryStore } = await import('../backend/test/fakes.mjs');
-  const db = createFakeSql();
+  // 관리자 가이드 편집이 학생 화면(GET /api/content)에도 보이도록 같은 메모리 저장소를 읽는다
+  let store;
+  const db = createFakeSql({ guideEdits: () => store.db.guideEdits });
   // Canned AI: the uploaded photo's width picks the scenario (tests draw different sizes).
   const ai = createFakeOpenAI(() => ({ content: globalThis.__nextAi || { kind: 'not_food', candidates: [], dishNameEn: null, menuLines: [] } }));
   handlers = createHandlers({ getSql: () => db.sql, fetch: ai.fetch, env: { ACCESS_CODES: 'DEV-CODE', OPENAI_API_KEY: 'fake' } });
@@ -50,15 +52,15 @@ if (fake) {
       return consoleMailer.sendCode(m);
     },
   };
-  const store = createMemoryStore({ roleFor: (h) => roles.get(h) || 'student' });
+  store = createMemoryStore({ roleFor: (h) => roles.get(h) || 'student' });
   community = createCommunityHandlers({ getStore: () => store, getMailer: () => mailer, env, secureCookie: false });
   board = createBoardHandlers({ getStore: () => store });
   admin = createAdminHandlers({ getStore: () => store, env });
 } else if (memoryDb) {
   const { createFakeSql, createMemoryStore } = await import('../backend/test/fakes.mjs');
-  const db = createFakeSql();
-  handlers = createHandlers({ getSql: () => db.sql, fetch: (...a) => fetch(...a), env: process.env });
   const store = createMemoryStore();
+  const db = createFakeSql({ guideEdits: () => store.db.guideEdits });
+  handlers = createHandlers({ getSql: () => db.sql, fetch: (...a) => fetch(...a), env: process.env });
   const mailer = realMailer();
   community = createCommunityHandlers({ getStore: () => store, getMailer: () => mailer, env: process.env, secureCookie: false });
   board = createBoardHandlers({ getStore: () => store });

@@ -4,6 +4,7 @@
 
 // 빈칸 이름 표(한국어 → 중국어). 프런트엔드의 DOM 없는 모듈을 그대로 쓴다 (site/frontend/js/i18n-zh.js).
 import { PH_ZH } from '../../frontend/js/i18n-zh.js';
+import { applyGuideEdits } from './guide-edits.js';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 // Optional guide lists (what to bring, steps), kept in guides.details. Each comes as a _ko/_en pair of equal length.
@@ -316,7 +317,7 @@ function pruneText({ name, key, columns }) {
  * Guides and contacts get their details keys back at the top level, as in the seed.
  */
 export async function loadAppContent(sql) {
-  const [categories, guides, contacts, sources, terms, slang] = await Promise.all([
+  const [categories, guides, contacts, sources, terms, slang, edits] = await Promise.all([
     sql`SELECT name_ko, name_en, name_zh FROM guide_categories ORDER BY sort_order`,
     sql`SELECT id, category, title_ko, title_en, action_ko, action_en, show_phrase_ko, show_phrase_en, source_ids, scope,
                to_char(reviewed_on, 'YYYY-MM-DD') AS reviewed_on, details
@@ -329,10 +330,12 @@ export async function loadAppContent(sql) {
     sql`SELECT terms FROM search_terms ORDER BY group_no`,
     sql`SELECT word, full_form, meaning_ko, meaning_en, example_ko, example_en, tip_ko, tip_en,
                meaning_zh, example_zh, tip_zh, zh_reviewed FROM slang_words ORDER BY sort_order`,
+    // 관리자 화면에서 고친·추가한·삭제한 가이드 (guide-edits.js)
+    sql`SELECT id, deleted, guide FROM guide_edits ORDER BY created_at, id`,
   ]);
   return {
     categories,
-    guides: guides.map(({ details, ...g }) => ({ ...details, ...g })),
+    guides: applyGuideEdits(guides.map(({ details, ...g }) => ({ ...details, ...g })), edits),
     contacts: contacts.map(({ details, ...c }) => ({ ...details, ...c })),
     sources,
     search_terms: terms.map((t) => t.terms),

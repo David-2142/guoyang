@@ -41,7 +41,7 @@ export function createHandlers({ getSql, fetch, env, now = () => new Date() }) {
     const sql = getSql();
     if (!sql) return misconfigured();
     try {
-      return json(200, await loadAppContent(sql), { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' });
+      return json(200, await loadAppContent(sql), { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300' });
     } catch {
       return dbDown();
     }

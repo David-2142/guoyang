@@ -98,6 +98,38 @@ export function adminPgMethods(sql) {
       };
     },
 
+    // ----- 가이드 편집 (guide-edits.js) -----
+    /** Seed guides (flat, display order), category names, sources and the admin edits. */
+    async guideAdminData() {
+      const [guides, categories, sources, edits] = await Promise.all([
+        query(`SELECT id, category, title_ko, title_en, action_ko, action_en, show_phrase_ko, show_phrase_en, source_ids, scope,
+                 to_char(reviewed_on, 'YYYY-MM-DD') AS reviewed_on, details FROM guides ORDER BY sort_order`),
+        query('SELECT name_ko FROM guide_categories ORDER BY sort_order'),
+        query('SELECT id, title, title_en FROM info_sources ORDER BY id'),
+        query('SELECT id, deleted, guide, updated_at FROM guide_edits ORDER BY created_at, id'),
+      ]);
+      return {
+        guides: guides.map(({ details, ...g }) => ({ ...details, ...g })),
+        categories: categories.map((c) => c.name_ko),
+        sources,
+        edits,
+      };
+    },
+    /** Saves a changed or new guide (guide = fields), or a deletion mark (deleted = true). */
+    async saveGuideEdit({ id, guide, deleted, userId, now }) {
+      await query(
+        `INSERT INTO guide_edits (id, deleted, guide, created_at, updated_at, updated_by)
+         VALUES ($1, $2, $3::jsonb, $4::timestamptz, $4::timestamptz, $5)
+         ON CONFLICT (id) DO UPDATE SET deleted = EXCLUDED.deleted, guide = EXCLUDED.guide,
+           updated_at = EXCLUDED.updated_at, updated_by = EXCLUDED.updated_by`,
+        [id, !!deleted, guide ? JSON.stringify(guide) : null, iso(now), userId]);
+    },
+    /** Forgets the edit: a seed guide is back to the file version, an added guide is gone. */
+    async removeGuideEdit(id) {
+      const r = await query('DELETE FROM guide_edits WHERE id = $1 RETURNING id', [id]);
+      return r.length > 0;
+    },
+
     // ----- 신고·숨김 -----
     /**
      * Posts and comments that are hidden or have reports, hidden first, then most reported.

@@ -13,6 +13,10 @@
 //     GET  op=members       → { items }  helpers and staff (no email: only its hash is stored)
 //     POST op=role          { email | userId, role } → set a role (not your own)
 //     GET  op=reports       → { items }  reported or hidden posts and comments of the free board
+//     GET  op=guides        → { items, categories, sources, scopes }  every guide with status seed|edited|added|deleted
+//     POST op=guide-save    { id?, guide } → change a guide, or add one when id is missing (id = custom.*)
+//     POST op=guide-delete  { id } → a seed guide is marked deleted, an added guide is removed
+//     POST op=guide-revert  { id } → a seed guide goes back to the file version (db/app_data.json)
 //     POST op=moderate      { kind: post|comment, id, action: hide|restore|delete }
 //                           restore also clears the reports (= "no problem")
 //
@@ -20,8 +24,12 @@
 
 import { COOKIE_NAME, emailHash, normalizeSchoolEmail, parseCookies, tokenHash, validSecret } from './auth.js';
 import { HttpError, badOrigin, fail, json, methodNotAllowed, readJson } from './http.js';
+import { GUIDE_SCOPES, adminGuideList, isCustomId, newGuideId, validateGuide } from './guide-edits.js';
 
 const MAX_BODY = 8_000;
+const MAX_GUIDE_BODY = 64_000;
+const guideNotFound = () => fail(404, 'guide_not_found', 'This guide does not exist.');
+const guideId = (v) => (typeof v === 'string' && /^[a-z0-9_.-]{1,100}$/i.test(v) ? v : null);
 export const ROLES = ['student', 'helper', 'staff', 'admin'];
 /** Roles that open the admin screen. */
 export const isManager = (user) => !!user && (user.role === 'staff' || user.role === 'admin');
@@ -210,6 +218,58 @@ export function createAdminHandlers({ getStore, env, now = () => new Date() }) {
       method: 'GET',
       run: async (store) => json(200, { items: (await store.moderationQueue({ limit: APP_LIMITS.queue })).map(queueItemView) }),
     },
+    guides: {
+      method: 'GET',
+      run: async (store) => {
+        const d = await store.guideAdminData();
+        return json(200, {
+          items: adminGuideList(d.guides, d.edits), categories: d.categories,
+          sources: d.sources.map((s) => ({ id: s.id, title: s.title, titleEn: s.title_en })), scopes: GUIDE_SCOPES,
+        });
+      },
+    },
+    'guide-save': {
+      method: 'POST',
+      maxBody: MAX_GUIDE_BODY,
+      run: async (store, user, p, body) => {
+        const d = await store.guideAdminData();
+        let id = null;
+        if (body.id !== undefined && body.id !== null) {
+          id = guideId(body.id);
+          const known = id && (d.guides.some((g) => g.id === id) || d.edits.some((e) => e.id === id && !e.deleted));
+          if (!known) return guideNotFound();
+        }
+        const v = validateGuide(body.guide, { categories: d.categories, sourceIds: new Set(d.sources.map((s) => s.id)) });
+        if (!v.ok) return badRequest(v.field);
+        const t = now();
+        if (!id) id = newGuideId(t);
+        await store.saveGuideEdit({ id, guide: v.value, deleted: false, userId: user.id, now: t });
+        return json(200, { ok: true, id });
+      },
+    },
+    'guide-delete': {
+      method: 'POST',
+      run: async (store, user, p, body) => {
+        const id = guideId(body.id);
+        const d = await store.guideAdminData();
+        if (id && d.guides.some((g) => g.id === id)) {
+          await store.saveGuideEdit({ id, guide: null, deleted: true, userId: user.id, now: now() });
+          return json(200, { ok: true });
+        }
+        if (id && isCustomId(id) && (await store.removeGuideEdit(id))) return json(200, { ok: true });
+        return guideNotFound();
+      },
+    },
+    'guide-revert': {
+      method: 'POST',
+      run: async (store, user, p, body) => {
+        const id = guideId(body.id);
+        const d = await store.guideAdminData();
+        if (!id || !d.guides.some((g) => g.id === id)) return guideNotFound();
+        if (!(await store.removeGuideEdit(id))) return fail(409, 'guide_unchanged', 'This guide has no changes.');
+        return json(200, { ok: true });
+      },
+    },
     moderate: {
       method: 'POST',
       run: async (store, user, p, body) => {
@@ -242,7 +302,7 @@ export function createAdminHandlers({ getStore, env, now = () => new Date() }) {
     return guarded(request, async (store, user) => {
       if (!user) return loginRequired();
       if (!isManager(user)) return forbidden();
-      const body = request.method === 'POST' ? await readJson(request, MAX_BODY) : null;
+      const body = request.method === 'POST' ? await readJson(request, op.maxBody || MAX_BODY) : null;
       return op.run(store, user, p, body);
     });
   }

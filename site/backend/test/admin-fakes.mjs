@@ -1,8 +1,11 @@
 // In-memory twin of lib/admin-store.js adminPgMethods: same methods, same row shapes.
 // createMemoryStore (fakes.mjs) spreads these in, sharing its `db` and id sequence. specs/007-admin
 
+import { content } from './fakes.mjs';
+
 export function adminMemoryMethods(db, nextId) {
   db.helperApps = [];
+  db.guideEdits = []; // { id, deleted, guide, created_at, updated_at, updated_by }
   const RANK = { admin: 0, staff: 1, helper: 2 };
   const t = (d) => new Date(d).getTime();
   const answers = (uid) => db.answers.filter((a) => a.author_id === uid).length;
@@ -73,6 +76,27 @@ export function adminMemoryMethods(db, nextId) {
         flaggedComments: db.boardComments.filter((c) => !c.deleted_at && (c.hidden_at || commentReports(c.id).length)).length,
         waitingQuestions: db.questions.filter((q) => !q.solved && !db.answers.some((a) => a.question_id === q.id)).length,
       };
+    },
+
+    async guideAdminData() {
+      return {
+        guides: content.guides.map(({ sort_order, details, ...g }) => ({ ...details, ...g })),
+        categories: content.guide_categories.map((c) => c.name_ko),
+        sources: content.info_sources.map(({ id, title, title_en }) => ({ id, title, title_en })),
+        edits: [...db.guideEdits].sort((a, b) => t(a.created_at) - t(b.created_at) || (a.id < b.id ? -1 : 1))
+          .map(({ id, deleted, guide, updated_at }) => ({ id, deleted, guide: guide && structuredClone(guide), updated_at })),
+      };
+    },
+    async saveGuideEdit({ id, guide, deleted, userId, now }) {
+      const ex = db.guideEdits.find((e) => e.id === id);
+      const row = { deleted: !!deleted, guide: guide ? structuredClone(guide) : null, updated_at: new Date(now), updated_by: userId };
+      if (ex) Object.assign(ex, row);
+      else db.guideEdits.push({ id, created_at: new Date(now), ...row });
+    },
+    async removeGuideEdit(id) {
+      const before = db.guideEdits.length;
+      db.guideEdits = db.guideEdits.filter((e) => e.id !== id);
+      return db.guideEdits.length < before;
     },
 
     async moderationQueue({ limit }) {

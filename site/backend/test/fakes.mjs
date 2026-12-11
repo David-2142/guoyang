@@ -20,6 +20,8 @@ const CONTENT_QUERIES = [
   ['FROM search_terms', () => pickCols(content.search_terms, ['terms'])],
   ['FROM slang_words', () => content.slang_words.map(({ sort_order, ...w }) => w)],
 ];
+/** Rows of guide_edits the fake content query returns (tests push { id, deleted, guide }). */
+export const fakeGuideEdits = [];
 
 function median(values) {
   const s = [...values].sort((a, b) => a - b);
@@ -33,7 +35,8 @@ function summaryRow(reports, itemId) {
   return { count: prices.length, median: median(prices), min: Math.min(...prices), max: Math.max(...prices) };
 }
 
-export function createFakeSql({ failing = false } = {}) {
+/** guideEdits(): rows for the guide_edits query (dev.mjs passes the memory store's, tests use fakeGuideEdits). */
+export function createFakeSql({ failing = false, guideEdits = () => fakeGuideEdits } = {}) {
   const items = itemRowsFromSeed(seed);
   const usage = new Map();
   const reports = [];
@@ -85,6 +88,7 @@ export function createFakeSql({ failing = false } = {}) {
       return items.some((i) => i.id === values[0]) ? [{ ok: 1 }] : [];
     }
     if (text.includes('SELECT 1 AS ok')) return [{ ok: 1 }];
+    if (text.includes('FROM guide_edits')) return guideEdits();
     for (const [needle, rows] of CONTENT_QUERIES) if (text.includes(needle)) return rows();
     throw new Error(`fake sql: unhandled query: ${text}`);
   };
